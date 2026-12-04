@@ -1,3 +1,4 @@
+using EduSphere.Core.Simulation;
 using EduSphere.Core.Geometry3D;
 using EduSphere.Core.Bridge;
 
@@ -40,6 +41,18 @@ app.MapGet("/api/solid", (
             SolidScene.Build(kind, a, b, c, cut, position, tilt, gap));
     }
     catch (ArgumentException ex)
+    {
+        return Results.BadRequest(ex.Message);
+    }
+});
+
+app.MapPost("/api/circuit", (LabPart[] parts) =>
+{
+    try
+    {
+        return Results.Json(CircuitLab.Solve(parts));
+    }
+    catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
     {
         return Results.BadRequest(ex.Message);
     }

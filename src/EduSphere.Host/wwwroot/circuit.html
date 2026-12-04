@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduSphere Circuit Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>input[type="number"] { width: 80px; padding: 4px; }</style>
+</head>
+<body>
+  <header id="tools">
+    <strong>Circuit lab</strong>
+    <button data-tool="wire" aria-pressed="true">Wire</button>
+    <button data-tool="battery" aria-pressed="false">Battery</button>
+    <button data-tool="resistor" aria-pressed="false">Resistor</button>
+    <button data-tool="switch" aria-pressed="false">Switch</button>
+    <button data-tool="ammeter" aria-pressed="false">Ammeter</button>
+  </header>
+  <header>
+    <label>Value <input id="value" type="number" step="1" disabled></label>
+    <button id="flip" disabled>Flip battery</button>
+    <button id="remove" disabled>Remove</button>
+    <button id="clear">Clear</button>
+    <button id="example">Example</button>
+    <span id="info" role="status"></span>
+  </header>
+  <canvas id="lab"></canvas>
+  <script type="module" src="js/circuit.js"></script>
+</body>
+</html>
