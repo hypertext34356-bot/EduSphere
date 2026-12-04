@@ -1,6 +1,6 @@
+
 using System.Text.Json;
 using EduSphere.Core.Commands;
-using EduSphere.Core.Documents;
 
 namespace EduSphere.Core.Bridge;
 
@@ -37,5 +37,35 @@ public sealed partial class BoardSession
             throw new InvalidOperationException("Page not found.");
 
         _history.Execute(new RenamePageCommand(page, name));
+    }
+
+    private void DeletePage(JsonElement payload)
+    {
+        var pageId = payload.GetProperty("pageId").GetGuid();
+
+        var index = _document.Pages
+            .ToList()
+            .FindIndex(page => page.Id == pageId);
+
+        if (index < 0)
+            throw new InvalidOperationException("Page not found.");
+
+        if (_document.Pages.Count <= 1)
+            throw new InvalidOperationException(
+                "A lesson must have at least one page.");
+
+        var wasActive = _activePageId == pageId;
+
+        _history.Execute(
+            new DeletePageCommand(_document, pageId));
+
+        if (wasActive)
+        {
+            var remainingPages = _document.Pages;
+
+            _activePageId = remainingPages[
+                Math.Min(index, remainingPages.Count - 1)
+            ].Id;
+        }
     }
 }
