@@ -173,6 +173,7 @@ public sealed partial class BoardSession(string lessonPath, string title = "Unti
         {
             canUndo = _history.CanUndo,
             selectedId = _selectedId,
+            graphs = Graphs(),
             canRedo = _history.CanRedo,
             lesson = lesson.RootElement.Clone()
         };

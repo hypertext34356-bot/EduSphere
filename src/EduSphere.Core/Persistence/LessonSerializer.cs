@@ -1,3 +1,4 @@
+using EduSphere.Core.Mathematics;
 using System.Text.Json;
 using EduSphere.Core.Documents;
 using EduSphere.Core.Geometry;
@@ -47,7 +48,7 @@ public static partial class LessonSerializer
             return document;
         }
         catch (Exception ex) when (ex is JsonException or ArgumentException
-            or InvalidOperationException or NotSupportedException)
+            or InvalidOperationException or NotSupportedException or FormatException)
         {
             throw new InvalidDataException("The lesson file is damaged or invalid.", ex);
         }
@@ -97,6 +98,8 @@ public static partial class LessonSerializer
             PolygonObject p => new PolygonDto(p.Id, m, Flatten(p.Polygon.Vertices)),
             TextObject x => new TextDto(
                 x.Id, m, x.Text, x.Position.X, x.Position.Y, x.Size.X, x.Size.Y),
+            GraphObject g => new GraphDto(
+                g.Id, m, g.Expression.Text, g.Origin.X, g.Origin.Y, g.Unit, g.Range),
             _ => throw new NotSupportedException($"Cannot save {item.GetType().Name}.")
         };
     }
@@ -112,6 +115,9 @@ public static partial class LessonSerializer
             PolygonDto p => new PolygonObject(new Polygon2D(ToPoints(p.Points)), p.Id),
             TextDto x => new TextObject(
                 x.Text, new Vector2D(x.X, x.Y), new Vector2D(x.Width, x.Height), x.Id),
+            GraphDto g => new GraphObject(
+                MathExpression.Parse(g.Expression),
+                new Vector2D(g.X, g.Y), g.Unit, g.Range, g.Id),
             _ => throw new NotSupportedException("Unknown object type.")
         };
 

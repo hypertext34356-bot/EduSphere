@@ -15,6 +15,7 @@ internal sealed record LayerDto(Guid Id, string Name, bool IsVisible, List<Objec
 [JsonDerivedType(typeof(CircleDto), "circle")]
 [JsonDerivedType(typeof(PolygonDto), "polygon")]
 [JsonDerivedType(typeof(TextDto), "text")]
+[JsonDerivedType(typeof(GraphDto), "graph")]
 internal abstract record ObjectDto(Guid Id, double[] Transform);
 
 internal sealed record StrokeDto(Guid Id, double[] Transform, double Width, double[] Points)
@@ -32,4 +33,10 @@ internal sealed record PolygonDto(Guid Id, double[] Transform, double[] Points)
 internal sealed record TextDto(
     Guid Id, double[] Transform, string Text,
     double X, double Y, double Width, double Height)
+    : ObjectDto(Id, Transform);
+
+
+internal sealed record GraphDto(
+    Guid Id, double[] Transform, string Expression,
+    double X, double Y, double Unit, double Range)
     : ObjectDto(Id, Transform);

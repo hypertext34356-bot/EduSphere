@@ -2,7 +2,10 @@ type Point = [number, number];
 type Tool = "select" | "pen" | "eraser";
 
 interface BoardObject {
-  type: "stroke" | "line" | "circle" | "polygon" | "text";
+  type: "stroke" | "line" | "circle" | "polygon" | "text" | "graph";
+  expression?: string;
+  unit?: number;
+  range?: number;
   id: string;
   transform: number[];
   points?: number[];
@@ -21,6 +24,7 @@ interface State {
   canRedo: boolean;
   selectedId: string | null;
   lesson: { pages: Page[] };
+  graphs: Record<string, number[][]>;
 }
 interface Reply { ok: boolean; result: State | null; error: string | null; }
 
@@ -115,6 +119,45 @@ function toPoints(values: number[]): Point[] {
   return points;
 }
 
+function drawGraph(item: BoardObject): void {
+  const unit = item.unit!;
+  const range = item.range!;
+  const half = unit * range;
+  const x = item.x!;
+  const y = item.y!;
+
+  const segment = (from: Point, to: Point, colour: string) => {
+    context.strokeStyle = colour;
+    drawPath([from, to], 1);
+  };
+
+  context.save();
+
+  for (let i = -Math.floor(range); i <= range; i++) {
+    segment([x + i * unit, y - half], [x + i * unit, y + half], "#e4e4e4");
+    segment([x - half, y + i * unit], [x + half, y + i * unit], "#e4e4e4");
+  }
+
+  segment([x - half, y], [x + half, y], "#666");
+  segment([x, y - half], [x, y + half], "#666");
+
+  context.fillStyle = "#444";
+  context.font = "12px system-ui";
+
+  for (let n = 5; n <= range; n += 5) {
+    context.fillText(String(n), x + n * unit - 6, y + 14);
+    context.fillText(String(-n), x - n * unit - 8, y + 14);
+    context.fillText(String(n), x + 4, y - n * unit + 4);
+    context.fillText(String(-n), x + 4, y + n * unit + 4);
+  }
+
+  context.restore();
+
+  context.font = "14px system-ui";
+  context.fillText(`y = ${item.expression}`, x - half + 6, y - half + 18);
+  state?.graphs[item.id]?.forEach(piece => drawPath(toPoints(piece), 2));
+}
+
 function drawObject(item: BoardObject): void {
   const t = item.transform;
   context.save();
@@ -127,6 +170,9 @@ function drawObject(item: BoardObject): void {
   context.transform(t[0], t[2], t[1], t[3], t[4], t[5]);
 
   switch (item.type) {
+    case "graph":
+      drawGraph(item);
+      break;
     case "stroke":
       drawPath(toPoints(item.points!), item.width!);
       break;
@@ -345,6 +391,36 @@ function openLesson(): void {
   }
 }
 
+async function plotGraph(event: Event): Promise<void> {
+  event.preventDefault();
+  if (!state) return;
+
+  const input = element<HTMLInputElement>("#expression");
+  const expression = input.value.replace(/^\s*y\s*=/i, "").trim();
+  if (!expression) return;
+
+  const smaller = Math.min(canvas.clientWidth, canvas.clientHeight);
+  selectTool("select");
+
+  await send("addObject", {
+    ...target(),
+    object: {
+      type: "graph",
+      id: crypto.randomUUID(),
+      transform: [1, 0, 0, 1, 0, 0],
+      expression,
+      x: canvas.clientWidth / 2,
+      y: canvas.clientHeight / 2,
+      unit: Math.max(5, Math.min(20, Math.floor(smaller / 24))),
+      range: 10
+    }
+  });
+
+  render();
+}
+
+element("#graph-form").addEventListener("submit", event => void plotGraph(event));
+
 selectButton.addEventListener("click", () => selectTool("select"));
 penButton.addEventListener("click", () => selectTool("pen"));
 eraserButton.addEventListener("click", () => selectTool("eraser"));
@@ -355,6 +431,7 @@ element("#save").addEventListener("click", () => void run("save", "Saved"));
 element("#open").addEventListener("click", openLesson);
 
 window.addEventListener("keydown", event => {
+  if (event.target instanceof HTMLInputElement && event.target.type === "text") return;
   if (event.key === "Delete" || event.key === "Backspace") {
     event.preventDefault();
     void deleteSelected();
