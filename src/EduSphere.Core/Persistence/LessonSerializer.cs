@@ -4,7 +4,7 @@ using EduSphere.Core.Geometry;
 
 namespace EduSphere.Core.Persistence;
 
-public static class LessonSerializer
+public static partial class LessonSerializer
 {
     public const int CurrentVersion = 1;
 
