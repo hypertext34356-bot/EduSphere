@@ -65,6 +65,7 @@ const redoButton = element<HTMLButtonElement>("#redo");
 const pagePicker = element<HTMLSelectElement>("#page-picker");
 const addPageButton = element<HTMLButtonElement>("#add-page");
 const renamePageButton = element<HTMLButtonElement>("#rename-page");
+const deletePageButton = element<HTMLButtonElement>("#delete-page");
 
 let state: State | null = null;
 let tool: Tool = "pen";
@@ -142,6 +143,7 @@ function updatePageControls(): void {
   if (!state) {
     pagePicker.disabled = true;
     addPageButton.disabled = true;
+    deletePageButton.disabled = true;
     return;
   }
 
@@ -175,6 +177,7 @@ function updatePageControls(): void {
   pagePicker.disabled = busy;
   addPageButton.disabled = busy;
   renamePageButton.disabled = busy || !active;
+  deletePageButton.disabled = busy || !active || pages.length <= 1;
 }
 
 function drawPath(points: Point[], width: number, closed = false): void {
@@ -605,6 +608,39 @@ async function renamePage(): Promise<void> {
   render();
 }
 
+async function deletePage(): Promise<void> {
+  if (!state || activePointer !== null || gestureBusy || pending.length > 0) {
+    return;
+  }
+
+  const page = activePage();
+
+  if (state.lesson.pages.length <= 1) {
+    statusText.textContent = "A lesson must have at least one page";
+    return;
+  }
+
+  const confirmed = confirm(
+    `Delete "${page.name}" and all its contents? You can undo this action.`
+  );
+
+  if (!confirmed) return;
+
+  selectedId = null;
+  current = [];
+  offset = [0, 0];
+
+  const ok = await send("deletePage", {
+    pageId: page.id
+  });
+
+  if (ok) {
+    statusText.textContent = "Page deleted";
+  }
+
+  render();
+}
+
 element("#graph-form").addEventListener("submit", event => void plotGraph(event));
 
 selectButton.addEventListener("click", () => selectTool("select"));
@@ -622,6 +658,7 @@ pagePicker.addEventListener("change", () => {
 
 addPageButton.addEventListener("click", () => void addPage());
 renamePageButton.addEventListener("click", () => void renamePage());
+deletePageButton.addEventListener("click", () => void deletePage());
 
 window.addEventListener("keydown", event => {
   if (event.target instanceof HTMLInputElement && event.target.type === "text") {
