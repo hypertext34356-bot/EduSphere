@@ -9,6 +9,13 @@
 <body>
   <header>
     <strong>EduSphere</strong>
+
+    <label class="page-control" for="page-picker">
+      Page
+      <select id="page-picker" disabled aria-label="Active lesson page"></select>
+    </label>
+    <button id="add-page" disabled type="button">+ Add page</button>
+
     <button id="select" aria-pressed="false">Select</button>
     <button id="pen" aria-pressed="true">Pen</button>
     <button id="eraser" aria-pressed="false">Eraser</button>
@@ -20,13 +27,17 @@
     <button id="open">Open</button>
     <a href="solids.html" target="_blank">3D solids</a>
     <a href="circuit.html" target="_blank">Circuit lab</a>
+
     <form id="graph-form">
       <input id="expression" type="text" placeholder="y = x^2" autocomplete="off">
       <button>Plot</button>
     </form>
+
     <span id="status" role="status"></span>
   </header>
+
   <canvas id="board"></canvas>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

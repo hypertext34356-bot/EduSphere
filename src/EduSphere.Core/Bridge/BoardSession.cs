@@ -15,6 +15,7 @@ namespace EduSphere.Core.Bridge;
 public sealed partial class BoardSession(string lessonPath, string title = "Untitled lesson")
 {
     private LessonDocument _document = new(title);
+    private Guid _activePageId = Guid.Empty;
     private CommandHistory _history = new();
 
     public string Handle(string message)
@@ -41,41 +42,62 @@ public sealed partial class BoardSession(string lessonPath, string title = "Unti
     private void Apply(string? type, JsonElement root)
     {
         _selectedId = null;
+
         switch (type)
         {
             case "getState":
                 break;
+
+            case "addPage":
+                AddPage();
+                break;
+
+            case "setActivePage":
+                SetActivePage(root.GetProperty("payload"));
+                break;
+
             case "addObject":
                 AddObject(root.GetProperty("payload"));
                 break;
+
             case "removeObject":
                 RemoveObject(root.GetProperty("payload"));
                 break;
+
             case "transformObject":
                 TransformObject(root.GetProperty("payload"));
                 break;
+
             case "erase":
                 Erase(root.GetProperty("payload"));
                 break;
+
             case "recognizeShape":
                 RecognizeShape(root.GetProperty("payload"));
                 break;
+
             case "select":
                 Select(root.GetProperty("payload"));
                 break;
+
             case "undo":
                 _history.Undo();
                 break;
+
             case "redo":
                 _history.Redo();
                 break;
+
             case "save":
                 LessonSerializer.Save(_document, lessonPath);
                 break;
+
             case "load":
                 _document = LessonSerializer.Load(lessonPath);
                 _history = new CommandHistory();
+                _activePageId = _document.Pages[0].Id;
                 break;
+
             default:
                 throw new NotSupportedException($"Unknown message type: {type}");
         }
@@ -161,24 +183,27 @@ public sealed partial class BoardSession(string lessonPath, string title = "Unti
         var layerId = payload.GetProperty("layerId").GetGuid();
 
         return _document.Pages.FirstOrDefault(p => p.Id == pageId)?
-                   .Layers.FirstOrDefault(l => l.Id == layerId)
-               ?? throw new InvalidOperationException("Page or layer not found.");
+                .Layers.FirstOrDefault(l => l.Id == layerId)
+            ?? throw new InvalidOperationException("Page or layer not found.");
     }
 
     private object State()
     {
+        if (_activePageId == Guid.Empty)
+            _activePageId = _document.Pages[0].Id;
+
         using var lesson = JsonDocument.Parse(LessonSerializer.Serialize(_document));
 
         return new
         {
             canUndo = _history.CanUndo,
-            selectedId = _selectedId,
-            graphs = Graphs(),
             canRedo = _history.CanRedo,
+            selectedId = _selectedId,
+            activePageId = _activePageId,
+            graphs = Graphs(),
             lesson = lesson.RootElement.Clone()
         };
     }
-
     private static string Reply(int id, bool ok, object? result, string? error) =>
         JsonSerializer.Serialize(new { id, ok, result, error });
 }

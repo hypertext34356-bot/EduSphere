@@ -17,16 +17,32 @@ interface BoardObject {
   text?: string;
 }
 
-interface Layer { id: string; isVisible: boolean; objects: BoardObject[]; }
-interface Page { id: string; layers: Layer[]; }
+interface Layer {
+  id: string;
+  isVisible: boolean;
+  objects: BoardObject[];
+}
+
+interface Page {
+  id: string;
+  name: string;
+  layers: Layer[];
+}
+
 interface State {
   canUndo: boolean;
   canRedo: boolean;
   selectedId: string | null;
+  activePageId: string;
   lesson: { pages: Page[] };
   graphs: Record<string, number[][]>;
 }
-interface Reply { ok: boolean; result: State | null; error: string | null; }
+
+interface Reply {
+  ok: boolean;
+  result: State | null;
+  error: string | null;
+}
 
 const ERASER_RADIUS = 15;
 const INK = "#1b1b1b";
@@ -46,6 +62,8 @@ const shapesBox = element<HTMLInputElement>("#shapes");
 const deleteButton = element<HTMLButtonElement>("#delete");
 const undoButton = element<HTMLButtonElement>("#undo");
 const redoButton = element<HTMLButtonElement>("#redo");
+const pagePicker = element<HTMLSelectElement>("#page-picker");
+const addPageButton = element<HTMLButtonElement>("#add-page");
 
 let state: State | null = null;
 let tool: Tool = "pen";
@@ -57,6 +75,7 @@ let selectedId: string | null = null;
 let selection: Promise<string | null> = Promise.resolve(null);
 let dragStart: Point = [0, 0];
 let offset: Point = [0, 0];
+let gestureBusy = false;
 let nextId = 1;
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -69,6 +88,7 @@ function send(type: string, payload?: unknown): Promise<boolean> {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: nextId++, type, payload })
       });
+
       const reply: Reply = await response.json();
 
       if (!reply.ok) {
@@ -89,9 +109,69 @@ function send(type: string, payload?: unknown): Promise<boolean> {
   return result;
 }
 
+function activePage(): Page {
+  if (!state) {
+    throw new Error("The lesson has not loaded.");
+  }
+
+  const page = state.lesson.pages.find(
+    candidate => candidate.id === state!.activePageId
+  );
+
+  if (!page) {
+    throw new Error("The active lesson page could not be found.");
+  }
+
+  return page;
+}
+
 function target(): { pageId: string; layerId: string } {
-  const page = state!.lesson.pages[0];
-  return { pageId: page.id, layerId: page.layers[0].id };
+  const page = activePage();
+  const layer = page.layers[0];
+
+  if (!layer) {
+    throw new Error("The active page has no drawing layer.");
+  }
+
+  return { pageId: page.id, layerId: layer.id };
+}
+
+function updatePageControls(): void {
+  if (!state) {
+    pagePicker.disabled = true;
+    addPageButton.disabled = true;
+    return;
+  }
+
+  const pages = state.lesson.pages;
+  const active = pages.find(page => page.id === state!.activePageId);
+  const optionsChanged =
+    pagePicker.options.length !== pages.length ||
+    pages.some((page, index) => {
+      const option = pagePicker.options[index];
+      return !option ||
+        option.value !== page.id ||
+        option.textContent !== page.name;
+    });
+
+  if (optionsChanged) {
+    pagePicker.replaceChildren();
+
+    pages.forEach(page => {
+      const option = document.createElement("option");
+      option.value = page.id;
+      option.textContent = page.name;
+      pagePicker.append(option);
+    });
+  }
+
+  if (active) {
+    pagePicker.value = active.id;
+  }
+
+  const busy = activePointer !== null || gestureBusy || pending.length > 0;
+  pagePicker.disabled = busy;
+  addPageButton.disabled = busy;
 }
 
 function drawPath(points: Point[], width: number, closed = false): void {
@@ -113,9 +193,11 @@ function drawPath(points: Point[], width: number, closed = false): void {
 
 function toPoints(values: number[]): Point[] {
   const points: Point[] = [];
+
   for (let i = 0; i < values.length; i += 2) {
     points.push([values[i], values[i + 1]]);
   }
+
   return points;
 }
 
@@ -173,15 +255,19 @@ function drawObject(item: BoardObject): void {
     case "graph":
       drawGraph(item);
       break;
+
     case "stroke":
       drawPath(toPoints(item.points!), item.width!);
       break;
+
     case "line":
       drawPath(toPoints(item.points!), 3);
       break;
+
     case "polygon":
       drawPath(toPoints(item.points!), 3, true);
       break;
+
     case "circle": {
       context.beginPath();
       context.arc(item.x!, item.y!, item.radius!, 0, 2 * Math.PI);
@@ -191,6 +277,7 @@ function drawObject(item: BoardObject): void {
       context.stroke();
       break;
     }
+
     case "text":
       context.font = `${item.height}px system-ui`;
       context.textBaseline = "top";
@@ -203,6 +290,7 @@ function drawObject(item: BoardObject): void {
 
 function drawEraser(): void {
   const [x, y] = current[current.length - 1];
+
   context.save();
   context.strokeStyle = "#d33";
   context.lineWidth = 1;
@@ -214,13 +302,18 @@ function drawEraser(): void {
 
 function render(): void {
   const ratio = window.devicePixelRatio || 1;
+
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
   context.lineCap = "round";
   context.lineJoin = "round";
   context.strokeStyle = context.fillStyle = INK;
 
-  state?.lesson.pages[0].layers
+  const page = state?.lesson.pages.find(
+    candidate => candidate.id === state!.activePageId
+  );
+
+  page?.layers
     .filter(layer => layer.isVisible)
     .forEach(layer => layer.objects.forEach(drawObject));
 
@@ -234,6 +327,8 @@ function render(): void {
   deleteButton.disabled = !selectedId;
   undoButton.disabled = !state?.canUndo;
   redoButton.disabled = !state?.canRedo;
+
+  updatePageControls();
 }
 
 function resize(): void {
@@ -262,19 +357,25 @@ function startSelection([x, y]: Point): void {
 
 async function finishDrag(): Promise<void> {
   activePointer = null;
-  const [dx, dy] = offset;
-  const id = await selection;
-
-  if (id && Math.hypot(dx, dy) > 2) {
-    await send("transformObject", {
-      ...target(),
-      objectId: id,
-      matrix: [1, 0, 0, 1, dx, dy]
-    });
-  }
-
-  offset = [0, 0];
+  gestureBusy = true;
   render();
+
+  try {
+    const [dx, dy] = offset;
+    const id = await selection;
+
+    if (id && Math.hypot(dx, dy) > 2) {
+      await send("transformObject", {
+        ...target(),
+        objectId: id,
+        matrix: [1, 0, 0, 1, dx, dy]
+      });
+    }
+  } finally {
+    offset = [0, 0];
+    gestureBusy = false;
+    render();
+  }
 }
 
 async function finishGesture(): Promise<void> {
@@ -287,44 +388,54 @@ async function finishGesture(): Promise<void> {
   current = [];
   activePointer = null;
 
-  if (!state || points.length === 0) return;
-
-  if (gesture === "eraser") {
-    await send("erase", {
-      ...target(),
-      points: points.flat(),
-      radius: ERASER_RADIUS
-    });
+  if (!state || points.length === 0) {
     render();
     return;
   }
 
-  const id = crypto.randomUUID();
-  const place = target();
-  pending.push(points);
-
-  let done = send("addObject", {
-    ...place,
-    object: {
-      type: "stroke",
-      id,
-      transform: [1, 0, 0, 1, 0, 0],
-      width: 3,
-      points: points.flat()
-    }
-  });
-
-  if (shapesBox.checked) {
-    done = send("recognizeShape", { ...place, objectId: id });
-  }
-
-  await done;
-  pending.splice(pending.indexOf(points), 1);
+  gestureBusy = true;
   render();
+
+  try {
+    if (gesture === "eraser") {
+      await send("erase", {
+        ...target(),
+        points: points.flat(),
+        radius: ERASER_RADIUS
+      });
+      return;
+    }
+
+    const id = crypto.randomUUID();
+    const place = target();
+    pending.push(points);
+    render();
+
+    const addResult = await send("addObject", {
+      ...place,
+      object: {
+        type: "stroke",
+        id,
+        transform: [1, 0, 0, 1, 0, 0],
+        width: 3,
+        points: points.flat()
+      }
+    });
+
+    if (addResult && shapesBox.checked) {
+      await send("recognizeShape", { ...place, objectId: id });
+    }
+
+    pending.splice(pending.indexOf(points), 1);
+  } finally {
+    gestureBusy = false;
+    render();
+  }
 }
 
 canvas.addEventListener("pointerdown", event => {
   if (activePointer !== null || event.button !== 0 || !state) return;
+
   activePointer = event.pointerId;
   gesture = tool;
   canvas.setPointerCapture(event.pointerId);
@@ -355,6 +466,7 @@ canvas.addEventListener("pointerup", event => {
 
 canvas.addEventListener("pointercancel", event => {
   if (event.pointerId !== activePointer) return;
+
   current = [];
   offset = [0, 0];
   activePointer = null;
@@ -373,14 +485,17 @@ function selectTool(next: Tool): void {
 async function run(type: string, done = ""): Promise<void> {
   selectedId = null;
   const ok = await send(type);
+
   if (ok) statusText.textContent = done;
   render();
 }
 
 async function deleteSelected(): Promise<void> {
-  if (!selectedId || activePointer !== null) return;
+  if (!selectedId || activePointer !== null || gestureBusy) return;
+
   const objectId = selectedId;
   selectedId = null;
+
   await send("removeObject", { ...target(), objectId });
   render();
 }
@@ -393,10 +508,11 @@ function openLesson(): void {
 
 async function plotGraph(event: Event): Promise<void> {
   event.preventDefault();
-  if (!state) return;
+  if (!state || gestureBusy || activePointer !== null) return;
 
   const input = element<HTMLInputElement>("#expression");
   const expression = input.value.replace(/^\s*y\s*=/i, "").trim();
+
   if (!expression) return;
 
   const smaller = Math.min(canvas.clientWidth, canvas.clientHeight);
@@ -419,6 +535,40 @@ async function plotGraph(event: Event): Promise<void> {
   render();
 }
 
+async function switchPage(pageId: string): Promise<void> {
+  if (!state) return;
+
+  if (activePointer !== null || gestureBusy || pending.length > 0) {
+    pagePicker.value = state.activePageId;
+    return;
+  }
+
+  selectedId = null;
+  current = [];
+  offset = [0, 0];
+
+  await send("setActivePage", { pageId });
+  render();
+}
+
+async function addPage(): Promise<void> {
+  if (!state || activePointer !== null || gestureBusy || pending.length > 0) {
+    return;
+  }
+
+  selectedId = null;
+  current = [];
+  offset = [0, 0];
+
+  const ok = await send("addPage");
+
+  if (ok) {
+    statusText.textContent = "Page added";
+  }
+
+  render();
+}
+
 element("#graph-form").addEventListener("submit", event => void plotGraph(event));
 
 selectButton.addEventListener("click", () => selectTool("select"));
@@ -430,8 +580,17 @@ redoButton.addEventListener("click", () => void run("redo"));
 element("#save").addEventListener("click", () => void run("save", "Saved"));
 element("#open").addEventListener("click", openLesson);
 
+pagePicker.addEventListener("change", () => {
+  void switchPage(pagePicker.value);
+});
+
+addPageButton.addEventListener("click", () => void addPage());
+
 window.addEventListener("keydown", event => {
-  if (event.target instanceof HTMLInputElement && event.target.type === "text") return;
+  if (event.target instanceof HTMLInputElement && event.target.type === "text") {
+    return;
+  }
+
   if (event.key === "Delete" || event.key === "Backspace") {
     event.preventDefault();
     void deleteSelected();
@@ -439,6 +598,7 @@ window.addEventListener("keydown", event => {
   }
 
   if (!event.metaKey && !event.ctrlKey) return;
+
   const key = event.key.toLowerCase();
 
   if (key === "z") {
@@ -451,5 +611,6 @@ window.addEventListener("keydown", event => {
 });
 
 window.addEventListener("resize", resize);
+
 resize();
 void run("getState");
