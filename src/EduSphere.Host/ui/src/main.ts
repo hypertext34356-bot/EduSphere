@@ -64,6 +64,7 @@ const undoButton = element<HTMLButtonElement>("#undo");
 const redoButton = element<HTMLButtonElement>("#redo");
 const pagePicker = element<HTMLSelectElement>("#page-picker");
 const addPageButton = element<HTMLButtonElement>("#add-page");
+const renamePageButton = element<HTMLButtonElement>("#rename-page");
 
 let state: State | null = null;
 let tool: Tool = "pen";
@@ -111,6 +112,7 @@ function send(type: string, payload?: unknown): Promise<boolean> {
 
 function activePage(): Page {
   if (!state) {
+    renamePageButton.disabled = true;
     throw new Error("The lesson has not loaded.");
   }
 
@@ -172,6 +174,7 @@ function updatePageControls(): void {
   const busy = activePointer !== null || gestureBusy || pending.length > 0;
   pagePicker.disabled = busy;
   addPageButton.disabled = busy;
+  renamePageButton.disabled = busy || !active;
 }
 
 function drawPath(points: Point[], width: number, closed = false): void {
@@ -569,6 +572,39 @@ async function addPage(): Promise<void> {
   render();
 }
 
+async function renamePage(): Promise<void> {
+  if (!state || activePointer !== null || gestureBusy || pending.length > 0) {
+    return;
+  }
+
+  const page = activePage();
+
+  const name = prompt("Enter the new page name:", page.name);
+
+  if (name === null) return;
+
+  if (!name.trim()) {
+    statusText.textContent = "Page name cannot be empty";
+    return;
+  }
+
+  if (name.trim().length > 80) {
+    statusText.textContent = "Page name cannot exceed 80 characters";
+    return;
+  }
+
+  const ok = await send("renamePage", {
+    pageId: page.id,
+    name
+  });
+
+  if (ok) {
+    statusText.textContent = "Page renamed";
+  }
+
+  render();
+}
+
 element("#graph-form").addEventListener("submit", event => void plotGraph(event));
 
 selectButton.addEventListener("click", () => selectTool("select"));
@@ -585,6 +621,7 @@ pagePicker.addEventListener("change", () => {
 });
 
 addPageButton.addEventListener("click", () => void addPage());
+renamePageButton.addEventListener("click", () => void renamePage());
 
 window.addEventListener("keydown", event => {
   if (event.target instanceof HTMLInputElement && event.target.type === "text") {

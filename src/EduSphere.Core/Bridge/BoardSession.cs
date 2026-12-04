@@ -56,6 +56,10 @@ public sealed partial class BoardSession(string lessonPath, string title = "Unti
                 SetActivePage(root.GetProperty("payload"));
                 break;
 
+            case "renamePage":
+                RenamePage(root.GetProperty("payload"));
+                break;
+
             case "addObject":
                 AddObject(root.GetProperty("payload"));
                 break;
