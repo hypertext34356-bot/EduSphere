@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #ccc;
+  background: #f4f4f4;
+}
+
+button { padding: 8px 16px; font-size: 15px; }
+
+canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: white;
+  cursor: crosshair;
+  touch-action: none;
+}
