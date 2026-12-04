@@ -1,4 +1,5 @@
 type Point = [number, number];
+type Tool = "pen" | "eraser";
 
 interface BoardObject {
   type: "stroke" | "line" | "circle" | "polygon" | "text";
@@ -18,13 +19,24 @@ interface Page { id: string; layers: Layer[]; }
 interface State { canUndo: boolean; canRedo: boolean; lesson: { pages: Page[] }; }
 interface Reply { ok: boolean; result: State | null; error: string | null; }
 
-const canvas = document.querySelector<HTMLCanvasElement>("#board")!;
+const ERASER_RADIUS = 15;
+
+function element<T extends HTMLElement>(selector: string): T {
+  return document.querySelector<T>(selector)!;
+}
+
+const canvas = element<HTMLCanvasElement>("#board");
 const context = canvas.getContext("2d")!;
-const statusText = document.querySelector<HTMLSpanElement>("#status")!;
-const undoButton = document.querySelector<HTMLButtonElement>("#undo")!;
-const redoButton = document.querySelector<HTMLButtonElement>("#redo")!;
+const statusText = element<HTMLSpanElement>("#status");
+const penButton = element<HTMLButtonElement>("#pen");
+const eraserButton = element<HTMLButtonElement>("#eraser");
+const shapesBox = element<HTMLInputElement>("#shapes");
+const undoButton = element<HTMLButtonElement>("#undo");
+const redoButton = element<HTMLButtonElement>("#redo");
 
 let state: State | null = null;
+let tool: Tool = "pen";
+let gesture: Tool = "pen";
 let activePointer: number | null = null;
 let current: Point[] = [];
 const pending: Point[][] = [];
@@ -95,17 +107,20 @@ function drawObject(item: BoardObject): void {
       drawPath(toPoints(item.points!), item.width!);
       break;
     case "line":
-      drawPath(toPoints(item.points!), 2);
+      drawPath(toPoints(item.points!), 3);
       break;
     case "polygon":
-      drawPath(toPoints(item.points!), 2, true);
+      drawPath(toPoints(item.points!), 3, true);
       break;
-    case "circle":
-      context.lineWidth = 2;
+    case "circle": {
       context.beginPath();
       context.arc(item.x!, item.y!, item.radius!, 0, 2 * Math.PI);
+      const ratio = window.devicePixelRatio || 1;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.lineWidth = 3;
       context.stroke();
       break;
+    }
     case "text":
       context.font = `${item.height}px system-ui`;
       context.textBaseline = "top";
@@ -113,6 +128,17 @@ function drawObject(item: BoardObject): void {
       break;
   }
 
+  context.restore();
+}
+
+function drawEraser(): void {
+  const [x, y] = current[current.length - 1];
+  context.save();
+  context.strokeStyle = "#d33";
+  context.lineWidth = 1;
+  context.beginPath();
+  context.arc(x, y, ERASER_RADIUS, 0, 2 * Math.PI);
+  context.stroke();
   context.restore();
 }
 
@@ -129,7 +155,11 @@ function render(): void {
     .forEach(layer => layer.objects.forEach(drawObject));
 
   pending.forEach(points => drawPath(points, 3));
-  if (current.length > 0) drawPath(current, 3);
+
+  if (current.length > 0) {
+    if (gesture === "pen") drawPath(current, 3);
+    else drawEraser();
+  }
 
   undoButton.disabled = !state?.canUndo;
   redoButton.disabled = !state?.canRedo;
@@ -147,7 +177,7 @@ function pointOf(event: PointerEvent): Point {
   return [event.clientX - box.left, event.clientY - box.top];
 }
 
-async function finishStroke(): Promise<void> {
+async function finishGesture(): Promise<void> {
   const points = current;
   current = [];
   activePointer = null;
@@ -155,20 +185,37 @@ async function finishStroke(): Promise<void> {
   if (!state || points.length === 0) return;
 
   const page = state.lesson.pages[0];
+  const target = { pageId: page.id, layerId: page.layers[0].id };
+
+  if (gesture === "eraser") {
+    await send("erase", {
+      ...target,
+      points: points.flat(),
+      radius: ERASER_RADIUS
+    });
+    render();
+    return;
+  }
+
+  const id = crypto.randomUUID();
   pending.push(points);
 
-  await send("addObject", {
-    pageId: page.id,
-    layerId: page.layers[0].id,
+  let done = send("addObject", {
+    ...target,
     object: {
       type: "stroke",
-      id: crypto.randomUUID(),
+      id,
       transform: [1, 0, 0, 1, 0, 0],
       width: 3,
       points: points.flat()
     }
   });
 
+  if (shapesBox.checked) {
+    done = send("recognizeShape", { ...target, objectId: id });
+  }
+
+  await done;
   pending.splice(pending.indexOf(points), 1);
   render();
 }
@@ -176,6 +223,7 @@ async function finishStroke(): Promise<void> {
 canvas.addEventListener("pointerdown", event => {
   if (activePointer !== null || event.button !== 0 || !state) return;
   activePointer = event.pointerId;
+  gesture = tool;
   canvas.setPointerCapture(event.pointerId);
   current = [pointOf(event)];
   render();
@@ -189,7 +237,7 @@ canvas.addEventListener("pointermove", event => {
 });
 
 canvas.addEventListener("pointerup", event => {
-  if (event.pointerId === activePointer) void finishStroke();
+  if (event.pointerId === activePointer) void finishGesture();
 });
 
 canvas.addEventListener("pointercancel", event => {
@@ -198,6 +246,12 @@ canvas.addEventListener("pointercancel", event => {
   activePointer = null;
   render();
 });
+
+function selectTool(next: Tool): void {
+  tool = next;
+  penButton.setAttribute("aria-pressed", String(next === "pen"));
+  eraserButton.setAttribute("aria-pressed", String(next === "eraser"));
+}
 
 async function run(type: string, done = ""): Promise<void> {
   const ok = await send(type);
@@ -211,11 +265,12 @@ function openLesson(): void {
   }
 }
 
+penButton.addEventListener("click", () => selectTool("pen"));
+eraserButton.addEventListener("click", () => selectTool("eraser"));
 undoButton.addEventListener("click", () => void run("undo"));
 redoButton.addEventListener("click", () => void run("redo"));
-document.querySelector("#save")!
-  .addEventListener("click", () => void run("save", "Saved"));
-document.querySelector("#open")!.addEventListener("click", openLesson);
+element("#save").addEventListener("click", () => void run("save", "Saved"));
+element("#open").addEventListener("click", openLesson);
 
 window.addEventListener("keydown", event => {
   if (!event.metaKey && !event.ctrlKey) return;

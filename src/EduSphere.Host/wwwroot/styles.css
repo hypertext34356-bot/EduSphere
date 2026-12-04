@@ -27,3 +27,8 @@ canvas {
   cursor: crosshair;
   touch-action: none;
 }
+
+button[aria-pressed="true"] {
+  background: #1b1b1b;
+  color: white;
+}

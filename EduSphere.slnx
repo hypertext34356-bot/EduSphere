@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/EduSphere.Core/EduSphere.Core.csproj" />
+    <Project Path="src/EduSphere.Host/EduSphere.Host.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/EduSphere.Core.Tests/EduSphere.Core.Tests.csproj" />

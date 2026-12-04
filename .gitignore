@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+*.edus
+src/EduSphere.Host/wwwroot/js/

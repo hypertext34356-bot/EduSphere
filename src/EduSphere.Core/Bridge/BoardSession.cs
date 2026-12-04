@@ -2,7 +2,9 @@ using System.Text.Json;
 using EduSphere.Core.Commands;
 using EduSphere.Core.Documents;
 using EduSphere.Core.Geometry;
+using EduSphere.Core.Ink;
 using EduSphere.Core.Persistence;
+using EduSphere.Core.Recognition;
 
 namespace EduSphere.Core.Bridge;
 
@@ -51,6 +53,12 @@ public sealed class BoardSession(string lessonPath, string title = "Untitled les
             case "transformObject":
                 TransformObject(root.GetProperty("payload"));
                 break;
+            case "erase":
+                Erase(root.GetProperty("payload"));
+                break;
+            case "recognizeShape":
+                RecognizeShape(root.GetProperty("payload"));
+                break;
             case "undo":
                 _history.Undo();
                 break;
@@ -91,11 +99,8 @@ public sealed class BoardSession(string lessonPath, string title = "Untitled les
     private void TransformObject(JsonElement payload)
     {
         var layer = FindLayer(payload);
-        var item = layer.Find(payload.GetProperty("objectId").GetGuid())
-            ?? throw new InvalidOperationException("Object not found.");
-
-        var m = payload.GetProperty("matrix")
-            .EnumerateArray().Select(v => v.GetDouble()).ToArray();
+        var item = FindObject(layer, payload);
+        var m = Numbers(payload.GetProperty("matrix"));
 
         if (m.Length != 6)
             throw new ArgumentException("A matrix needs 6 numbers.");
@@ -103,6 +108,48 @@ public sealed class BoardSession(string lessonPath, string title = "Untitled les
         var change = new Transform2D(m[0], m[1], m[2], m[3], m[4], m[5]);
         _history.Execute(new TransformObjectCommand(item, change));
     }
+
+    private void Erase(JsonElement payload)
+    {
+        var layer = FindLayer(payload);
+        var values = Numbers(payload.GetProperty("points"));
+
+        if (values.Length % 2 != 0)
+            throw new ArgumentException("Point data is incomplete.");
+
+        var path = Enumerable.Range(0, values.Length / 2)
+            .Select(i => new Vector2D(values[2 * i], values[2 * i + 1]))
+            .ToArray();
+
+        var remaining = AreaEraser.Erase(
+            layer.Objects, path, payload.GetProperty("radius").GetDouble());
+
+        if (remaining is not null)
+            _history.Execute(new ReplaceObjectsCommand(layer, "Erase", remaining));
+    }
+
+    private void RecognizeShape(JsonElement payload)
+    {
+        var layer = FindLayer(payload);
+
+        if (FindObject(layer, payload) is not StrokeObject stroke)
+            throw new InvalidOperationException("Only a pen stroke can be recognized.");
+
+        if (ShapeRecognizer.Recognize(stroke) is not { } match)
+            return;
+
+        var items = layer.Objects.ToArray();
+        items[layer.IndexOf(stroke.Id)] = match.Shape;
+
+        _history.Execute(new ReplaceObjectsCommand(layer, "Recognize shape", items));
+    }
+
+    private static BoardObject FindObject(Layer layer, JsonElement payload) =>
+        layer.Find(payload.GetProperty("objectId").GetGuid())
+            ?? throw new InvalidOperationException("Object not found.");
+
+    private static double[] Numbers(JsonElement array) =>
+        array.EnumerateArray().Select(v => v.GetDouble()).ToArray();
 
     private Layer FindLayer(JsonElement payload)
     {
