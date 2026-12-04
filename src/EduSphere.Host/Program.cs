@@ -1,3 +1,4 @@
+using EduSphere.Core.Geometry3D;
 using EduSphere.Core.Bridge;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,21 @@ app.MapPost("/api/message", async (HttpRequest request) =>
     lock (gate)
     {
         return Results.Content(session.Handle(message), "application/json");
+    }
+});
+
+app.MapGet("/api/solid", (
+    string kind, double a, double b, double c,
+    bool cut, double position, double tilt, double gap) =>
+{
+    try
+    {
+        return Results.Json(
+            SolidScene.Build(kind, a, b, c, cut, position, tilt, gap));
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.BadRequest(ex.Message);
     }
 });
 
