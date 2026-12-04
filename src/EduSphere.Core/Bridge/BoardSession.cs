@@ -12,7 +12,7 @@ namespace EduSphere.Core.Bridge;
 /// Handles one JSON message at a time. The host chooses the file path,
 /// so the screen cannot read or write arbitrary files.
 /// </summary>
-public sealed class BoardSession(string lessonPath, string title = "Untitled lesson")
+public sealed partial class BoardSession(string lessonPath, string title = "Untitled lesson")
 {
     private LessonDocument _document = new(title);
     private CommandHistory _history = new();
@@ -40,6 +40,7 @@ public sealed class BoardSession(string lessonPath, string title = "Untitled les
 
     private void Apply(string? type, JsonElement root)
     {
+        _selectedId = null;
         switch (type)
         {
             case "getState":
@@ -58,6 +59,9 @@ public sealed class BoardSession(string lessonPath, string title = "Untitled les
                 break;
             case "recognizeShape":
                 RecognizeShape(root.GetProperty("payload"));
+                break;
+            case "select":
+                Select(root.GetProperty("payload"));
                 break;
             case "undo":
                 _history.Undo();
@@ -168,6 +172,7 @@ public sealed class BoardSession(string lessonPath, string title = "Untitled les
         return new
         {
             canUndo = _history.CanUndo,
+            selectedId = _selectedId,
             canRedo = _history.CanRedo,
             lesson = lesson.RootElement.Clone()
         };

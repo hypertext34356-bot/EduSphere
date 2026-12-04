@@ -1,5 +1,5 @@
 type Point = [number, number];
-type Tool = "pen" | "eraser";
+type Tool = "select" | "pen" | "eraser";
 
 interface BoardObject {
   type: "stroke" | "line" | "circle" | "polygon" | "text";
@@ -16,10 +16,17 @@ interface BoardObject {
 
 interface Layer { id: string; isVisible: boolean; objects: BoardObject[]; }
 interface Page { id: string; layers: Layer[]; }
-interface State { canUndo: boolean; canRedo: boolean; lesson: { pages: Page[] }; }
+interface State {
+  canUndo: boolean;
+  canRedo: boolean;
+  selectedId: string | null;
+  lesson: { pages: Page[] };
+}
 interface Reply { ok: boolean; result: State | null; error: string | null; }
 
 const ERASER_RADIUS = 15;
+const INK = "#1b1b1b";
+const HIGHLIGHT = "#1769e0";
 
 function element<T extends HTMLElement>(selector: string): T {
   return document.querySelector<T>(selector)!;
@@ -28,9 +35,11 @@ function element<T extends HTMLElement>(selector: string): T {
 const canvas = element<HTMLCanvasElement>("#board");
 const context = canvas.getContext("2d")!;
 const statusText = element<HTMLSpanElement>("#status");
+const selectButton = element<HTMLButtonElement>("#select");
 const penButton = element<HTMLButtonElement>("#pen");
 const eraserButton = element<HTMLButtonElement>("#eraser");
 const shapesBox = element<HTMLInputElement>("#shapes");
+const deleteButton = element<HTMLButtonElement>("#delete");
 const undoButton = element<HTMLButtonElement>("#undo");
 const redoButton = element<HTMLButtonElement>("#redo");
 
@@ -40,6 +49,10 @@ let gesture: Tool = "pen";
 let activePointer: number | null = null;
 let current: Point[] = [];
 const pending: Point[][] = [];
+let selectedId: string | null = null;
+let selection: Promise<string | null> = Promise.resolve(null);
+let dragStart: Point = [0, 0];
+let offset: Point = [0, 0];
 let nextId = 1;
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -72,6 +85,11 @@ function send(type: string, payload?: unknown): Promise<boolean> {
   return result;
 }
 
+function target(): { pageId: string; layerId: string } {
+  const page = state!.lesson.pages[0];
+  return { pageId: page.id, layerId: page.layers[0].id };
+}
+
 function drawPath(points: Point[], width: number, closed = false): void {
   context.lineWidth = width;
   context.beginPath();
@@ -100,6 +118,12 @@ function toPoints(values: number[]): Point[] {
 function drawObject(item: BoardObject): void {
   const t = item.transform;
   context.save();
+
+  if (item.id === selectedId) {
+    context.translate(offset[0], offset[1]);
+    context.strokeStyle = context.fillStyle = HIGHLIGHT;
+  }
+
   context.transform(t[0], t[2], t[1], t[3], t[4], t[5]);
 
   switch (item.type) {
@@ -148,7 +172,7 @@ function render(): void {
   context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
   context.lineCap = "round";
   context.lineJoin = "round";
-  context.strokeStyle = context.fillStyle = "#1b1b1b";
+  context.strokeStyle = context.fillStyle = INK;
 
   state?.lesson.pages[0].layers
     .filter(layer => layer.isVisible)
@@ -161,6 +185,7 @@ function render(): void {
     else drawEraser();
   }
 
+  deleteButton.disabled = !selectedId;
   undoButton.disabled = !state?.canUndo;
   redoButton.disabled = !state?.canRedo;
 }
@@ -177,19 +202,50 @@ function pointOf(event: PointerEvent): Point {
   return [event.clientX - box.left, event.clientY - box.top];
 }
 
+function startSelection([x, y]: Point): void {
+  dragStart = [x, y];
+  offset = [0, 0];
+  selectedId = null;
+
+  selection = send("select", { pageId: target().pageId, x, y }).then(ok => {
+    selectedId = ok ? state!.selectedId : null;
+    render();
+    return selectedId;
+  });
+}
+
+async function finishDrag(): Promise<void> {
+  activePointer = null;
+  const [dx, dy] = offset;
+  const id = await selection;
+
+  if (id && Math.hypot(dx, dy) > 2) {
+    await send("transformObject", {
+      ...target(),
+      objectId: id,
+      matrix: [1, 0, 0, 1, dx, dy]
+    });
+  }
+
+  offset = [0, 0];
+  render();
+}
+
 async function finishGesture(): Promise<void> {
+  if (gesture === "select") {
+    await finishDrag();
+    return;
+  }
+
   const points = current;
   current = [];
   activePointer = null;
 
   if (!state || points.length === 0) return;
 
-  const page = state.lesson.pages[0];
-  const target = { pageId: page.id, layerId: page.layers[0].id };
-
   if (gesture === "eraser") {
     await send("erase", {
-      ...target,
+      ...target(),
       points: points.flat(),
       radius: ERASER_RADIUS
     });
@@ -198,10 +254,11 @@ async function finishGesture(): Promise<void> {
   }
 
   const id = crypto.randomUUID();
+  const place = target();
   pending.push(points);
 
   let done = send("addObject", {
-    ...target,
+    ...place,
     object: {
       type: "stroke",
       id,
@@ -212,7 +269,7 @@ async function finishGesture(): Promise<void> {
   });
 
   if (shapesBox.checked) {
-    done = send("recognizeShape", { ...target, objectId: id });
+    done = send("recognizeShape", { ...place, objectId: id });
   }
 
   await done;
@@ -225,14 +282,24 @@ canvas.addEventListener("pointerdown", event => {
   activePointer = event.pointerId;
   gesture = tool;
   canvas.setPointerCapture(event.pointerId);
-  current = [pointOf(event)];
+
+  if (gesture === "select") startSelection(pointOf(event));
+  else current = [pointOf(event)];
+
   render();
 });
 
 canvas.addEventListener("pointermove", event => {
   if (event.pointerId !== activePointer) return;
-  const events = event.getCoalescedEvents?.() ?? [];
-  (events.length ? events : [event]).forEach(e => current.push(pointOf(e)));
+
+  if (gesture === "select") {
+    const [x, y] = pointOf(event);
+    offset = [x - dragStart[0], y - dragStart[1]];
+  } else {
+    const events = event.getCoalescedEvents?.() ?? [];
+    (events.length ? events : [event]).forEach(e => current.push(pointOf(e)));
+  }
+
   render();
 });
 
@@ -243,19 +310,32 @@ canvas.addEventListener("pointerup", event => {
 canvas.addEventListener("pointercancel", event => {
   if (event.pointerId !== activePointer) return;
   current = [];
+  offset = [0, 0];
   activePointer = null;
   render();
 });
 
 function selectTool(next: Tool): void {
   tool = next;
+  selectedId = null;
+  selectButton.setAttribute("aria-pressed", String(next === "select"));
   penButton.setAttribute("aria-pressed", String(next === "pen"));
   eraserButton.setAttribute("aria-pressed", String(next === "eraser"));
+  render();
 }
 
 async function run(type: string, done = ""): Promise<void> {
+  selectedId = null;
   const ok = await send(type);
   if (ok) statusText.textContent = done;
+  render();
+}
+
+async function deleteSelected(): Promise<void> {
+  if (!selectedId || activePointer !== null) return;
+  const objectId = selectedId;
+  selectedId = null;
+  await send("removeObject", { ...target(), objectId });
   render();
 }
 
@@ -265,14 +345,22 @@ function openLesson(): void {
   }
 }
 
+selectButton.addEventListener("click", () => selectTool("select"));
 penButton.addEventListener("click", () => selectTool("pen"));
 eraserButton.addEventListener("click", () => selectTool("eraser"));
+deleteButton.addEventListener("click", () => void deleteSelected());
 undoButton.addEventListener("click", () => void run("undo"));
 redoButton.addEventListener("click", () => void run("redo"));
 element("#save").addEventListener("click", () => void run("save", "Saved"));
 element("#open").addEventListener("click", openLesson);
 
 window.addEventListener("keydown", event => {
+  if (event.key === "Delete" || event.key === "Backspace") {
+    event.preventDefault();
+    void deleteSelected();
+    return;
+  }
+
   if (!event.metaKey && !event.ctrlKey) return;
   const key = event.key.toLowerCase();
 
