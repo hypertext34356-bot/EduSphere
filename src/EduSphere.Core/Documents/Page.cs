@@ -32,6 +32,16 @@ public sealed class Page
         return _layers.RemoveAll(l => l.Id == id) > 0;
     }
 
+    /// <summary>Used when loading a saved lesson.</summary>
+    internal void RestoreLayers(IReadOnlyCollection<Layer> layers)
+    {
+        if (layers.Count == 0)
+            throw new InvalidOperationException("A page needs at least one layer.");
+
+        _layers.Clear();
+        _layers.AddRange(layers);
+    }
+
     public BoardObject? FindObject(Guid id) =>
         _layers.Select(l => l.Find(id)).FirstOrDefault(o => o is not null);
 

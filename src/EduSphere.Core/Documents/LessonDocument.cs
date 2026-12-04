@@ -27,4 +27,14 @@ public sealed class LessonDocument
 
         return _pages.RemoveAll(p => p.Id == id) > 0;
     }
+
+    /// <summary>Used when loading a saved lesson.</summary>
+    internal void RestorePages(IReadOnlyCollection<Page> pages)
+    {
+        if (pages.Count == 0)
+            throw new InvalidOperationException("A lesson needs at least one page.");
+
+        _pages.Clear();
+        _pages.AddRange(pages);
+    }
 }
