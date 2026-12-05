@@ -151,6 +151,15 @@ function target(): { pageId: string; layerId: string } {
   };
 }
 
+function targetOf(objectId: string): { pageId: string; layerId: string } {
+  const page = activePage();
+  const layer = page.layers.find(
+    candidate => candidate.objects.some(item => item.id === objectId)
+  );
+
+  return { pageId: page.id, layerId: layer?.id ?? target().layerId };
+}
+
 function updatePageControls(): void {
   if (!state) {
     pagePicker.disabled = true;
@@ -438,7 +447,7 @@ async function finishDrag(): Promise<void> {
 
     if (id && Math.hypot(dx, dy) > 2) {
       await send("transformObject", {
-        ...target(),
+        ...targetOf(id),
         objectId: id,
         matrix: [1, 0, 0, 1, dx, dy]
       });
@@ -568,7 +577,7 @@ async function deleteSelected(): Promise<void> {
   const objectId = selectedId;
   selectedId = null;
 
-  await send("removeObject", { ...target(), objectId });
+  await send("removeObject", { ...targetOf(objectId), objectId });
   render();
 }
 
@@ -737,7 +746,10 @@ async function addLayer(): Promise<void> {
   current = [];
   offset = [0, 0];
 
-  const ok = await send("addLayer", { pageId: page.id });
+    const ok = await send("addLayer", {
+    pageId: page.id,
+    name: `Layer ${page.layers.length + 1}`
+  });
 
   if (ok) {
     const updatedPage = state.lesson.pages.find(candidate => candidate.id === page.id);
