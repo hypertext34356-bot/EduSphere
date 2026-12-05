@@ -130,19 +130,6 @@ header.dock {
   text-decoration: none;
 }
 
-.row > button.swatch {
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 2px solid var(--glass-line);
-  border-radius: 50%;
-  background: var(--swatch);
-}
-.row > button.swatch[aria-checked="true"] {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
 #layer-picker { min-width: 130px; padding: 0 8px; }
 #expression { flex: 1; min-width: 0; width: auto; padding: 0 10px; }
 
@@ -180,3 +167,74 @@ body.focus .dock { display: none; }
 #info { min-height: 1.4em; font-size: 17px; }
 input[type="checkbox"] { accent-color: var(--accent); }
 input[type="range"] { width: 150px; accent-color: var(--accent); }
+
+/* Theme dialog: sized for fingers on an interactive board. */
+.theme-dialog {
+  width: min(960px, 94vw);
+  max-height: 94dvh;
+  padding: 28px 32px;
+  border: 0;
+  border-radius: 24px;
+  background: white;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  overflow: auto;
+}
+.theme-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.theme-dialog h2 { margin: 0 0 18px; text-align: center; font-size: 28px; }
+
+.theme-tabs { display: flex; margin-bottom: 22px; }
+.theme-tab {
+  min-height: 56px;
+  padding: 0 32px;
+  border: 2px solid #00b894;
+  border-radius: 12px;
+  background: #00b894;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+}
+.theme-label { margin: 0 0 10px; font-size: 18px; color: #64748b; }
+
+.colour-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+}
+.colour-swatch {
+  position: relative;
+  min-height: 84px;
+  padding: 0;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-radius: 14px;
+  background: var(--c);
+}
+.colour-swatch[aria-checked="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #00e0b8;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  color: #00e0b8;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.theme-actions { display: flex; justify-content: center; gap: 24px; margin-top: 28px; }
+.pill {
+  min-width: 220px;
+  min-height: 64px;
+  border: 2px solid #94a3b8;
+  border-radius: 999px;
+  background: white;
+  font-size: 22px;
+  font-weight: 600;
+}
+.pill.primary { border-color: #00b894; color: #00a082; }

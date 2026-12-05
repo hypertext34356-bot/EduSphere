@@ -46,25 +46,52 @@ interface Reply {
 }
 
 const ERASER_RADIUS = 15;
-type BackgroundId = "white" | "green" | "black" | "blue";
-
-interface BoardBackground {
+interface BoardTheme {
   colour: string; // board colour
-  ink: string;    // default pen / text colour
+  ink: string;    // pen and text
   grid: string;   // graph grid lines
   axis: string;   // graph axes
   label: string;  // graph numbers
 }
 
-const BACKGROUNDS: Record<BackgroundId, BoardBackground> = {
-  white: { colour: "#ffffff", ink: "#1b1b1b", grid: "#e4e4e4", axis: "#666666", label: "#444444" },
-  green: { colour: "#2e5e3e", ink: "#f4f1e8", grid: "rgba(255,255,255,0.18)", axis: "rgba(255,255,255,0.65)", label: "#e9e6dc" },
-  black: { colour: "#101010", ink: "#f5f5f5", grid: "rgba(255,255,255,0.15)", axis: "rgba(255,255,255,0.6)", label: "#e0e0e0" },
-  blue:  { colour: "#1c3d6e", ink: "#f5f7fb", grid: "rgba(255,255,255,0.18)", axis: "rgba(255,255,255,0.65)", label: "#e3e9f4" }
-};
+// Same order as the SmartBoard Theme dialog: 4 rows of 6.
+const COLOURS: { name: string; hex: string }[] = [
+  { name: "Light grey", hex: "#f0f0f0" }, { name: "Ice", hex: "#e8f3f7" },
+  { name: "Mist green", hex: "#cfe6dc" }, { name: "Grey", hex: "#7f8285" },
+  { name: "Charcoal", hex: "#2b2b2b" },   { name: "Black", hex: "#000000" },
+
+  { name: "Sky blue", hex: "#8ab4e8" },   { name: "Mint", hex: "#6dcfaa" },
+  { name: "Light green", hex: "#97d070" },{ name: "Sand", hex: "#e1b274" },
+  { name: "Pink", hex: "#f48b9c" },       { name: "Lavender", hex: "#b79cef" },
+
+  { name: "Blue", hex: "#2a7bd0" },       { name: "Teal", hex: "#1f8a64" },
+  { name: "Green", hex: "#4a9a1f" },      { name: "Orange", hex: "#c2741c" },
+  { name: "Red", hex: "#c94448" },        { name: "Purple", hex: "#6a43ac" },
+
+  { name: "Midnight", hex: "#1b1f2a" },   { name: "Forest", hex: "#0d241c" },
+  { name: "Olive", hex: "#22321a" },      { name: "Brown", hex: "#3a2a16" },
+  { name: "Maroon", hex: "#451319" },     { name: "Indigo", hex: "#231b47" }
+];
 
 const BACKGROUND_KEY = "edusphere.background";
-let board: BoardBackground = BACKGROUNDS.white;
+const DEFAULT_COLOUR = COLOURS[0].hex; // change to "#0d241c" for dark green
+
+// Picks dark or light ink by the colour's brightness (WCAG luminance).
+function themeFor(hex: string): BoardTheme {
+  const [r, g, b] = [1, 3, 5]
+    .map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+  return luminance > 0.179
+    ? { colour: hex, ink: "#1b1b1b", grid: "rgba(0,0,0,0.12)", axis: "rgba(0,0,0,0.55)", label: "#444444" }
+    : { colour: hex, ink: "#f5f5f5", grid: "rgba(255,255,255,0.16)", axis: "rgba(255,255,255,0.62)", label: "#e6e6e6" };
+}
+
+let board: BoardTheme = themeFor(DEFAULT_COLOUR);
+let savedColour = DEFAULT_COLOUR;
+let pendingColour = DEFAULT_COLOUR;
 const HIGHLIGHT = "#1769e0";
 
 function element<T extends HTMLElement>(selector: string): T {
@@ -87,7 +114,9 @@ const renamePageButton = element<HTMLButtonElement>("#rename-page");
 const deletePageButton = element<HTMLButtonElement>("#delete-page");
 const layerPicker = element<HTMLSelectElement>("#layer-picker");
 const addLayerButton = element<HTMLButtonElement>("#add-layer");
-const backgroundPicker = element<HTMLDivElement>("#background-picker");
+const themeDialog = element<HTMLDialogElement>("#theme-dialog");
+const colourGrid = element<HTMLDivElement>("#colour-grid");
+const moreMenu = element<HTMLDivElement>("#more");
 
 let state: State | null = null;
 let tool: Tool = "pen";
@@ -399,35 +428,73 @@ function drawEraser(): void {
   context.restore();
 }
 
-function isBackgroundId(value: unknown): value is BackgroundId {
-  return typeof value === "string" && value in BACKGROUNDS;
+function isColour(value: unknown): value is string {
+  return typeof value === "string" && COLOURS.some(c => c.hex === value);
 }
 
-function loadBackground(): BackgroundId {
+function loadBackground(): string {
   try {
     const saved = localStorage.getItem(BACKGROUND_KEY);
-    return isBackgroundId(saved) ? saved : "white";
+    return isColour(saved) ? saved : DEFAULT_COLOUR;
   } catch {
-    return "white"; // storage blocked: fall back to default
+    return DEFAULT_COLOUR;
   }
 }
 
-function applyBackground(id: BackgroundId): void {
-  board = BACKGROUNDS[id];
-  document.body.style.setProperty("--board-bg", board.colour);
+function showColour(hex: string): void {
+  board = themeFor(hex);
+  document.body.style.setProperty("--board-bg", hex);
+  render();
+}
 
-  backgroundPicker
-    .querySelectorAll<HTMLButtonElement>("[data-background]")
-    .forEach(button =>
-      button.setAttribute("aria-checked", String(button.dataset.background === id)));
+function markSelected(hex: string): void {
+  colourGrid.querySelectorAll<HTMLButtonElement>(".colour-swatch").forEach(button =>
+    button.setAttribute("aria-checked", String(button.dataset.colour === hex)));
+}
+
+function buildColourGrid(): void {
+  COLOURS.forEach(({ name, hex }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "colour-swatch";
+    button.setAttribute("role", "radio");
+    button.setAttribute("aria-label", name);
+    button.title = name;
+    button.dataset.colour = hex;
+    button.style.setProperty("--c", hex);
+    colourGrid.append(button);
+  });
+}
+
+function openThemeDialog(): void {
+  pendingColour = savedColour;
+  markSelected(savedColour);
+
+  if (moreMenu.matches(":popover-open")) moreMenu.hidePopover();
+  themeDialog.showModal();
+}
+
+function chooseColour(hex: string): void {
+  pendingColour = hex;
+  markSelected(hex);
+  showColour(hex); // live preview
+}
+
+function confirmTheme(): void {
+  savedColour = pendingColour;
 
   try {
-    localStorage.setItem(BACKGROUND_KEY, id);
+    localStorage.setItem(BACKGROUND_KEY, savedColour);
   } catch {
     /* not critical */
   }
 
-  render();
+  themeDialog.close();
+}
+
+function cancelTheme(): void {
+  showColour(savedColour);
+  themeDialog.close();
 }
 
 function render(): void {
@@ -838,13 +905,16 @@ layerPicker.addEventListener("change", () => {
 
 addLayerButton.addEventListener("click", () => void addLayer());
 
-backgroundPicker.addEventListener("click", event => {
-  const button = (event.target as HTMLElement)
-    .closest<HTMLButtonElement>("[data-background]");
+element("#open-theme").addEventListener("click", openThemeDialog);
+element("#theme-ok").addEventListener("click", confirmTheme);
+element("#theme-cancel").addEventListener("click", cancelTheme);
+themeDialog.addEventListener("cancel", () => showColour(savedColour)); // Esc key
 
-  if (button && isBackgroundId(button.dataset.background)) {
-    applyBackground(button.dataset.background);
-  }
+colourGrid.addEventListener("click", event => {
+  const button = (event.target as HTMLElement)
+    .closest<HTMLButtonElement>("[data-colour]");
+
+  if (button?.dataset.colour) chooseColour(button.dataset.colour);
 });
 
 window.addEventListener("keydown", event => {
@@ -873,6 +943,8 @@ window.addEventListener("keydown", event => {
 
 new ResizeObserver(resize).observe(canvas);
 
-applyBackground(loadBackground());
+buildColourGrid();
+savedColour = loadBackground();
+showColour(savedColour);
 resize();
 void run("getState");

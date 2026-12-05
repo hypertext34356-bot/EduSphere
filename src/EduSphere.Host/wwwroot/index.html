@@ -26,6 +26,7 @@
     <symbol id="i-circuit" viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 3-10 2 5h4"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z M8 3v5h7V3 M8 21v-7h8v7"/></symbol>
     <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v11z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a4 4 0 0 0 4-4c0-5-4.5-10-9-10z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01"/></symbol>
   </svg>
 
   <canvas id="board"></canvas>
@@ -50,7 +51,7 @@
     <button id="hide-dock" type="button" class="icon-button" aria-label="Hide toolbar" title="Hide toolbar"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
   </header>
 
-  <div id="more" class="more" popover>
+    <div id="more" class="more" popover>
     <h2>Teach</h2>
     <form id="graph-form" class="row">
       <input id="expression" type="text" placeholder="y = x^2" autocomplete="off" aria-label="Function to plot">
@@ -62,11 +63,8 @@
     </div>
 
     <h2>Background</h2>
-    <div id="background-picker" class="row" role="radiogroup" aria-label="Board background">
-      <button type="button" class="swatch" role="radio" aria-checked="true"  data-background="white" style="--swatch:#ffffff" aria-label="White" title="White"></button>
-      <button type="button" class="swatch" role="radio" aria-checked="false" data-background="green" style="--swatch:#2e5e3e" aria-label="Green" title="Green"></button>
-      <button type="button" class="swatch" role="radio" aria-checked="false" data-background="black" style="--swatch:#101010" aria-label="Black" title="Black"></button>
-      <button type="button" class="swatch" role="radio" aria-checked="false" data-background="blue"  style="--swatch:#1c3d6e" aria-label="Blue"  title="Blue"></button>
+    <div class="row">
+      <button id="open-theme" type="button"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg> Background colour</button>
     </div>
 
     <h2>Lesson</h2>
@@ -86,11 +84,37 @@
       <select id="layer-picker" disabled aria-label="Drawing layer"></select>
       <button id="add-layer" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-add-layer"/></svg> Add layer</button>
     </div>
-  </div>
+  </div> <!-- end of #more: the dialog must come AFTER this line -->
+
+  <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-title">
+    <h2 id="theme-title">Theme</h2>
+    <div class="theme-tabs" role="tablist">
+      <button type="button" role="tab" class="theme-tab" aria-selected="true">Background</button>
+    </div>
+    <p class="theme-label">Color</p>
+    <div id="colour-grid" class="colour-grid" role="radiogroup" aria-label="Board colour"></div>
+    <div class="theme-actions">
+      <button id="theme-cancel" type="button" class="pill">Cancel</button>
+      <button id="theme-ok" type="button" class="pill primary">OK</button>
+    </div>
+  </dialog>
 
   <button id="show-dock" type="button" class="show-dock" aria-label="Show toolbar" title="Show toolbar" hidden><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
 
   <span id="status" role="status"></span>
+
+  <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-title">
+  <h2 id="theme-title">Theme</h2>
+  <div class="theme-tabs" role="tablist">
+    <button type="button" role="tab" class="theme-tab" aria-selected="true">Background</button>
+  </div>
+  <p class="theme-label">Color</p>
+  <div id="colour-grid" class="colour-grid" role="radiogroup" aria-label="Board colour"></div>
+  <div class="theme-actions">
+    <button id="theme-cancel" type="button" class="pill">Cancel</button>
+    <button id="theme-ok" type="button" class="pill primary">OK</button>
+  </div>
+  </dialog>
 
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/dock.js"></script>
