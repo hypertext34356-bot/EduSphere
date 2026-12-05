@@ -46,7 +46,25 @@ interface Reply {
 }
 
 const ERASER_RADIUS = 15;
-const INK = "#1b1b1b";
+type BackgroundId = "white" | "green" | "black" | "blue";
+
+interface BoardBackground {
+  colour: string; // board colour
+  ink: string;    // default pen / text colour
+  grid: string;   // graph grid lines
+  axis: string;   // graph axes
+  label: string;  // graph numbers
+}
+
+const BACKGROUNDS: Record<BackgroundId, BoardBackground> = {
+  white: { colour: "#ffffff", ink: "#1b1b1b", grid: "#e4e4e4", axis: "#666666", label: "#444444" },
+  green: { colour: "#2e5e3e", ink: "#f4f1e8", grid: "rgba(255,255,255,0.18)", axis: "rgba(255,255,255,0.65)", label: "#e9e6dc" },
+  black: { colour: "#101010", ink: "#f5f5f5", grid: "rgba(255,255,255,0.15)", axis: "rgba(255,255,255,0.6)", label: "#e0e0e0" },
+  blue:  { colour: "#1c3d6e", ink: "#f5f7fb", grid: "rgba(255,255,255,0.18)", axis: "rgba(255,255,255,0.65)", label: "#e3e9f4" }
+};
+
+const BACKGROUND_KEY = "edusphere.background";
+let board: BoardBackground = BACKGROUNDS.white;
 const HIGHLIGHT = "#1769e0";
 
 function element<T extends HTMLElement>(selector: string): T {
@@ -69,6 +87,7 @@ const renamePageButton = element<HTMLButtonElement>("#rename-page");
 const deletePageButton = element<HTMLButtonElement>("#delete-page");
 const layerPicker = element<HTMLSelectElement>("#layer-picker");
 const addLayerButton = element<HTMLButtonElement>("#add-layer");
+const backgroundPicker = element<HTMLDivElement>("#background-picker");
 
 let state: State | null = null;
 let tool: Tool = "pen";
@@ -296,14 +315,14 @@ function drawGraph(item: BoardObject): void {
   context.save();
 
   for (let i = -Math.floor(range); i <= range; i++) {
-    segment([x + i * unit, y - half], [x + i * unit, y + half], "#e4e4e4");
-    segment([x - half, y + i * unit], [x + half, y + i * unit], "#e4e4e4");
+    segment([x + i * unit, y - half], [x + i * unit, y + half], board.grid);
+    segment([x - half, y + i * unit], [x + half, y + i * unit], board.grid);
   }
 
-  segment([x - half, y], [x + half, y], "#666");
-  segment([x, y - half], [x, y + half], "#666");
+  segment([x - half, y], [x + half, y], board.axis);
+  segment([x, y - half], [x, y + half], board.axis);
 
-  context.fillStyle = "#444";
+  context.fillStyle = board.label;
   context.font = "12px system-ui";
 
   for (let n = 5; n <= range; n += 5) {
@@ -380,6 +399,37 @@ function drawEraser(): void {
   context.restore();
 }
 
+function isBackgroundId(value: unknown): value is BackgroundId {
+  return typeof value === "string" && value in BACKGROUNDS;
+}
+
+function loadBackground(): BackgroundId {
+  try {
+    const saved = localStorage.getItem(BACKGROUND_KEY);
+    return isBackgroundId(saved) ? saved : "white";
+  } catch {
+    return "white"; // storage blocked: fall back to default
+  }
+}
+
+function applyBackground(id: BackgroundId): void {
+  board = BACKGROUNDS[id];
+  document.body.style.setProperty("--board-bg", board.colour);
+
+  backgroundPicker
+    .querySelectorAll<HTMLButtonElement>("[data-background]")
+    .forEach(button =>
+      button.setAttribute("aria-checked", String(button.dataset.background === id)));
+
+  try {
+    localStorage.setItem(BACKGROUND_KEY, id);
+  } catch {
+    /* not critical */
+  }
+
+  render();
+}
+
 function render(): void {
   const ratio = window.devicePixelRatio || 1;
 
@@ -387,7 +437,7 @@ function render(): void {
   context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
   context.lineCap = "round";
   context.lineJoin = "round";
-  context.strokeStyle = context.fillStyle = INK;
+  context.strokeStyle = context.fillStyle = board.ink;
 
   const page = state?.lesson.pages.find(
     candidate => candidate.id === state!.activePageId
@@ -788,6 +838,15 @@ layerPicker.addEventListener("change", () => {
 
 addLayerButton.addEventListener("click", () => void addLayer());
 
+backgroundPicker.addEventListener("click", event => {
+  const button = (event.target as HTMLElement)
+    .closest<HTMLButtonElement>("[data-background]");
+
+  if (button && isBackgroundId(button.dataset.background)) {
+    applyBackground(button.dataset.background);
+  }
+});
+
 window.addEventListener("keydown", event => {
   if (event.target instanceof HTMLInputElement && event.target.type === "text") {
     return;
@@ -814,5 +873,6 @@ window.addEventListener("keydown", event => {
 
 new ResizeObserver(resize).observe(canvas);
 
+applyBackground(loadBackground());
 resize();
 void run("getState");

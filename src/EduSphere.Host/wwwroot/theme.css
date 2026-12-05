@@ -5,7 +5,7 @@
   --accent: #2563eb;
 }
 
-body { height: 100dvh; background: white; }
+body { height: 100dvh; background: var(--board-bg, white); }
 
 button, select, input, header a { font: 500 15px system-ui, sans-serif; color: var(--ink); }
 
@@ -128,6 +128,19 @@ header.dock {
   background: white;
   color: var(--ink);
   text-decoration: none;
+}
+
+.row > button.swatch {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid var(--glass-line);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.row > button.swatch[aria-checked="true"] {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 #layer-picker { min-width: 130px; padding: 0 8px; }
