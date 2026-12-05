@@ -131,7 +131,9 @@ public class StyleTests
         string Add(string colourField) => session.Handle($$"""
             {"id":2,"type":"addObject","payload":{"pageId":"{{pageId}}","layerId":"{{layerId}}",
             "object":{"type":"stroke","id":"{{Guid.NewGuid()}}","transform":[1,0,0,1,0,0],
-            "width":4,{{colourField}}"points":[0,0,5,5]}}}
+            "width":4,{{colourField}}"points":[0,0,5,5]}
+            }
+            }
             """);
 
         Assert.Contains("\"ok\":false", Add("\"colour\":\"red\","));
