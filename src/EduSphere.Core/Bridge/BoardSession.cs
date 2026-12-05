@@ -64,6 +64,10 @@ public sealed partial class BoardSession(string lessonPath, string title = "Unti
                 DeletePage(root.GetProperty("payload"));
                 break;
 
+            case "addLayer":
+                AddLayer(root.GetProperty("payload"));
+                break;
+
             case "addObject":
                 AddObject(root.GetProperty("payload"));
                 break;
@@ -197,7 +201,7 @@ public sealed partial class BoardSession(string lessonPath, string title = "Unti
 
     private object State()
     {
-        if (_activePageId == Guid.Empty)
+        if (!_document.Pages.Any(p => p.Id == _activePageId))
             _activePageId = _document.Pages[0].Id;
 
         using var lesson = JsonDocument.Parse(LessonSerializer.Serialize(_document));

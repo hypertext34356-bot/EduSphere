@@ -44,6 +44,19 @@ select:disabled {
   font: inherit;
 }
 
+.layer-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+#layer-picker {
+  min-width: 120px;
+  padding: 7px;
+  font: inherit;
+}
+
 canvas {
   flex: 1;
   min-height: 0;

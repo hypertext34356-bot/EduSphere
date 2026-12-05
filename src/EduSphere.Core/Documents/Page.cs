@@ -24,6 +24,19 @@ public sealed class Page
         return layer;
     }
 
+    internal void InsertLayer(int index, Layer layer)
+    {
+        ArgumentNullException.ThrowIfNull(layer);
+
+        if (index < 0 || index > _layers.Count)
+            throw new ArgumentOutOfRangeException(nameof(index));
+
+        if (_layers.Any(existing => existing.Id == layer.Id))
+            throw new InvalidOperationException("This layer is already on the page.");
+
+        _layers.Insert(index, layer);
+    }
+
     public bool RemoveLayer(Guid id)
     {
         if (_layers.Count == 1)

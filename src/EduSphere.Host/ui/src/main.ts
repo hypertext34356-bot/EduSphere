@@ -19,6 +19,7 @@ interface BoardObject {
 
 interface Layer {
   id: string;
+  name: string;
   isVisible: boolean;
   objects: BoardObject[];
 }
@@ -66,6 +67,8 @@ const pagePicker = element<HTMLSelectElement>("#page-picker");
 const addPageButton = element<HTMLButtonElement>("#add-page");
 const renamePageButton = element<HTMLButtonElement>("#rename-page");
 const deletePageButton = element<HTMLButtonElement>("#delete-page");
+const layerPicker = element<HTMLSelectElement>("#layer-picker");
+const addLayerButton = element<HTMLButtonElement>("#add-layer");
 
 let state: State | null = null;
 let tool: Tool = "pen";
@@ -74,6 +77,7 @@ let activePointer: number | null = null;
 let current: Point[] = [];
 const pending: Point[][] = [];
 let selectedId: string | null = null;
+let activeLayerId: string | null = null;
 let selection: Promise<string | null> = Promise.resolve(null);
 let dragStart: Point = [0, 0];
 let offset: Point = [0, 0];
@@ -130,13 +134,21 @@ function activePage(): Page {
 
 function target(): { pageId: string; layerId: string } {
   const page = activePage();
-  const layer = page.layers[0];
+
+  const layer = page.layers.find(
+    candidate => candidate.id === activeLayerId
+  ) ?? page.layers[0];
 
   if (!layer) {
     throw new Error("The active page has no drawing layer.");
   }
 
-  return { pageId: page.id, layerId: layer.id };
+  activeLayerId = layer.id;
+
+  return {
+    pageId: page.id,
+    layerId: layer.id
+  };
 }
 
 function updatePageControls(): void {
@@ -178,6 +190,59 @@ function updatePageControls(): void {
   addPageButton.disabled = busy;
   renamePageButton.disabled = busy || !active;
   deletePageButton.disabled = busy || !active || pages.length <= 1;
+}
+
+function updateLayerControls(): void {
+  if (!state) {
+    layerPicker.disabled = true;
+    addLayerButton.disabled = true;
+    return;
+  }
+
+  const page = activePage();
+
+  if (!page.layers.some(layer => layer.id === activeLayerId)) {
+    activeLayerId = page.layers[0]?.id ?? null;
+  }
+
+  const optionsChanged =
+    layerPicker.options.length !== page.layers.length ||
+    page.layers.some((layer, index) => {
+      const option = layerPicker.options[index];
+      const label = layer.isVisible
+        ? layer.name
+        : `${layer.name} (hidden)`;
+
+      return !option ||
+        option.value !== layer.id ||
+        option.textContent !== label;
+    });
+
+  if (optionsChanged) {
+    layerPicker.replaceChildren();
+
+    page.layers.forEach(layer => {
+      const option = document.createElement("option");
+      option.value = layer.id;
+      option.textContent = layer.isVisible
+        ? layer.name
+        : `${layer.name} (hidden)`;
+
+      layerPicker.append(option);
+    });
+  }
+
+  if (activeLayerId) {
+    layerPicker.value = activeLayerId;
+  }
+
+  const busy =
+    activePointer !== null ||
+    gestureBusy ||
+    pending.length > 0;
+
+  layerPicker.disabled = busy || page.layers.length === 0;
+  addLayerButton.disabled = busy;
 }
 
 function drawPath(points: Point[], width: number, closed = false): void {
@@ -335,6 +400,7 @@ function render(): void {
   redoButton.disabled = !state?.canRedo;
 
   updatePageControls();
+  updateLayerControls();
 }
 
 function resize(): void {
@@ -550,6 +616,7 @@ async function switchPage(pageId: string): Promise<void> {
   }
 
   selectedId = null;
+  activeLayerId = null;
   current = [];
   offset = [0, 0];
 
@@ -641,6 +708,49 @@ async function deletePage(): Promise<void> {
   render();
 }
 
+function switchLayer(layerId: string): void {
+  if (!state) return;
+
+  if (activePointer !== null || gestureBusy || pending.length > 0) {
+    if (activeLayerId) layerPicker.value = activeLayerId;
+    return;
+  }
+
+  const page = activePage();
+  if (page.layers.some(layer => layer.id === layerId)) {
+    activeLayerId = layerId;
+    selectedId = null;
+    current = [];
+    offset = [0, 0];
+  }
+
+  render();
+}
+
+async function addLayer(): Promise<void> {
+  if (!state || activePointer !== null || gestureBusy || pending.length > 0) {
+    return;
+  }
+
+  const page = activePage();
+  selectedId = null;
+  current = [];
+  offset = [0, 0];
+
+  const ok = await send("addLayer", { pageId: page.id });
+
+  if (ok) {
+    const updatedPage = state.lesson.pages.find(candidate => candidate.id === page.id);
+    const newestLayer = updatedPage?.layers[updatedPage.layers.length - 1];
+    if (newestLayer) {
+      activeLayerId = newestLayer.id;
+    }
+    statusText.textContent = "Layer added";
+  }
+
+  render();
+}
+
 element("#graph-form").addEventListener("submit", event => void plotGraph(event));
 
 selectButton.addEventListener("click", () => selectTool("select"));
@@ -659,6 +769,12 @@ pagePicker.addEventListener("change", () => {
 addPageButton.addEventListener("click", () => void addPage());
 renamePageButton.addEventListener("click", () => void renamePage());
 deletePageButton.addEventListener("click", () => void deletePage());
+
+layerPicker.addEventListener("change", () => {
+  switchLayer(layerPicker.value);
+});
+
+addLayerButton.addEventListener("click", () => void addLayer());
 
 window.addEventListener("keydown", event => {
   if (event.target instanceof HTMLInputElement && event.target.type === "text") {
