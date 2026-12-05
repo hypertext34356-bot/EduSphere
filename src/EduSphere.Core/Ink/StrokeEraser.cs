@@ -52,11 +52,11 @@ public static class StrokeEraser
         Flush();
         return erased ? pieces : null;
 
-        void Flush()
+                void Flush()
         {
             if (current.Count >= 2)
-                pieces.Add(new StrokeObject(current, stroke.Width));
                 pieces.Add(new StrokeObject(current, stroke.Width) { Colour = stroke.Colour });
+
             current.Clear();
         }
     }
