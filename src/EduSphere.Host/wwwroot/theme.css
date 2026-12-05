@@ -34,7 +34,7 @@ svg.icon {
 }
 
 /* Lab pages: a light toolbar below the drawing area. */
-canvas { order: 0; }
+canvas { order: 0; background: var(--board-bg, white); }
 
 header {
   order: 1;
