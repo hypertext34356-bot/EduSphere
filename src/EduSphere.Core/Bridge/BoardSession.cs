@@ -175,6 +175,9 @@ public sealed partial class BoardSession(string lessonPath, string title = "Unti
 
         if (ShapeRecognizer.Recognize(stroke) is not { } match)
             return;
+        
+        match.Shape.Colour = stroke.Colour;
+        match.Shape.Thickness = stroke.Thickness;
 
         var items = layer.Objects.ToArray();
         items[layer.IndexOf(stroke.Id)] = match.Shape;

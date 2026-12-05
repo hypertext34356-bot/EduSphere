@@ -56,6 +56,7 @@ public static class StrokeEraser
         {
             if (current.Count >= 2)
                 pieces.Add(new StrokeObject(current, stroke.Width));
+                pieces.Add(new StrokeObject(current, stroke.Width) { Colour = stroke.Colour });
             current.Clear();
         }
     }

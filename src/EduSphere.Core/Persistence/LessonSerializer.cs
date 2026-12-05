@@ -89,7 +89,7 @@ public static partial class LessonSerializer
         var t = item.Transform;
         double[] m = [t.M11, t.M12, t.M21, t.M22, t.OffsetX, t.OffsetY];
 
-        return item switch
+        ObjectDto dto = item switch
         {
             StrokeObject s => new StrokeDto(s.Id, m, s.Width, Flatten(s.Points)),
             LineObject l => new LineDto(l.Id, m, Flatten([l.Line.Start, l.Line.End])),
@@ -102,6 +102,7 @@ public static partial class LessonSerializer
                 g.Id, m, g.Expression.Text, g.Origin.X, g.Origin.Y, g.Unit, g.Range),
             _ => throw new NotSupportedException($"Cannot save {item.GetType().Name}.")
         };
+        return dto with { Colour = item.Colour, Thickness = item.Thickness };
     }
 
     private static BoardObject FromDto(ObjectDto dto)
@@ -120,6 +121,10 @@ public static partial class LessonSerializer
                 new Vector2D(g.X, g.Y), g.Unit, g.Range, g.Id),
             _ => throw new NotSupportedException("Unknown object type.")
         };
+
+        item.Colour = dto.Colour;               // validated: only #rrggbb or null
+        if (dto is not StrokeDto && dto.Thickness is { } thickness)
+        item.Thickness = thickness;         // strokes keep using "width"
 
         var m = dto.Transform;
         if (m.Length != 6)

@@ -238,3 +238,64 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
   font-weight: 600;
 }
 .pill.primary { border-color: #00b894; color: #00a082; }
+
+/* ---- Pen colours and thickness ---- */
+.pen-dock { display: inline-flex; align-items: center; gap: 2px; }
+
+.dock .pen-swatch,
+.row > button.pen-swatch {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c);
+  background-clip: content-box;
+}
+
+/* "Auto" is half black, half white: it follows the board. */
+.dock .pen-swatch.auto,
+.row > button.pen-swatch.auto {
+  background: linear-gradient(135deg, #111 50%, #fff 50%);
+  background-clip: content-box;
+}
+
+.dock .pen-swatch[aria-checked="true"],
+.row > button.pen-swatch[aria-checked="true"] {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+/* A dot on the pen button shows the colour in use. */
+#pen { position: relative; }
+#pen::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pen-dot, currentColor);
+  box-shadow: 0 0 0 2px white;
+}
+
+.thickness-menu { width: min(300px, calc(100vw - 24px)); }
+.thickness-menu:popover-open { display: grid; gap: 6px; } /* not plain "display": it would show while closed */
+
+.thickness-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  font-size: 17px;
+  text-align: left;
+}
+.thickness-option[aria-checked="true"] { border-color: var(--accent); background: #eef4ff; }
+.thickness-line { flex: 0 0 96px; border-radius: 999px; background: currentColor; }

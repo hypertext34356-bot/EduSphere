@@ -16,7 +16,11 @@ internal sealed record LayerDto(Guid Id, string Name, bool IsVisible, List<Objec
 [JsonDerivedType(typeof(PolygonDto), "polygon")]
 [JsonDerivedType(typeof(TextDto), "text")]
 [JsonDerivedType(typeof(GraphDto), "graph")]
-internal abstract record ObjectDto(Guid Id, double[] Transform);
+internal abstract record ObjectDto(Guid Id, double[] Transform)
+{
+    public string? Colour { get; init; }
+    public double? Thickness { get; init; }
+}
 
 internal sealed record StrokeDto(Guid Id, double[] Transform, double Width, double[] Points)
     : ObjectDto(Id, Transform);

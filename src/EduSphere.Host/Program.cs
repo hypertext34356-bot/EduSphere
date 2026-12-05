@@ -3,6 +3,9 @@ using EduSphere.Core.Geometry3D;
 using EduSphere.Core.Bridge;
 
 var builder = WebApplication.CreateBuilder(args);
+// Messages are small. Refuse anything bigger before it is read into memory.
+builder.WebHost.ConfigureKestrel(options =>
+options.Limits.MaxRequestBodySize = 4 * 1024 * 1024);
 
 // Only accept requests addressed to this computer.
 builder.Configuration["AllowedHosts"] = "localhost";
