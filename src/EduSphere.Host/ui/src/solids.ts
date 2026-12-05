@@ -233,6 +233,6 @@ kind.addEventListener("change", chooseShape);
 ["a", "b", "c", "cut", "position", "tilt", "gap"].forEach(id =>
   input(id).addEventListener("input", () => void load()));
 
-window.addEventListener("resize", resize);
+new ResizeObserver(resize).observe(canvas);
 resize();
 chooseShape();

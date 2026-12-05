@@ -322,5 +322,5 @@ function resize(): void {
   render();
 }
 
-window.addEventListener("resize", resize);
+new ResizeObserver(resize).observe(canvas);
 resize();

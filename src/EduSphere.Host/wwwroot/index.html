@@ -5,40 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EduSphere</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <header>
     <strong>EduSphere</strong>
 
-    <label class="page-control" for="page-picker">
-      Page
+    <div class="group">
+      <button id="select" aria-pressed="false">Select</button>
+      <button id="pen" aria-pressed="true">Pen</button>
+      <button id="eraser" aria-pressed="false">Eraser</button>
+      <label><input type="checkbox" id="shapes"> Auto shapes</label>
+    </div>
+
+    <div class="group">
+      <button id="undo">Undo</button>
+      <button id="redo">Redo</button>
+      <button id="delete" disabled>Delete</button>
+    </div>
+
+    <div class="group">
       <select id="page-picker" disabled aria-label="Active lesson page"></select>
-    </label>
-    <button id="add-page" disabled type="button">+ Add page</button>
-    <button id="rename-page" disabled type="button">Rename page</button>
-    <button id="delete-page" disabled type="button">Delete page</button>
-    <label class="layer-control" for="layer-picker">
-      Layer
-    <select id="layer-picker" disabled aria-label="Active drawing layer"></select>
-    </label>
-    <button id="add-layer" disabled type="button">+ Add layer</button>
+      <button id="add-page" disabled type="button">+ Page</button>
+      <button id="rename-page" disabled type="button">Rename</button>
+      <button id="delete-page" disabled type="button">Remove page</button>
+    </div>
 
-    <button id="select" aria-pressed="false">Select</button>
-    <button id="pen" aria-pressed="true">Pen</button>
-    <button id="eraser" aria-pressed="false">Eraser</button>
-    <label><input type="checkbox" id="shapes"> Auto shapes</label>
-    <button id="delete" disabled>Delete</button>
-    <button id="undo">Undo</button>
-    <button id="redo">Redo</button>
-    <button id="save">Save</button>
-    <button id="open">Open</button>
-    <a href="solids.html" target="_blank">3D solids</a>
-    <a href="circuit.html" target="_blank">Circuit lab</a>
+    <div class="group">
+      <select id="layer-picker" disabled aria-label="Active drawing layer"></select>
+      <button id="add-layer" disabled type="button">+ Layer</button>
+    </div>
 
-    <form id="graph-form">
-      <input id="expression" type="text" placeholder="y = x^2" autocomplete="off">
+    <form id="graph-form" class="group">
+      <input id="expression" type="text" placeholder="y = x^2" autocomplete="off" aria-label="Function to plot">
       <button>Plot</button>
     </form>
+
+    <div class="group">
+      <a href="solids.html">3D solids</a>
+      <a href="circuit.html">Circuit lab</a>
+      <button id="save">Save</button>
+      <button id="open">Open</button>
+    </div>
 
     <span id="status" role="status"></span>
   </header>

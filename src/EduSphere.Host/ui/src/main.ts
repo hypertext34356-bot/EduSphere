@@ -812,7 +812,7 @@ window.addEventListener("keydown", event => {
   }
 });
 
-window.addEventListener("resize", resize);
+new ResizeObserver(resize).observe(canvas);
 
 resize();
 void run("getState");
