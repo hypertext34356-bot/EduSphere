@@ -1,6 +1,7 @@
 import { DEFAULT_BOARD_COLOUR, DEFAULT_PEN, themeFor } from "./palette.js";
 import type {
-  BoardTheme, PendingStroke, Pen, Point, State, Tool
+  BoardTheme, Mat, PendingStroke, Pen, Point, SelectionFrame, SelectionGesture,
+  SelectMode, State, Tool
 } from "./types.js";
 
 /** Everything the screen needs to remember, in one place. */
@@ -20,6 +21,11 @@ export interface Store {
   board: BoardTheme;
   pen: Pen;        // what the teacher has chosen
   gesturePen: Pen; // the pen as it was when the current stroke began
+  selectMode: SelectMode;
+  selectionGesture: SelectionGesture | null;
+  preview: Mat | null;                  // live transform of the selected items
+  previewFrame: SelectionFrame | null;  // where the frame will be after it
+  snapRotation: boolean;
 }
 
 export const store: Store = {
@@ -37,8 +43,18 @@ export const store: Store = {
   gestureBusy: false,
   board: themeFor(DEFAULT_BOARD_COLOUR),
   pen: { ...DEFAULT_PEN },
-  gesturePen: { ...DEFAULT_PEN }
+  gesturePen: { ...DEFAULT_PEN },
+  selectMode: "tap",
+  selectionGesture: null,
+  preview: null,
+  previewFrame: null,
+  snapRotation: false
 };
+
+/** True while something is being saved. */
+export function isWorking(): boolean {
+  return store.gestureBusy || store.pending.length > 0;
+}
 
 /** True while a stroke is being drawn or saved. Page and layer changes wait. */
 export function isBusy(): boolean {

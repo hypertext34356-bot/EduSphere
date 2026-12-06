@@ -299,3 +299,22 @@ input[type="range"] { width: 150px; accent-color: var(--accent); }
 }
 .thickness-option[aria-checked="true"] { border-color: var(--accent); background: #eef4ff; }
 .thickness-line { flex: 0 0 96px; border-radius: 999px; background: currentColor; }
+
+/* ---- Selection ---- */
+.dock .select-caret { width: 28px; margin-left: -6px; }
+
+.selection-bar {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--glass-line, rgba(0, 0, 0, 0.12));
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+}
+.selection-bar[hidden] { display: none; }
+.selection-bar .snap { width: 52px; font-size: 16px; font-weight: 600; }
+.selection-bar .snap[aria-pressed="true"] { background: var(--accent); color: white; }
+.selection-bar .danger { color: #c62828; }

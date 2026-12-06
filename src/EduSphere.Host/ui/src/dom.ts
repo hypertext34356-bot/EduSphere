@@ -39,3 +39,12 @@ export const penDock = element<HTMLSpanElement>("#pen-dock");
 export const penMore = element<HTMLDivElement>("#pen-more");
 export const thicknessButton = element<HTMLButtonElement>("#thickness-button");
 export const thicknessMenu = element<HTMLDivElement>("#thickness");
+
+export const selectModeButton = element<HTMLButtonElement>("#select-mode-button");
+export const selectModeMenu = element<HTMLDivElement>("#select-mode");
+
+export const selectionBar = element<HTMLDivElement>("#selection-bar");
+export const barRotateLeft = element<HTMLButtonElement>("#selection-rotate-left");
+export const barRotateRight = element<HTMLButtonElement>("#selection-rotate-right");
+export const barSnap = element<HTMLButtonElement>("#selection-snap");
+export const barDelete = element<HTMLButtonElement>("#selection-delete");

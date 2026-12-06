@@ -6,10 +6,12 @@ import { initPages } from "./pages.js";
 import { initPens } from "./pens.js";
 import { initPointer } from "./pointer.js";
 import { resize } from "./render.js";
+import { initSelection } from "./selection.js";
 import { initTheme } from "./theme.js";
 import { initTools } from "./tools.js";
 
 initTools();
+initSelection();
 initPointer();
 initPages();
 initLayers();

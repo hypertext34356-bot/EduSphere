@@ -2,41 +2,94 @@ import {
   canvas, context, deleteButton, redoButton, undoButton
 } from "./dom.js";
 import { store } from "./store.js";
-import type { BoardObject, Point } from "./types.js";
+import type { BoardObject, PartialPreview, Point, SelectionInfo } from "./types.js";
 
 export const ERASER_RADIUS = 15;
+export const HIGHLIGHT = "#1769e0";
 
-const HIGHLIGHT = "#1769e0";
 const DEFAULT_SHAPE_WIDTH = 3;
 
-// Other modules (pages, layers, pens) register here, so that drawing never
-// has to import them. This keeps the modules free of circular imports.
+/**
+ * "all" draws everything. While a selection is being moved, resized or
+ * turned, "static" draws what stays still (once, into a cached picture) and
+ * "dynamic" draws only the selected parts on every frame.
+ */
+type Pass = "all" | "static" | "dynamic";
+
+/** Where drawing goes. Normally the screen; briefly the cached picture. */
+let c: CanvasRenderingContext2D = context;
+let frozen: HTMLCanvasElement | null = null;
+
+// Other modules register here, so that drawing never has to import them.
+// This keeps the modules free of circular imports.
 const afterRender: (() => void)[] = [];
+const overlays: ((ctx: CanvasRenderingContext2D) => void)[] = [];
 
 export function onRender(hook: () => void): void {
   afterRender.push(hook);
 }
 
+/** Drawn on top of the board on every frame (selection frame, marquee). */
+export function onDraw(hook: (ctx: CanvasRenderingContext2D) => void): void {
+  overlays.push(hook);
+}
+
+// ---- Which objects the area selection holds ----
+
+interface Marked {
+  whole: Set<string>;
+  partial: Map<string, PartialPreview>;
+}
+
+let markedFor: SelectionInfo | null = null;
+let markedValue: Marked | null = null;
+
+function marked(): Marked | null {
+  const selection = store.state?.selection ?? null;
+
+  if (!selection) {
+    markedFor = null;
+    markedValue = null;
+    return null;
+  }
+
+  if (selection !== markedFor) {
+    markedFor = selection;
+    markedValue = {
+      whole: new Set(selection.wholeIds),
+      partial: new Map(selection.partial.map(p => [p.objectId, p] as const))
+    };
+  }
+
+  return markedValue;
+}
+
+// ---- Drawing ----
+
 /** null means automatic: follow the board's ink colour. */
 function setInk(colour: string | null | undefined): void {
-  context.strokeStyle = context.fillStyle = colour ?? store.board.ink;
+  c.strokeStyle = c.fillStyle = colour ?? store.board.ink;
+}
+
+function applyPreview(): void {
+  if (store.preview) c.transform(...store.preview);
 }
 
 function drawPath(points: Point[], width: number, closed = false): void {
-  context.lineWidth = width;
-  context.beginPath();
+  c.lineWidth = width;
+  c.beginPath();
 
   if (points.length === 1) {
-    context.arc(points[0][0], points[0][1], width / 2, 0, 2 * Math.PI);
-    context.fill();
+    c.arc(points[0][0], points[0][1], width / 2, 0, 2 * Math.PI);
+    c.fill();
     return;
   }
 
   points.forEach(([x, y], i) =>
-    i === 0 ? context.moveTo(x, y) : context.lineTo(x, y));
+    i === 0 ? c.moveTo(x, y) : c.lineTo(x, y));
 
-  if (closed) context.closePath();
-  context.stroke();
+  if (closed) c.closePath();
+  c.stroke();
 }
 
 function toPoints(values: number[]): Point[] {
@@ -58,11 +111,11 @@ function drawGraph(item: BoardObject): void {
   const { board } = store;
 
   const segment = (from: Point, to: Point, colour: string) => {
-    context.strokeStyle = colour;
+    c.strokeStyle = colour;
     drawPath([from, to], 1);
   };
 
-  context.save();
+  c.save();
 
   for (let i = -Math.floor(range); i <= range; i++) {
     segment([x + i * unit, y - half], [x + i * unit, y + half], board.grid);
@@ -72,37 +125,72 @@ function drawGraph(item: BoardObject): void {
   segment([x - half, y], [x + half, y], board.axis);
   segment([x, y - half], [x, y + half], board.axis);
 
-  context.fillStyle = board.label;
-  context.font = "12px system-ui";
+  c.fillStyle = board.label;
+  c.font = "12px system-ui";
 
   for (let n = 5; n <= range; n += 5) {
-    context.fillText(String(n), x + n * unit - 6, y + 14);
-    context.fillText(String(-n), x - n * unit - 8, y + 14);
-    context.fillText(String(n), x + 4, y - n * unit + 4);
-    context.fillText(String(-n), x + 4, y + n * unit + 4);
+    c.fillText(String(n), x + n * unit - 6, y + 14);
+    c.fillText(String(-n), x - n * unit - 8, y + 14);
+    c.fillText(String(n), x + 4, y - n * unit + 4);
+    c.fillText(String(-n), x + 4, y + n * unit + 4);
   }
 
-  context.restore();
+  c.restore();
 
-  context.font = "14px system-ui";
-  context.fillText(`y = ${item.expression}`, x - half + 6, y - half + 18);
+  c.font = "14px system-ui";
+  c.fillText(`y = ${item.expression}`, x - half + 6, y - half + 18);
   store.state?.graphs[item.id]?.forEach(piece => drawPath(toPoints(piece), 2));
 }
 
-function drawObject(item: BoardObject): void {
+/** A stroke cut by the selection: the outside stays, the inside follows the preview. */
+function drawPartial(item: BoardObject, part: PartialPreview, pass: Pass): void {
+  const width = item.width ?? item.thickness ?? DEFAULT_SHAPE_WIDTH;
+
+  if (pass !== "dynamic") {
+    c.save();
+    setInk(item.colour);
+    part.outside.forEach(run => drawPath(toPoints(run), width));
+    c.restore();
+  }
+
+  if (pass !== "static") {
+    c.save();
+    applyPreview();
+    c.strokeStyle = c.fillStyle = HIGHLIGHT;
+    part.inside.forEach(run => drawPath(toPoints(run), width));
+    c.restore();
+  }
+}
+
+function drawObject(item: BoardObject, marks: Marked | null, pass: Pass): void {
+  const part = marks?.partial.get(item.id);
+
+  if (part) {
+    drawPartial(item, part, pass);
+    return;
+  }
+
+  const selected = marks?.whole.has(item.id) ?? false;
+
+  if (pass === "static" && selected) return;
+  if (pass === "dynamic" && !selected) return;
+
   const t = item.transform;
   const shapeWidth = item.thickness ?? DEFAULT_SHAPE_WIDTH;
 
-  context.save();
+  c.save();
 
-  if (item.id === store.selectedId) {
-    context.translate(store.offset[0], store.offset[1]);
-    context.strokeStyle = context.fillStyle = HIGHLIGHT;
+  if (selected) {
+    applyPreview();
+    c.strokeStyle = c.fillStyle = HIGHLIGHT;
+  } else if (item.id === store.selectedId) {
+    c.translate(store.offset[0], store.offset[1]);
+    c.strokeStyle = c.fillStyle = HIGHLIGHT;
   } else {
     setInk(item.colour);
   }
 
-  context.transform(t[0], t[2], t[1], t[3], t[4], t[5]);
+  c.transform(t[0], t[2], t[1], t[3], t[4], t[5]);
 
   switch (item.type) {
     case "graph":
@@ -122,54 +210,110 @@ function drawObject(item: BoardObject): void {
       break;
 
     case "circle": {
-      context.beginPath();
-      context.arc(item.x!, item.y!, item.radius!, 0, 2 * Math.PI);
+      c.beginPath();
+      c.arc(item.x!, item.y!, item.radius!, 0, 2 * Math.PI);
       const ratio = window.devicePixelRatio || 1;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      context.lineWidth = shapeWidth;
-      context.stroke();
+      c.setTransform(ratio, 0, 0, ratio, 0, 0);
+      c.lineWidth = shapeWidth;
+      c.stroke();
       break;
     }
 
     case "text":
-      context.font = `${item.height}px system-ui`;
-      context.textBaseline = "top";
-      context.fillText(item.text!, item.x!, item.y!, item.width);
+      c.font = `${item.height}px system-ui`;
+      c.textBaseline = "top";
+      c.fillText(item.text!, item.x!, item.y!, item.width);
       break;
   }
 
-  context.restore();
+  c.restore();
+}
+
+function drawPage(pass: Pass): void {
+  const { state } = store;
+  const page = state?.lesson.pages.find(
+    candidate => candidate.id === state.activePageId
+  );
+  const marks = marked();
+
+  page?.layers
+    .filter(layer => layer.isVisible)
+    .forEach(layer => layer.objects.forEach(item => drawObject(item, marks, pass)));
 }
 
 function drawEraser(): void {
   const [x, y] = store.current[store.current.length - 1];
 
-  context.save();
-  context.strokeStyle = "#d33";
-  context.lineWidth = 1;
-  context.beginPath();
-  context.arc(x, y, ERASER_RADIUS, 0, 2 * Math.PI);
-  context.stroke();
-  context.restore();
+  c.save();
+  c.strokeStyle = "#d33";
+  c.lineWidth = 1;
+  c.beginPath();
+  c.arc(x, y, ERASER_RADIUS, 0, 2 * Math.PI);
+  c.stroke();
+  c.restore();
 }
+
+// ---- Cached picture of everything that stays still ----
+
+/**
+ * Draws everything that is not selected once, into a hidden canvas. While the
+ * teacher moves, resizes or turns the selection, only the selected parts are
+ * redrawn on each frame, so a page with thousands of strokes stays smooth.
+ */
+export function freezeBackground(): void {
+  if (!marked()) return;
+
+  const layer = document.createElement("canvas");
+  layer.width = canvas.width;
+  layer.height = canvas.height;
+
+  const target = layer.getContext("2d");
+  if (!target) return;
+
+  const ratio = window.devicePixelRatio || 1;
+  target.setTransform(ratio, 0, 0, ratio, 0, 0);
+  target.lineCap = "round";
+  target.lineJoin = "round";
+
+  c = target;
+
+  try {
+    setInk(null);
+    drawPage("static");
+  } finally {
+    c = context;
+  }
+
+  frozen = layer;
+}
+
+export function releaseBackground(): void {
+  frozen = null;
+}
+
+// ---- A whole frame ----
 
 export function render(): void {
   const ratio = window.devicePixelRatio || 1;
 
+  c = context;
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
   context.lineCap = "round";
   context.lineJoin = "round";
   setInk(null);
 
-  const { state } = store;
-  const page = state?.lesson.pages.find(
-    candidate => candidate.id === state.activePageId
-  );
+  if (frozen && !marked()) frozen = null; // the selection is gone: draw everything
 
-  page?.layers
-    .filter(layer => layer.isVisible)
-    .forEach(layer => layer.objects.forEach(drawObject));
+  if (frozen) {
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.drawImage(frozen, 0, 0);
+    context.restore();
+    drawPage("dynamic");
+  } else {
+    drawPage("all");
+  }
 
   // Strokes still waiting for the server keep the pen they were drawn with.
   store.pending.forEach(stroke => {
@@ -186,6 +330,9 @@ export function render(): void {
     }
   }
 
+  overlays.forEach(draw => draw(context));
+
+  const { state } = store;
   deleteButton.disabled = !store.selectedId;
   undoButton.disabled = !state?.canUndo;
   redoButton.disabled = !state?.canRedo;
@@ -197,5 +344,6 @@ export function resize(): void {
   const ratio = window.devicePixelRatio || 1;
   canvas.width = canvas.clientWidth * ratio;
   canvas.height = canvas.clientHeight * ratio;
+  frozen = null; // its size no longer matches
   render();
 }

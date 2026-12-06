@@ -1,6 +1,10 @@
 import { canvas, shapesBox } from "./dom.js";
 import { send } from "./api.js";
 import { ERASER_RADIUS, render } from "./render.js";
+import {
+  beginSelectionGesture, cancelSelectionGesture, finishSelectionGesture,
+  updateSelectionGesture
+} from "./selection.js";
 import { target, targetOf } from "./selectors.js";
 import { store } from "./store.js";
 import type { PendingStroke, Point } from "./types.js";
@@ -65,7 +69,8 @@ async function finishDrag(): Promise<void> {
 
 async function finishGesture(): Promise<void> {
   if (store.gesture === "select") {
-    await finishDrag();
+    // An area selection or a handle drag; otherwise the old tap-and-drag.
+    if (!(await finishSelectionGesture())) await finishDrag();
     return;
   }
 
@@ -128,13 +133,22 @@ export function initPointer(): void {
   canvas.addEventListener("pointerdown", event => {
     if (store.activePointer !== null || event.button !== 0 || !store.state) return;
 
-    store.activePointer = event.pointerId;
     store.gesture = store.tool;
-    canvas.setPointerCapture(event.pointerId);
 
     if (store.gesture === "select") {
-      startSelection(pointOf(event));
+      const point = pointOf(event);
+      const outcome = beginSelectionGesture(point);
+
+      // Something is still being saved: ignore this touch.
+      if (outcome === "blocked") return;
+
+      store.activePointer = event.pointerId;
+      canvas.setPointerCapture(event.pointerId);
+
+      if (outcome === "tap") startSelection(point);
     } else {
+      store.activePointer = event.pointerId;
+      canvas.setPointerCapture(event.pointerId);
       store.gesturePen = { ...store.pen };
       store.current = [pointOf(event)];
     }
@@ -146,8 +160,11 @@ export function initPointer(): void {
     if (event.pointerId !== store.activePointer) return;
 
     if (store.gesture === "select") {
-      const [x, y] = pointOf(event);
-      store.offset = [x - store.dragStart[0], y - store.dragStart[1]];
+      const point = pointOf(event);
+
+      if (!updateSelectionGesture(point, event.shiftKey)) {
+        store.offset = [point[0] - store.dragStart[0], point[1] - store.dragStart[1]];
+      }
     } else {
       const events = event.getCoalescedEvents?.() ?? [];
       (events.length ? events : [event]).forEach(e => addPoint(pointOf(e)));
@@ -163,6 +180,7 @@ export function initPointer(): void {
   canvas.addEventListener("pointercancel", event => {
     if (event.pointerId !== store.activePointer) return;
 
+    cancelSelectionGesture();
     store.current = [];
     store.offset = [0, 0];
     store.activePointer = null;

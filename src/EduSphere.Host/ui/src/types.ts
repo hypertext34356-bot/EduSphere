@@ -32,6 +32,31 @@ export interface Page {
   layers: Layer[];
 }
 
+export interface SelectionFrame {
+  cx: number;
+  cy: number;
+  width: number;
+  height: number;
+  angle: number; // degrees, 0 up to (not including) 360
+}
+
+/** A stroke cut by the selection edge: its parts, in board coordinates. */
+export interface PartialPreview {
+  objectId: string;
+  inside: number[][];
+  outside: number[][];
+}
+
+export interface SelectionInfo {
+  version: number;
+  count: number;
+  frame: SelectionFrame;
+  scaleMin: number;
+  scaleMax: number;
+  wholeIds: string[];
+  partial: PartialPreview[];
+}
+
 export interface State {
   canUndo: boolean;
   canRedo: boolean;
@@ -39,7 +64,20 @@ export interface State {
   activePageId: string;
   lesson: { pages: Page[] };
   graphs: Record<string, number[][]>;
+  selection: SelectionInfo | null;
+  limits: { maxOutlinePoints: number };
 }
+
+export type SelectMode = "tap" | "rectangle" | "lasso";
+
+/** Canvas order: x' = a*x + c*y + e, y' = b*x + d*y + f. */
+export type Mat = [number, number, number, number, number, number];
+
+export type SelectionGesture =
+  | { kind: "marquee"; mode: "rectangle" | "lasso"; points: Point[] }
+  | { kind: "move"; start: Point; dx: number; dy: number }
+  | { kind: "scale"; start: Point; pivot: Point; factor: number }
+  | { kind: "rotate"; centre: Point; last: number; total: number; degrees: number; baseAngle: number };
 
 export interface Reply {
   ok: boolean;

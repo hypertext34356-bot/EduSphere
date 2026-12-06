@@ -59,12 +59,20 @@ async function plotGraph(event: Event): Promise<void> {
   render();
 }
 
+/** Undo, redo, save and delete wait until no stroke or drag is under way. */
+const idle = (): boolean => store.activePointer === null && !store.gestureBusy;
+
 function onKeyDown(event: KeyboardEvent): void {
   if (event.target instanceof HTMLInputElement && event.target.type === "text") {
     return;
   }
 
+  if (!idle()) return;
+
   if (event.key === "Delete" || event.key === "Backspace") {
+    // An area selection is handled by selection.ts.
+    if (store.state?.selection) return;
+
     event.preventDefault();
     void deleteSelected();
     return;
@@ -85,10 +93,10 @@ function onKeyDown(event: KeyboardEvent): void {
 
 export function initActions(): void {
   deleteButton.addEventListener("click", () => void deleteSelected());
-  undoButton.addEventListener("click", () => void run("undo"));
-  redoButton.addEventListener("click", () => void run("redo"));
+  undoButton.addEventListener("click", () => { if (idle()) void run("undo"); });
+  redoButton.addEventListener("click", () => { if (idle()) void run("redo"); });
 
-  element("#save").addEventListener("click", () => void run("save", "Saved"));
+  element("#save").addEventListener("click", () => { if (idle()) void run("save", "Saved"); });
   element("#open").addEventListener("click", openLesson);
   element("#graph-form").addEventListener("submit", event => void plotGraph(event));
 
