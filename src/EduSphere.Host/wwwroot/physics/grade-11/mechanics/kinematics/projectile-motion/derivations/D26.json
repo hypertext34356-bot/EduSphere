@@ -1,0 +1,62 @@
+{
+  "id": "D26",
+  "title": "Horizontal projection from a height",
+  "specSection": "§26",
+  "formulaId": "F15",
+  "question": "A body is projected horizontally with speed $u$ from a height $h$. Find the time of flight, range, impact speed and impact angle.",
+  "given": [
+    "Launch speed $u$ horizontal, so $u_x=u$ and $u_y=0$",
+    "Height $h$ above the ground, $g$"
+  ],
+  "assumptions": [
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch.",
+    "Local sign convention for this lesson (spec §26): the downward displacement $h$ is taken positive, so gravity is $+g$. In the global convention ($+y$ up) the same motion has $y=-h$ and $a_y=-g$; the physical results are identical."
+  ],
+  "steps": [
+    {
+      "reason": "Vertically the body starts with zero velocity, so it falls like a dropped object.",
+      "tex": "h=\\tfrac12gt^2"
+    },
+    {
+      "reason": "Landing occurs when it has fallen $h$; solve for the time.",
+      "tex": "T=\\sqrt{\\frac{2h}{g}}"
+    },
+    {
+      "reason": "Horizontal velocity stays at $u$ for the whole fall.",
+      "tex": "R=uT"
+    },
+    {
+      "reason": "Substitute $T$.",
+      "tex": "R=u\\sqrt{\\frac{2h}{g}}"
+    },
+    {
+      "reason": "Vertical speed at impact: $v=u+at$ with initial vertical speed zero (downward).",
+      "tex": "v_{y}=gT\\;\\text{(downward)}"
+    },
+    {
+      "reason": "Express $v_y^2$ without $T$: $g^2T^2=g^2\\cdot2h/g=2gh$.",
+      "tex": "v_y^2=2gh"
+    },
+    {
+      "reason": "Combine with the unchanged horizontal speed.",
+      "tex": "v=\\sqrt{u^2+2gh}"
+    },
+    {
+      "reason": "The impact angle below the horizontal is given by the ratio of components.",
+      "tex": "\\alpha=\\tan^{-1}\\!\\left(\\frac{gT}{u}\\right)"
+    }
+  ],
+  "result": {
+    "tex": "T=\\sqrt{\\frac{2h}{g}},\\quad R=u\\sqrt{\\frac{2h}{g}},\\quad v=\\sqrt{u^2+2gh},\\quad \\alpha=\\tan^{-1}\\frac{gT}{u}",
+    "units": "s, m, m/s, degrees",
+    "meaning": "The fall time does not depend on $u$: a ball thrown horizontally and a ball dropped from the same height land together."
+  },
+  "validity": [
+    "Horizontal launch only ($u_y=0$).",
+    "Ground is $h$ below the launch point; no air resistance."
+  ],
+  "examTips": [
+    "Time depends only on $h$ and $g$.",
+    "If $+y$ is upward, write $y=-h$; the answer does not change."
+  ]
+}

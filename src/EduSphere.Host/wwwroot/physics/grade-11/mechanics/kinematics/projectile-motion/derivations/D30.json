@@ -1,0 +1,66 @@
+{
+  "id": "D30",
+  "title": "Projectile on an inclined plane (extension)",
+  "specSection": "§30",
+  "formulaId": "X01",
+  "question": "A projectile is launched from a point on a plane inclined at $\\beta$ to the horizontal, at angle $\\theta>\\beta$ to the horizontal. Find where it meets the plane again, the distance along the plane and the time of flight.",
+  "given": [
+    "$u$, $\\theta$ (from the horizontal), $\\beta$, $g$"
+  ],
+  "assumptions": [
+    "EXTENSION content, not part of the core syllabus.",
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch.",
+    "The plane passes through the launch point and rises in the direction of projection; $\\theta>\\beta$."
+  ],
+  "steps": [
+    {
+      "reason": "The plane is a straight line through the origin.",
+      "tex": "y=x\\tan\\beta"
+    },
+    {
+      "reason": "The projectile path is the parabola from D18.",
+      "tex": "y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}"
+    },
+    {
+      "reason": "They meet where the heights are equal.",
+      "tex": "x\\tan\\beta=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}"
+    },
+    {
+      "reason": "$x=0$ is the launch point; divide by $x$ to find the other intersection.",
+      "tex": "\\tan\\theta-\\tan\\beta=\\frac{gx}{2u^2\\cos^2\\theta}"
+    },
+    {
+      "reason": "Solve for $x$.",
+      "tex": "x=\\frac{2u^2\\cos^2\\theta(\\tan\\theta-\\tan\\beta)}{g}"
+    },
+    {
+      "reason": "Rewrite the difference of tangents: $\\tan\\theta-\\tan\\beta=\\sin(\\theta-\\beta)/(\\cos\\theta\\cos\\beta)$.",
+      "tex": "x=\\frac{2u^2\\cos^2\\theta}{g}\\cdot\\frac{\\sin(\\theta-\\beta)}{\\cos\\theta\\cos\\beta}"
+    },
+    {
+      "reason": "Cancel one $\\cos\\theta$.",
+      "tex": "x=\\frac{2u^2\\cos\\theta\\sin(\\theta-\\beta)}{g\\cos\\beta}"
+    },
+    {
+      "reason": "$x$ is horizontal. The distance along the slope is the hypotenuse of the triangle with base $x$ and angle $\\beta$.",
+      "tex": "S=\\frac{x}{\\cos\\beta}=\\frac{2u^2\\cos\\theta\\sin(\\theta-\\beta)}{g\\cos^2\\beta}"
+    },
+    {
+      "reason": "Time: horizontal speed is constant, so $T=x/(u\\cos\\theta)$.",
+      "tex": "T=\\frac{x}{u\\cos\\theta}=\\frac{2u\\sin(\\theta-\\beta)}{g\\cos\\beta}"
+    }
+  ],
+  "result": {
+    "tex": "x=\\frac{2u^2\\cos\\theta\\sin(\\theta-\\beta)}{g\\cos\\beta},\\quad S=\\frac{x}{\\cos\\beta},\\quad T=\\frac{2u\\sin(\\theta-\\beta)}{g\\cos\\beta}",
+    "units": "m, m, s",
+    "meaning": "For $u=30$ m/s, $\\theta=55^\\circ$, $\\beta=20^\\circ$: $x=64.3$ m, $S=68.4$ m, $T=3.74$ s."
+  },
+  "validity": [
+    "Extension: ideal model, plane through the launch point, $\\theta>\\beta$.",
+    "$\\beta=0$ recovers the level-ground range and time of flight."
+  ],
+  "examTips": [
+    "Do not give $x$ when the question asks for the distance along the plane."
+  ]
+}

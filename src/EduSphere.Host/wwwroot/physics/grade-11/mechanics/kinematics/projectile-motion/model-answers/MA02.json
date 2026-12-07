@@ -1,0 +1,44 @@
+{
+  "id": "MA02",
+  "title": "Why is projectile motion two-dimensional?",
+  "question": "Explain why projectile motion is considered two-dimensional motion.",
+  "type": "short",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Principle",
+      "md": "The projectile moves simultaneously along a horizontal and a vertical direction, so two coordinates are needed to describe its position."
+    },
+    {
+      "label": "Mechanism",
+      "md": "In the ideal model no horizontal force acts, so the horizontal acceleration is zero. Gravity acts downward, so the vertical acceleration is constant and downward."
+    },
+    {
+      "label": "Equations",
+      "tex": "a_x=0,\\qquad a_y=-g"
+    },
+    {
+      "label": "Conclusion",
+      "md": "Both components occur at the same time and share the same time interval. Projectile motion is therefore a combination of uniform horizontal motion and uniformly accelerated vertical motion."
+    }
+  ],
+  "keyPoints": [
+    "Motion has horizontal and vertical components at once",
+    "$a_x=0$ because no horizontal force",
+    "$a_y=-g$ constant",
+    "The components share the same time"
+  ],
+  "commonMistakes": [
+    "Describing the path only, not the two components.",
+    "Saying the vertical motion happens 'after' the horizontal motion."
+  ],
+  "diagram": {
+    "kind": "components",
+    "caption": "Velocity split into $v_x$ and $v_y$ at several points."
+  },
+  "relatedQuestionIds": [
+    "Q17-1"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

@@ -1,0 +1,88 @@
+{
+  "id": "L23",
+  "title": "Maximum horizontal range",
+  "kind": "core",
+  "specSection": "§23",
+  "syllabus": "core",
+  "summary": "For fixed speed, R is largest when sin 2θ = 1, i.e. θ = 45°, giving R_max = u²/g — under stated conditions only.",
+  "objectives": [
+    "Show that the maximum range occurs at 45°.",
+    "Calculate R_max = u²/g.",
+    "Explain why 45° is not universal."
+  ],
+  "requires": [
+    "L22"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "For fixed $u$ and $g$, $R=\\dfrac{u^2\\sin2\\theta}{g}$ is largest when $\\sin2\\theta=1$."
+    },
+    {
+      "type": "derivation",
+      "id": "D23"
+    },
+    {
+      "type": "formula",
+      "id": "F12"
+    },
+    {
+      "type": "example",
+      "title": "Longest throw",
+      "given": [
+        "$u=14\\text{ m/s}$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Best angle:",
+          "tex": "2\\theta=90^\\circ\\Rightarrow\\theta=45^\\circ"
+        },
+        {
+          "md": "Maximum range:",
+          "tex": "R_{\\max}=\\dfrac{14^2}{9.8}=20\\text{ m}"
+        }
+      ],
+      "answer": "$\\theta=45^\\circ,\\ R_{\\max}=20\\text{ m}$"
+    },
+    {
+      "type": "simulation",
+      "caption": "Sweep the angle and find the farthest landing.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 45,
+        "highlight": [
+          "range"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "md": "**45° is not universal.** The angle for maximum range holds only for the same launch and landing height, no air resistance and fixed speed. A launch from a height needs a smaller angle; air resistance also lowers the best angle."
+    },
+    {
+      "type": "misconception",
+      "wrong": "The best angle is always 45°.",
+      "right": "It is 45° only under the stated conditions. Try a cliff launch in the lab (E06)."
+    }
+  ],
+  "experiments": [
+    "E01",
+    "E06"
+  ],
+  "derivations": [
+    "D23"
+  ],
+  "checkQuestionIds": [
+    "Q23-1",
+    "Q23-2"
+  ],
+  "estimatedMinutes": 15
+}

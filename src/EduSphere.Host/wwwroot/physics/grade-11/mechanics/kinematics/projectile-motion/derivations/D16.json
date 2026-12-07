@@ -1,0 +1,59 @@
+{
+  "id": "D16",
+  "title": "Resolving the initial velocity",
+  "specSection": "§16",
+  "formulaId": "F01",
+  "question": "Express the horizontal and vertical components of the initial velocity in terms of $u$ and $\\theta$.",
+  "given": [
+    "Initial speed $u$ (m/s)",
+    "Projection angle $\\theta$ measured counter-clockwise from +x"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "The velocity vector lies in the x–y plane."
+  ],
+  "steps": [
+    {
+      "reason": "Draw the initial velocity as an arrow of length $u$ at angle $\\theta$ above the +x axis; drop a perpendicular to the x-axis to make a right-angled triangle.",
+      "tex": "\\text{hypotenuse}=u,\\quad \\text{angle at the origin}=\\theta",
+      "highlight": "components"
+    },
+    {
+      "reason": "The horizontal component is the side adjacent to $\\theta$, so use the cosine ratio.",
+      "tex": "\\cos\\theta=\\frac{u_x}{u}"
+    },
+    {
+      "reason": "Multiply both sides by $u$ to isolate $u_x$.",
+      "tex": "u_x=u\\cos\\theta"
+    },
+    {
+      "reason": "The vertical component is the side opposite $\\theta$, so use the sine ratio.",
+      "tex": "\\sin\\theta=\\frac{u_y}{u}"
+    },
+    {
+      "reason": "Multiply both sides by $u$ to isolate $u_y$.",
+      "tex": "u_y=u\\sin\\theta"
+    },
+    {
+      "reason": "Check by rebuilding the speed with Pythagoras; $\\sin^2\\theta+\\cos^2\\theta=1$ must bring back $u$.",
+      "tex": "\\sqrt{u_x^2+u_y^2}=u\\sqrt{\\cos^2\\theta+\\sin^2\\theta}=u"
+    },
+    {
+      "reason": "Recover the angle with atan2 so that the quadrant is handled correctly (a plain $\\tan^{-1}$ cannot tell $u_x<0$ from $u_x>0$).",
+      "tex": "\\theta=\\operatorname{atan2}(u_y,u_x)"
+    }
+  ],
+  "result": {
+    "tex": "u_x=u\\cos\\theta,\\qquad u_y=u\\sin\\theta",
+    "units": "m/s",
+    "meaning": "The launch velocity is replaced by two independent parts: a horizontal part that stays constant and a vertical part that gravity changes."
+  },
+  "validity": [
+    "Angle measured from the horizontal $(+x)$ axis.",
+    "For $\\theta=90^\\circ$, $u_x=0$ (vertical throw)."
+  ],
+  "examTips": [
+    "Say which angle you measured from; with the angle taken from the vertical, sine and cosine swap.",
+    "Example: $u=20$ m/s, $\\theta=30^\\circ$ gives $u_x=17.32$ m/s and $u_y=10$ m/s."
+  ]
+}

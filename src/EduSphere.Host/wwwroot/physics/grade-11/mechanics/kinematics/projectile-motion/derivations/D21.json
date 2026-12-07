@@ -1,0 +1,58 @@
+{
+  "id": "D21",
+  "title": "Time of flight (same level)",
+  "specSection": "§21",
+  "formulaId": "F10",
+  "question": "Derive the time of flight of a projectile that returns to its launch level.",
+  "given": [
+    "$u$, $\\theta$, $g$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch.",
+    "The projectile lands at the same height from which it was launched."
+  ],
+  "steps": [
+    {
+      "reason": "Write the vertical displacement.",
+      "tex": "y=u\\sin\\theta\\,t-\\tfrac12gt^2"
+    },
+    {
+      "reason": "On landing the projectile is back at the launch level, so $y=0$ at $t=T$.",
+      "tex": "0=u\\sin\\theta\\,T-\\tfrac12gT^2"
+    },
+    {
+      "reason": "Factor out $T$ to turn the quadratic into a product.",
+      "tex": "0=T\\left(u\\sin\\theta-\\tfrac12gT\\right)"
+    },
+    {
+      "reason": "A product is zero when either factor is zero. $T=0$ is the launch instant itself, so it is not the answer.",
+      "tex": "T=0\\quad\\text{or}\\quad u\\sin\\theta-\\tfrac12gT=0"
+    },
+    {
+      "reason": "Use the second factor.",
+      "tex": "\\tfrac12gT=u\\sin\\theta"
+    },
+    {
+      "reason": "Solve for $T$.",
+      "tex": "T=\\frac{2u\\sin\\theta}{g}"
+    },
+    {
+      "reason": "Compare with D19: the way up and the way down take equal times.",
+      "tex": "T=2t_H"
+    }
+  ],
+  "result": {
+    "tex": "T=\\frac{2u\\sin\\theta}{g}",
+    "units": "s",
+    "meaning": "Total time in the air. For $u=20$ m/s, $\\theta=30^\\circ$: $T=2.04$ s."
+  },
+  "validity": [
+    "Equal launch and landing heights only.",
+    "Not valid for a launch from a building (use D27).",
+    "$T=2t_H$ holds only in the ideal model with equal levels."
+  ],
+  "examTips": [
+    "Say why $T=0$ is rejected."
+  ]
+}

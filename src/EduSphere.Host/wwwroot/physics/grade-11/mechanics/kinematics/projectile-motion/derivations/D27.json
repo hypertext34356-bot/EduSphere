@@ -1,0 +1,61 @@
+{
+  "id": "D27",
+  "title": "Projectile launched from an elevated position",
+  "specSection": "§27",
+  "formulaId": "F18",
+  "question": "A projectile is launched from height $h_0$ above level ground with speed $u$ at angle $\\theta$. Derive the time of flight and range.",
+  "given": [
+    "$h_0$, $u$, $\\theta$, $g$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch.",
+    "Ground is the plane $y=0$; the launch point is $y_0=h_0$."
+  ],
+  "steps": [
+    {
+      "reason": "Write the height above the ground with the elevated starting value.",
+      "tex": "y=h_0+u\\sin\\theta\\,t-\\tfrac12gt^2"
+    },
+    {
+      "reason": "On landing the height above the ground is zero.",
+      "tex": "0=h_0+u\\sin\\theta\\,T-\\tfrac12gT^2"
+    },
+    {
+      "reason": "Multiply by $-2$ and rearrange into the standard quadratic form $aT^2+bT+c=0$.",
+      "tex": "gT^2-2u\\sin\\theta\\,T-2h_0=0"
+    },
+    {
+      "reason": "Apply the quadratic formula.",
+      "tex": "T=\\frac{2u\\sin\\theta\\pm\\sqrt{4u^2\\sin^2\\theta+8gh_0}}{2g}"
+    },
+    {
+      "reason": "Divide numerator and denominator by 2.",
+      "tex": "T=\\frac{u\\sin\\theta\\pm\\sqrt{u^2\\sin^2\\theta+2gh_0}}{g}"
+    },
+    {
+      "reason": "For $h_0>0$ the square root is larger than $u\\sin\\theta$, so the minus sign gives a negative (non-physical) time. Keep the plus sign.",
+      "tex": "T=\\frac{u\\sin\\theta+\\sqrt{u^2\\sin^2\\theta+2gh_0}}{g}"
+    },
+    {
+      "reason": "Horizontal velocity is constant, so multiply by $T$.",
+      "tex": "R=u\\cos\\theta\\,T"
+    },
+    {
+      "reason": "Check: set $h_0=0$; the root becomes $u\\sin\\theta$ and $T=2u\\sin\\theta/g$ (D21).",
+      "tex": "h_0=0\\Rightarrow T=\\frac{2u\\sin\\theta}{g}"
+    }
+  ],
+  "result": {
+    "tex": "T=\\frac{u\\sin\\theta+\\sqrt{u^2\\sin^2\\theta+2gh_0}}{g},\\qquad R=u\\cos\\theta\\,T",
+    "units": "s, m",
+    "meaning": "Works for any angle, including a downward throw ($\\theta<0$), when the ground is $h_0$ below the launch point."
+  },
+  "validity": [
+    "Landing on level ground $h_0$ below the launch point.",
+    "The same-level formulas F10 and F11 do not apply here."
+  ],
+  "examTips": [
+    "Name the positive root and say why the other root is rejected."
+  ]
+}

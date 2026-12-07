@@ -1,0 +1,72 @@
+{
+  "id": "MA04",
+  "title": "Derive maximum height",
+  "question": "Derive the expression for the maximum height attained by a projectile projected at an angle $\\theta$ with initial velocity $u$.",
+  "type": "derivation",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Diagram",
+      "md": "Draw the parabola from the origin, mark $u$ at angle $\\theta$, its components, and the highest point at height $H$ where the velocity is horizontal."
+    },
+    {
+      "label": "Given",
+      "md": "Initial speed $u$, angle $\\theta$, gravity $g$ (downward). Ideal model, origin at the launch point, $+y$ upward."
+    },
+    {
+      "label": "Formula",
+      "tex": "u_y=u\\sin\\theta,\\qquad v_y^2=u_y^2+2a_yH"
+    },
+    {
+      "label": "Conditions at the top",
+      "tex": "v_y=0,\\qquad a_y=-g"
+    },
+    {
+      "label": "Substitution",
+      "tex": "0=(u\\sin\\theta)^2-2gH"
+    },
+    {
+      "label": "Algebra",
+      "tex": "2gH=u^2\\sin^2\\theta"
+    },
+    {
+      "label": "Final answer",
+      "tex": "H=\\frac{u^2\\sin^2\\theta}{2g}"
+    },
+    {
+      "label": "Units and interpretation",
+      "md": "$H$ is in metres and is measured above the point of projection."
+    }
+  ],
+  "keyPoints": [
+    "Resolve the velocity",
+    "$v_y=0$ at the top",
+    "Use $v^2=u^2+2as$ with $a=-g$",
+    "Final expression with units"
+  ],
+  "commonMistakes": [
+    "Using $v=0$ instead of $v_y=0$.",
+    "Using $+g$ with an upward-positive axis (sign error).",
+    "Writing $\\sin\\theta$ without squaring."
+  ],
+  "diagram": {
+    "kind": "trajectory",
+    "caption": "Trajectory with apex height $H$."
+  },
+  "verify": {
+    "experiment": {
+      "speed": 20,
+      "angleDegrees": 30,
+      "gravity": 9.8
+    },
+    "expect": {
+      "maxHeight": 5.1
+    },
+    "sigFigs": 3
+  },
+  "relatedQuestionIds": [
+    "Q20-1"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

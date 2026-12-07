@@ -1,0 +1,100 @@
+{
+  "id": "L21",
+  "title": "Time of flight",
+  "kind": "core",
+  "specSection": "§21",
+  "syllabus": "core",
+  "summary": "For equal launch and landing heights, T = 2u sin θ / g = 2t_H.",
+  "objectives": [
+    "Derive the time of flight for equal heights.",
+    "Explain why T = 0 is rejected.",
+    "State when T = 2t_H is NOT valid."
+  ],
+  "requires": [
+    "L19",
+    "L20"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "At landing $y=0$ (same level as launch). Factor the vertical displacement equation."
+    },
+    {
+      "type": "derivation",
+      "id": "D21"
+    },
+    {
+      "type": "formula",
+      "id": "F10"
+    },
+    {
+      "type": "equation",
+      "tex": "T=2t_H",
+      "caption": "Only for equal launch and landing heights in the ideal model",
+      "boxed": true
+    },
+    {
+      "type": "example",
+      "title": "Total time in the air",
+      "given": [
+        "$u=20\\text{ m/s}$",
+        "$\\theta=30^\\circ$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Substitute:",
+          "tex": "T=\\dfrac{2(20)\\sin30^\\circ}{9.8}"
+        },
+        {
+          "md": "Calculate:",
+          "tex": "T=2.0408\\text{ s}"
+        },
+        {
+          "md": "Check with $t_H$:",
+          "tex": "2\\times1.0204=2.0408\\text{ s}"
+        }
+      ],
+      "answer": "$T=2.04\\text{ s}$"
+    },
+    {
+      "type": "simulation",
+      "caption": "Watch the up-time and down-time match.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 30,
+        "highlight": [
+          "time-of-flight"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "md": "**Invalid application:** a projectile launched from a building that lands on the ground *below* the launch point. Use the elevated-launch formula (L27)."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Time of flight depends on the horizontal speed.",
+      "right": "It depends only on the vertical launch speed $u\\sin\\theta$ and $g$ (and the heights)."
+    }
+  ],
+  "experiments": [
+    "E01",
+    "E04"
+  ],
+  "derivations": [
+    "D21"
+  ],
+  "checkQuestionIds": [
+    "Q21-1",
+    "Q21-2"
+  ],
+  "estimatedMinutes": 20
+}

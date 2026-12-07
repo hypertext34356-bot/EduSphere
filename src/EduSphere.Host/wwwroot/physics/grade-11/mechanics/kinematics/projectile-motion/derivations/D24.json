@@ -1,0 +1,43 @@
+{
+  "id": "D24",
+  "title": "Complementary angles give equal ranges",
+  "specSection": "§24",
+  "question": "Show that projection angles $\\theta$ and $90^\\circ-\\theta$ give the same range.",
+  "given": [
+    "Same $u$ and $g$; $\\theta_1+\\theta_2=90^\\circ$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch.",
+    "The projectile lands at the same height from which it was launched."
+  ],
+  "steps": [
+    {
+      "reason": "Write the range for the second angle using the condition $\\theta_2=90^\\circ-\\theta_1$.",
+      "tex": "R_2=\\frac{u^2\\sin2\\theta_2}{g}=\\frac{u^2\\sin\\left(180^\\circ-2\\theta_1\\right)}{g}"
+    },
+    {
+      "reason": "Use the identity $\\sin(180^\\circ-A)=\\sin A$.",
+      "tex": "\\sin\\left(180^\\circ-2\\theta_1\\right)=\\sin2\\theta_1"
+    },
+    {
+      "reason": "The expression is now the range for $\\theta_1$.",
+      "tex": "R_2=\\frac{u^2\\sin2\\theta_1}{g}=R_1"
+    },
+    {
+      "reason": "The ranges are equal but the other quantities are not: $H\\propto\\sin^2\\theta$ and $T\\propto\\sin\\theta$ are larger for the steeper angle.",
+      "tex": "H_{60^\\circ}>H_{30^\\circ},\\qquad T_{60^\\circ}>T_{30^\\circ}"
+    }
+  ],
+  "result": {
+    "tex": "R_1=R_2",
+    "units": "m",
+    "meaning": "A flat and a lofted throw (30° and 60°) land at the same place; the lofted one rises higher and stays up longer."
+  },
+  "validity": [
+    "Same speed, same launch and landing height, no air resistance."
+  ],
+  "examTips": [
+    "Mention that heights and times differ."
+  ]
+}

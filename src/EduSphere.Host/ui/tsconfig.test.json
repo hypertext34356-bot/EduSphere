@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".test-out",
+    "types": ["node"]
+  },
+  "include": ["src/physics/core", "src/physics/shared", "src/physics/content/schema.ts", "src/physics/content/validate.ts", "src/physics/assess/engine", "tests"]
+}

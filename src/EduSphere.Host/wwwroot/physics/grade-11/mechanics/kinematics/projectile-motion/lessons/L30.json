@@ -1,0 +1,158 @@
+{
+  "id": "L30",
+  "title": "Projectile on an inclined plane",
+  "kind": "extension",
+  "specSection": "§30",
+  "syllabus": "extension",
+  "summary": "Launch from a slope: where does the projectile meet the plane again, and what launch angle gives the longest distance up the slope?",
+  "objectives": [
+    "Describe the geometry of a launch from an inclined plane.",
+    "Derive the intersection of the parabola with the line $y=x\\tan\\beta$.",
+    "Distinguish horizontal distance $x$ from distance along the plane $S$.",
+    "State the best angle $\\theta=45^\\circ+\\beta/2$."
+  ],
+  "requires": [
+    "L18",
+    "L22",
+    "L23"
+  ],
+  "estimatedMinutes": 35,
+  "experiments": [
+    "E10"
+  ],
+  "derivations": [
+    "D30"
+  ],
+  "checkQuestionIds": [
+    "Q30-1",
+    "Q30-2"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "This is an **extension** lesson. It goes beyond the core Grade 11 projectile-motion curriculum and is offered as supplementary learning material; it is not presented as a compulsory NEB examination topic."
+    },
+    {
+      "type": "heading",
+      "text": "The physical model"
+    },
+    {
+      "type": "text",
+      "md": "A plane rises at angle $\\beta$ to the horizontal. A projectile leaves a point on the plane at angle $\\theta$ **measured from the horizontal** (not from the plane), with $\\theta>\\beta$. We want the point where it meets the plane again. Keep the global convention: origin at the launch point, $+x$ forward, $+y$ upward."
+    },
+    {
+      "type": "equation",
+      "tex": "\\text{plane: } y=x\\tan\\beta\\qquad\\text{path: } y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}",
+      "caption": "Two curves; their non-zero intersection is the landing point."
+    },
+    {
+      "type": "derivation",
+      "id": "D30"
+    },
+    {
+      "type": "heading",
+      "text": "Results"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Quantity",
+        "Formula",
+        "Formula id"
+      ],
+      "rows": [
+        [
+          "Horizontal distance",
+          "$x=\\dfrac{2u^2\\cos\\theta\\sin(\\theta-\\beta)}{g\\cos\\beta}$",
+          "X01"
+        ],
+        [
+          "Distance along plane",
+          "$S=\\dfrac{2u^2\\cos\\theta\\sin(\\theta-\\beta)}{g\\cos^2\\beta}$",
+          "X02"
+        ],
+        [
+          "Time of flight",
+          "$T=\\dfrac{2u\\sin(\\theta-\\beta)}{g\\cos\\beta}$",
+          "X03"
+        ]
+      ],
+      "caption": "Extension formulas; conditions: $\\theta>\\beta$, ideal model."
+    },
+    {
+      "type": "formula",
+      "id": "X01"
+    },
+    {
+      "type": "formula",
+      "id": "X02"
+    },
+    {
+      "type": "formula",
+      "id": "X03"
+    },
+    {
+      "type": "example",
+      "title": "Shot up a 20° slope",
+      "given": [
+        "$u=30$ m/s",
+        "$\\theta=55^\\circ$ from the horizontal",
+        "$\\beta=20^\\circ$",
+        "$g=9.8$ m/s²"
+      ],
+      "steps": [
+        {
+          "md": "$\\theta-\\beta=35^\\circ$."
+        },
+        {
+          "tex": "x=\\frac{2(30)^2\\cos55^\\circ\\sin35^\\circ}{9.8\\cos20^\\circ}=64.3\\ \\text{m}"
+        },
+        {
+          "tex": "S=\\frac{64.30}{\\cos20^\\circ}=68.4\\ \\text{m}"
+        },
+        {
+          "tex": "T=\\frac{2(30)\\sin35^\\circ}{9.8\\cos20^\\circ}=3.74\\ \\text{s}"
+        }
+      ],
+      "answer": "x = 64.3 m (horizontal), S = 68.4 m along the plane, T = 3.74 s."
+    },
+    {
+      "type": "heading",
+      "text": "Which angle gives the longest distance up the slope?"
+    },
+    {
+      "type": "text",
+      "md": "Maximising $S$ over $\\theta$ gives a best angle halfway between the plane and the vertical:"
+    },
+    {
+      "type": "equation",
+      "tex": "\\theta_{\\text{best}}=45^\\circ+\\frac\\beta2,\\qquad S_{\\max}=\\frac{u^2}{g\\,(1+\\sin\\beta)}",
+      "boxed": true
+    },
+    {
+      "type": "text",
+      "md": "For $\\beta=20^\\circ$ the best angle is $55^\\circ$ and $S_{\\max}=68.4$ m for $u=30$ m/s — exactly the example above. For $\\beta=0$ the result reduces to $45^\\circ$ and $u^2/g$ (L23)."
+    },
+    {
+      "type": "misconception",
+      "wrong": "The 45° rule works on any slope.",
+      "right": "The best angle depends on the slope: $45^\\circ+\\beta/2$ for launches up a plane."
+    },
+    {
+      "type": "misconception",
+      "wrong": "The distance up the plane is the horizontal distance $x$.",
+      "right": "$S=x/\\cos\\beta$ is longer than $x$ for any $\\beta>0$."
+    },
+    {
+      "type": "simulation",
+      "caption": "Fire from a 20° slope at 35°, 55° and 75° and compare the distances along the plane (E10).",
+      "experiment": "E10"
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "Check your work: set $\\beta=0$ in the formulas. You should recover $T=2u\\sin\\theta/g$ and the range $u^2\\sin2\\theta/g$."
+    }
+  ]
+}

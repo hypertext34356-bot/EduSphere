@@ -1,0 +1,110 @@
+{
+  "id": "L14",
+  "title": "Introduction to projectile motion",
+  "kind": "core",
+  "specSection": "§14",
+  "syllabus": "core",
+  "summary": "What a projectile is, the two simultaneous motions it performs, and the seven assumptions that define the ideal model.",
+  "objectives": [
+    "Define projectile motion.",
+    "State the two simultaneous components of the motion.",
+    "List the seven assumptions of the ideal projectile model.",
+    "Recognise everyday examples and say when the ideal model is a poor description."
+  ],
+  "requires": [
+    "P11"
+  ],
+  "blocks": [
+    {
+      "type": "definition",
+      "term": "Projectile motion",
+      "md": "The motion of an object projected into space that afterwards moves under the influence of **gravity alone**, assuming air resistance and other forces are negligible."
+    },
+    {
+      "type": "text",
+      "md": "A projectile performs **two motions at the same time**:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Horizontal motion:** uniform velocity (no horizontal acceleration).",
+        "**Vertical motion:** uniform acceleration due to gravity, $g$ downward."
+      ]
+    },
+    {
+      "type": "simulation",
+      "caption": "Launch a ball and watch the horizontal and vertical motions together.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 45,
+        "highlight": [
+          "trajectory",
+          "components"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Everyday examples"
+    },
+    {
+      "type": "list",
+      "items": [
+        "A ball thrown at an angle.",
+        "A football kicked into the air.",
+        "Water emerging from a fountain.",
+        "A stone thrown from a platform.",
+        "A basketball travelling towards a hoop."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "The ideal projectile model: seven assumptions"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The projectile is treated as a **particle** (size and spin are ignored).",
+        "**Air resistance is neglected.**",
+        "Gravity is **constant** ($g$ does not change with height).",
+        "Earth's **curvature** is negligible (the ground is flat).",
+        "Earth's **rotation** is neglected.",
+        "The motion is confined to **one vertical plane**.",
+        "**No other force** acts after projection."
+      ],
+      "ordered": true
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "The ideal model is a *model*. A feather, a shuttlecock or a long-range artillery shell does not follow it because air resistance is not negligible. Later extension lessons (L31, L32) show how."
+    },
+    {
+      "type": "misconception",
+      "wrong": "A projectile needs a continuing push forward to keep moving horizontally.",
+      "right": "After release only gravity acts. With no horizontal force, the horizontal velocity stays constant."
+    },
+    {
+      "type": "heading",
+      "text": "Learning outcomes of this chapter"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Resolve the initial velocity.",
+        "Explain independent horizontal and vertical motions.",
+        "Derive the trajectory equation, maximum height, time to maximum height, time of flight, range and resultant velocity.",
+        "Interpret projectile motion graphs.",
+        "Solve projectile numerical problems."
+      ]
+    }
+  ],
+  "experiments": [],
+  "derivations": [],
+  "checkQuestionIds": [
+    "Q14-1",
+    "Q14-2"
+  ],
+  "estimatedMinutes": 12
+}

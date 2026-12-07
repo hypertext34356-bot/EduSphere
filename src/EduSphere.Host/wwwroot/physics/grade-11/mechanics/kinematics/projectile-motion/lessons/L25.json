@@ -1,0 +1,126 @@
+{
+  "id": "L25",
+  "title": "Resultant velocity",
+  "kind": "core",
+  "specSection": "§25",
+  "syllabus": "core",
+  "summary": "Speed and direction of the velocity at any instant, with special cases at the apex and at the original level.",
+  "objectives": [
+    "Compute speed and direction at any time.",
+    "State v = u cos θ at the apex.",
+    "State v = u at the original level and explain the symmetry."
+  ],
+  "requires": [
+    "L17",
+    "L19"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "At any instant $v_x=u\\cos\\theta$ and $v_y=u\\sin\\theta-gt$."
+    },
+    {
+      "type": "formula",
+      "id": "F13"
+    },
+    {
+      "type": "formula",
+      "id": "F14"
+    },
+    {
+      "type": "derivation",
+      "id": "D25"
+    },
+    {
+      "type": "heading",
+      "text": "Special cases"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Moment",
+        "$v_x$",
+        "$v_y$",
+        "Speed"
+      ],
+      "rows": [
+        [
+          "Maximum height",
+          "$u\\cos\\theta$",
+          "0",
+          "$u\\cos\\theta$"
+        ],
+        [
+          "Back at launch height",
+          "$u\\cos\\theta$",
+          "$-u\\sin\\theta$",
+          "$u$"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "For equal launch and landing heights the velocity direction is symmetric about the horizontal axis: it lands at the same angle below the horizontal as it was launched above it."
+    },
+    {
+      "type": "example",
+      "title": "Velocity after 1.5 s",
+      "given": [
+        "$u=20\\text{ m/s}$",
+        "$\\theta=30^\\circ$",
+        "$t=1.5\\text{ s}$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Components:",
+          "tex": "v_x=17.32\\text{ m/s},\\ v_y=10-9.8(1.5)=-4.70\\text{ m/s}"
+        },
+        {
+          "md": "Speed:",
+          "tex": "v=\\sqrt{17.32^2+4.70^2}=17.95\\text{ m/s}"
+        },
+        {
+          "md": "Direction:",
+          "tex": "\\phi=\\operatorname{atan2}(-4.70,17.32)=-15.2^\\circ"
+        }
+      ],
+      "answer": "$v=17.9\\text{ m/s}$ at $15.2^\\circ$ below the horizontal"
+    },
+    {
+      "type": "simulation",
+      "caption": "Scrub the timeline and read the velocity vector at any instant.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 30,
+        "highlight": [
+          "velocity",
+          "components"
+        ]
+      }
+    },
+    {
+      "type": "misconception",
+      "wrong": "The speed is smallest at launch.",
+      "right": "The speed is smallest at the apex (for equal level landing it equals $u$ at both launch and landing)."
+    }
+  ],
+  "experiments": [
+    "E01",
+    "E02"
+  ],
+  "derivations": [
+    "D25"
+  ],
+  "checkQuestionIds": [
+    "Q25-1",
+    "Q25-2"
+  ],
+  "estimatedMinutes": 25
+}

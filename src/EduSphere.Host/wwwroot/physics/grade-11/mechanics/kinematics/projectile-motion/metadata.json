@@ -1,0 +1,32 @@
+{
+  "id": "projectile-motion",
+  "title": "Projectile Motion",
+  "grade": 11,
+  "stream": "Physics — Mechanics — Kinematics",
+  "specVersion": "2.0",
+  "specDocumentId": "PHY-KIN-PROJ-002",
+  "prerequisiteLessons": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12"],
+  "coreLessons": ["L14", "L15", "L16", "L17", "L18", "L19", "L20", "L21", "L22", "L23", "L24", "L25", "L26", "L27", "L28"],
+  "extensionLessons": ["L30", "L31", "L32", "L33"],
+  "derivations": ["DP06", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D30", "D31"],
+  "files": {
+    "formulas": "/physics/grade-11/mechanics/kinematics/projectile-motion/formulas/formulas.json",
+    "questionBank": "/physics/grade-11/mechanics/kinematics/projectile-motion/question-bank/projectile-questions.json",
+    "diagnostic": "/physics/grade-11/mechanics/kinematics/prerequisites/diagnostic.json",
+    "modelAnswers": [
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA01.json",
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA02.json",
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA03.json",
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA04.json",
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA05.json",
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA06.json",
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA07.json",
+      "/physics/grade-11/mechanics/kinematics/projectile-motion/model-answers/MA08.json"
+    ],
+    "rubrics": "/physics/grade-11/mechanics/kinematics/projectile-motion/assessment-rubrics/rubrics.json",
+    "examGrid": "/physics/shared/curriculum/neb-grade11-physics-grid.v1.json",
+    "papers": "/physics/shared/curriculum/papers.v1.json",
+    "classification": "/physics/shared/curriculum/classification.v1.json"
+  },
+  "curriculumNote": "The official curriculum places projectile motion in Grade 11 Kinematics. Items marked 'extension' are supplementary learning material and are not presented as compulsory NEB examination topics without official curriculum evidence."
+}

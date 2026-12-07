@@ -1,0 +1,53 @@
+{
+  "id": "D20",
+  "title": "Maximum height",
+  "specSection": "§20",
+  "formulaId": "F09",
+  "question": "Derive the maximum height reached by a projectile above its point of projection.",
+  "given": [
+    "$u$, $\\theta$, $g$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch."
+  ],
+  "steps": [
+    {
+      "reason": "The time is not needed, so choose the equation that links velocity and displacement along y.",
+      "tex": "v_y^2=u_y^2+2a_yy"
+    },
+    {
+      "reason": "At the highest point $y=H$ and $v_y=0$; also $u_y=u\\sin\\theta$ and $a_y=-g$.",
+      "tex": "v_y=0,\\quad u_y=u\\sin\\theta,\\quad a_y=-g",
+      "highlight": "max-height"
+    },
+    {
+      "reason": "Substitute.",
+      "tex": "0=(u\\sin\\theta)^2-2gH"
+    },
+    {
+      "reason": "Move the gravity term to the other side.",
+      "tex": "2gH=u^2\\sin^2\\theta"
+    },
+    {
+      "reason": "Divide by $2g$.",
+      "tex": "H=\\frac{u^2\\sin^2\\theta}{2g}"
+    },
+    {
+      "reason": "Cross-check with the alternative route: put $t_H=u\\sin\\theta/g$ into $y=u\\sin\\theta\\,t-\\tfrac12gt^2$.",
+      "tex": "H=\\frac{u^2\\sin^2\\theta}{g}-\\frac12\\frac{u^2\\sin^2\\theta}{g}=\\frac{u^2\\sin^2\\theta}{2g}"
+    }
+  ],
+  "result": {
+    "tex": "H=\\frac{u^2\\sin^2\\theta}{2g}",
+    "units": "m",
+    "meaning": "Greatest height above the launch point. For $u=20$ m/s, $\\theta=30^\\circ$: $H=5.10$ m."
+  },
+  "validity": [
+    "Measured from the launch point.",
+    "For a launch from height $h_0$, the height above the ground is $h_0+H$ (F21)."
+  ],
+  "examTips": [
+    "Both derivations give the same answer; one is enough in an exam."
+  ]
+}

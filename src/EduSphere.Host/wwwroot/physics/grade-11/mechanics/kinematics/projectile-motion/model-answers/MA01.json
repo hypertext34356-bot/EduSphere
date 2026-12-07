@@ -1,0 +1,34 @@
+{
+  "id": "MA01",
+  "title": "Define projectile motion",
+  "question": "What is projectile motion?",
+  "type": "short",
+  "marks": 2,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Definition",
+      "md": "Projectile motion is the two-dimensional motion of an object projected into the air which subsequently moves under the influence of gravity alone, neglecting air resistance. Its horizontal velocity remains constant, while its vertical velocity changes uniformly due to gravitational acceleration."
+    }
+  ],
+  "keyPoints": [
+    "Object is projected and then moves under gravity only",
+    "Motion is two-dimensional (in a vertical plane)",
+    "Air resistance is neglected",
+    "Horizontal velocity constant; vertical velocity changes uniformly"
+  ],
+  "commonMistakes": [
+    "Calling any thrown object's motion 'projectile motion' without saying air resistance is neglected.",
+    "Saying the velocity is constant; only the horizontal component is.",
+    "Leaving out that gravity is the only force after projection."
+  ],
+  "diagram": {
+    "kind": "trajectory",
+    "caption": "Parabolic path with $u_x$ constant and $u_y$ changing."
+  },
+  "relatedQuestionIds": [
+    "Q14-1",
+    "Q14-2"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

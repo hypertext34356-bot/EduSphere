@@ -1,0 +1,72 @@
+{
+  "id": "MA05",
+  "title": "Derive time of flight",
+  "question": "Derive an expression for the time of flight of a projectile returning to its original level.",
+  "type": "derivation",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Diagram",
+      "md": "Draw the parabola leaving and returning to the same horizontal level."
+    },
+    {
+      "label": "Given",
+      "md": "Initial speed $u$, angle $\\theta$, gravity $g$. Ideal model; landing at the launch height."
+    },
+    {
+      "label": "Formula",
+      "tex": "u_y=u\\sin\\theta,\\qquad y=u\\sin\\theta\\,t-\\tfrac12gt^2"
+    },
+    {
+      "label": "Condition on landing",
+      "tex": "y=0\\ \\text{at}\\ t=T"
+    },
+    {
+      "label": "Substitution",
+      "tex": "0=u\\sin\\theta\\,T-\\tfrac12gT^2"
+    },
+    {
+      "label": "Algebra",
+      "tex": "T\\left(u\\sin\\theta-\\tfrac12gT\\right)=0"
+    },
+    {
+      "label": "Reject T = 0",
+      "md": "$T=0$ is the instant of launch, so we use the second factor: $u\\sin\\theta=\\tfrac12gT$."
+    },
+    {
+      "label": "Final answer",
+      "tex": "T=\\frac{2u\\sin\\theta}{g}"
+    },
+    {
+      "label": "Units and interpretation",
+      "md": "$T$ is in seconds; valid only for equal launch and landing heights and no air resistance."
+    }
+  ],
+  "keyPoints": [
+    "$y=0$ on landing",
+    "Factorise",
+    "Discard $T=0$",
+    "State the conditions"
+  ],
+  "commonMistakes": [
+    "Using the formula for a launch from a height.",
+    "Forgetting to discard $T=0$.",
+    "Dividing by $T$ without saying $T\\neq0$."
+  ],
+  "verify": {
+    "experiment": {
+      "speed": 20,
+      "angleDegrees": 30,
+      "gravity": 9.8
+    },
+    "expect": {
+      "flightTime": 2.04
+    },
+    "sigFigs": 3
+  },
+  "relatedQuestionIds": [
+    "Q21-1"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

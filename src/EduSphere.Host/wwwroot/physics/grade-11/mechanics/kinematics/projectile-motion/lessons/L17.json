@@ -1,0 +1,115 @@
+{
+  "id": "L17",
+  "title": "Independent horizontal and vertical motion",
+  "kind": "core",
+  "specSection": "§17",
+  "syllabus": "core",
+  "summary": "Newton's second law applied to each axis: constant horizontal velocity, uniformly accelerated vertical motion, one shared clock.",
+  "objectives": [
+    "Show that a_x = 0 and a_y = -g from Newton's second law.",
+    "Write v_x, v_y, x and y as functions of time.",
+    "Explain independence of the two motions.",
+    "Describe the horizontal-projection-versus-drop experiment."
+  ],
+  "requires": [
+    "L16",
+    "P06"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "heading",
+      "text": "Horizontal motion"
+    },
+    {
+      "type": "equation",
+      "tex": "\\sum F_x=ma_x,\\qquad \\text{no horizontal force}\\ \\Rightarrow\\ ma_x=0"
+    },
+    {
+      "type": "equation",
+      "tex": "a_x=0",
+      "boxed": true
+    },
+    {
+      "type": "formula",
+      "id": "F03"
+    },
+    {
+      "type": "formula",
+      "id": "F05"
+    },
+    {
+      "type": "heading",
+      "text": "Vertical motion"
+    },
+    {
+      "type": "equation",
+      "tex": "\\sum F_y=ma_y\\ \\Rightarrow\\ -mg=ma_y"
+    },
+    {
+      "type": "equation",
+      "tex": "a_y=-g",
+      "boxed": true
+    },
+    {
+      "type": "formula",
+      "id": "F04"
+    },
+    {
+      "type": "formula",
+      "id": "F06"
+    },
+    {
+      "type": "derivation",
+      "id": "D17"
+    },
+    {
+      "type": "heading",
+      "text": "Physical independence"
+    },
+    {
+      "type": "text",
+      "md": "The two motions are independent in the ideal model **but happen simultaneously**: they share the same time $t$. The horizontal component does not decide the vertical acceleration, and the vertical component does not decide the horizontal acceleration."
+    },
+    {
+      "type": "simulation",
+      "caption": "Launch an object horizontally and drop another from the same height. Their heights match at every instant.",
+      "experiment": "E03",
+      "preset": {
+        "speed": 10,
+        "angleDegrees": 0,
+        "height": 20,
+        "highlight": [
+          "projections",
+          "strobe"
+        ]
+      }
+    },
+    {
+      "type": "misconception",
+      "wrong": "A ball thrown faster horizontally falls more slowly.",
+      "right": "The fall depends only on height and $g$. A faster horizontal launch lands farther away at the same time."
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "Time is the *link* between the two axes: solve for $t$ from one axis and use it in the other."
+    }
+  ],
+  "experiments": [
+    "E03",
+    "E05"
+  ],
+  "derivations": [
+    "D17"
+  ],
+  "checkQuestionIds": [
+    "Q17-1",
+    "Q17-2"
+  ],
+  "estimatedMinutes": 25
+}

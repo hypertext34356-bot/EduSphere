@@ -1,0 +1,47 @@
+{
+  "id": "D22",
+  "title": "Horizontal range",
+  "specSection": "§22",
+  "formulaId": "F11",
+  "question": "Derive the horizontal range of a projectile.",
+  "given": [
+    "$u$, $\\theta$, $g$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch.",
+    "The projectile lands at the same height from which it was launched."
+  ],
+  "steps": [
+    {
+      "reason": "Horizontal velocity is constant, so range is that velocity multiplied by the time of flight.",
+      "tex": "R=u\\cos\\theta\\cdot T",
+      "highlight": "range"
+    },
+    {
+      "reason": "Substitute the time of flight from D21.",
+      "tex": "R=u\\cos\\theta\\cdot\\frac{2u\\sin\\theta}{g}"
+    },
+    {
+      "reason": "Collect the factors.",
+      "tex": "R=\\frac{2u^2\\sin\\theta\\cos\\theta}{g}"
+    },
+    {
+      "reason": "Use the double-angle identity $2\\sin\\theta\\cos\\theta=\\sin2\\theta$.",
+      "tex": "R=\\frac{u^2\\sin2\\theta}{g}"
+    }
+  ],
+  "result": {
+    "tex": "R=\\frac{u^2\\sin2\\theta}{g}",
+    "units": "m",
+    "meaning": "Horizontal distance between launch and landing. For $u=20$ m/s, $\\theta=30^\\circ$: $R=35.35$ m."
+  },
+  "validity": [
+    "Equal launch and landing heights.",
+    "No air resistance.",
+    "Invalid for a launch from a height; use $R=u\\cos\\theta\\,T$ with F18 (D27)."
+  ],
+  "examTips": [
+    "The final line must say it holds for landing at the launch height."
+  ]
+}

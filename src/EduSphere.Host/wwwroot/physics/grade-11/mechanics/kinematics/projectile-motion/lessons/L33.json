@@ -1,0 +1,119 @@
+{
+  "id": "L33",
+  "title": "Moving reference frames",
+  "kind": "extension",
+  "specSection": "§33",
+  "syllabus": "extension",
+  "summary": "Throw a ball from a moving vehicle: how do the vehicle, the passenger and a ground observer describe the same motion?",
+  "objectives": [
+    "Use $\\vec v_{A/B}=\\vec v_A-\\vec v_B$.",
+    "Add the vehicle velocity to the launch velocity to get the ground-frame velocity.",
+    "Explain why a ball thrown straight up from a uniformly moving cart returns to the cart.",
+    "Compare the path seen by the passenger and by the ground observer."
+  ],
+  "requires": [
+    "P10",
+    "L17"
+  ],
+  "estimatedMinutes": 30,
+  "experiments": [
+    "E11"
+  ],
+  "checkQuestionIds": [
+    "Q33-1",
+    "Q33-2"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "This is an **extension** lesson. It goes beyond the core Grade 11 projectile-motion curriculum and is offered as supplementary learning material; it is not presented as a compulsory NEB examination topic."
+    },
+    {
+      "type": "heading",
+      "text": "Relative velocity"
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec v_{A/B}=\\vec v_A-\\vec v_B",
+      "boxed": true,
+      "caption": "Velocity of A as measured by an observer moving with B."
+    },
+    {
+      "type": "heading",
+      "text": "Launch from a vehicle"
+    },
+    {
+      "type": "text",
+      "md": "A vehicle moves horizontally at constant speed $V$. A passenger launches a projectile with speed $u$ at angle $\\theta$ **relative to the vehicle**."
+    },
+    {
+      "type": "equation",
+      "tex": "u_{x,\\text{rel}}=u\\cos\\theta,\\qquad u_{y,\\text{rel}}=u\\sin\\theta"
+    },
+    {
+      "type": "text",
+      "md": "For a ground observer the horizontal velocity is increased by $V$; vertical velocity is unchanged:"
+    },
+    {
+      "type": "equation",
+      "tex": "v_x=V+u\\cos\\theta,\\qquad v_y=u\\sin\\theta-gt",
+      "boxed": true
+    },
+    {
+      "type": "formula",
+      "id": "X10"
+    },
+    {
+      "type": "text",
+      "md": "After launch no horizontal force acts, so the projectile keeps the horizontal velocity of the vehicle at the moment of launch. If the vehicle keeps moving at constant velocity, a passenger sees $x_{\\text{rel}}=u\\cos\\theta\\,t$, and the ball lands back at the same height with the usual $T$ and $R$ for speed $u$."
+    },
+    {
+      "type": "example",
+      "title": "Ball thrown from a cart",
+      "given": [
+        "$V=10$ m/s",
+        "$u=15$ m/s at $\\theta=60^\\circ$ relative to the cart",
+        "$g=9.8$ m/s², launch and landing at the cart-bed level"
+      ],
+      "steps": [
+        {
+          "md": "Components relative to the cart: $u_x=7.50$ m/s, $u_y=12.99$ m/s."
+        },
+        {
+          "tex": "T=\\frac{2u\\sin\\theta}{g}=\\frac{2(15)\\sin60^\\circ}{9.8}=2.65\\ \\text{s}"
+        },
+        {
+          "md": "Ground-frame horizontal velocity: $v_x=V+u\\cos\\theta=17.5$ m/s."
+        },
+        {
+          "tex": "x_{\\text{ground}}=v_xT=17.5\\times2.651=46.4\\ \\text{m}"
+        },
+        {
+          "md": "Cart travels $VT=26.5$ m, so the ball lands $46.4-26.5=19.9$ m ahead of the cart: the range relative to the cart, $u\\cos\\theta\\,T$."
+        }
+      ],
+      "answer": "Ground distance 46.4 m; 19.9 m ahead of the cart; T = 2.65 s."
+    },
+    {
+      "type": "misconception",
+      "wrong": "A ball thrown straight up in a moving train falls behind.",
+      "right": "It shares the train's horizontal velocity, so for a uniformly moving train it comes back to the thrower's hand."
+    },
+    {
+      "type": "misconception",
+      "wrong": "The path is a parabola for the passenger and a straight line for the ground.",
+      "right": "Both observers see a parabola. They disagree only on the horizontal distances."
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "The simulation shows the vehicle, the projectile, a ground observer and the relative velocity vectors at the same time."
+    },
+    {
+      "type": "simulation",
+      "caption": "Launch from a vehicle at 10 m/s and compare the two frames (E11).",
+      "experiment": "E11"
+    }
+  ]
+}

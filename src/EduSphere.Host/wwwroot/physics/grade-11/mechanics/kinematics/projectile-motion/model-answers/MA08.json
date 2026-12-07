@@ -1,0 +1,78 @@
+{
+  "id": "MA08",
+  "title": "Numerical problem: T, H and R",
+  "question": "A ball is projected with an initial velocity of $20\\ \\text{m/s}$ at an angle of $30^\\circ$ to the horizontal. Calculate its time of flight, maximum height and horizontal range. Take $g=9.8\\ \\text{m/s}^2$.",
+  "type": "numerical",
+  "marks": 6,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Given",
+      "tex": "u=20\\ \\text{m/s},\\quad\\theta=30^\\circ,\\quad g=9.8\\ \\text{m/s}^2"
+    },
+    {
+      "label": "To find",
+      "md": "Time of flight $T$, maximum height $H$, horizontal range $R$."
+    },
+    {
+      "label": "Formula (time of flight)",
+      "tex": "T=\\frac{2u\\sin\\theta}{g}"
+    },
+    {
+      "label": "Substitution",
+      "tex": "T=\\frac{2(20)\\sin30^\\circ}{9.8}"
+    },
+    {
+      "label": "Calculation",
+      "tex": "T=2.04\\ \\text{s}"
+    },
+    {
+      "label": "Formula (maximum height)",
+      "tex": "H=\\frac{u^2\\sin^2\\theta}{2g}=\\frac{20^2(0.5)^2}{2(9.8)}"
+    },
+    {
+      "label": "Calculation",
+      "tex": "H=5.10\\ \\text{m}"
+    },
+    {
+      "label": "Formula (range)",
+      "tex": "R=\\frac{u^2\\sin2\\theta}{g}=\\frac{20^2\\sin60^\\circ}{9.8}"
+    },
+    {
+      "label": "Calculation",
+      "tex": "R=35.35\\ \\text{m}"
+    },
+    {
+      "label": "Final answer",
+      "md": "Time of flight = 2.04 s; maximum height = 5.10 m; horizontal range = 35.35 m. Values are rounded to three significant figures (the range is quoted to 4 s.f.)."
+    }
+  ],
+  "keyPoints": [
+    "Given, to find, formula, substitution, calculation, final answer",
+    "Three formulas used correctly",
+    "SI units on every final answer",
+    "Check $R$ with $R=u\\cos\\theta\\cdot T$"
+  ],
+  "commonMistakes": [
+    "Using $60^\\circ$ instead of $30^\\circ$ in $T$ or $H$ (input error, not a formula error).",
+    "Calculator in radian mode.",
+    "Forgetting to square $u$ or $\\sin\\theta$."
+  ],
+  "verify": {
+    "experiment": {
+      "speed": 20,
+      "angleDegrees": 30,
+      "gravity": 9.8
+    },
+    "expect": {
+      "flightTime": 2.04,
+      "maxHeight": 5.1,
+      "range": 35.35
+    },
+    "sigFigs": 3
+  },
+  "relatedQuestionIds": [
+    "Q22-2"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

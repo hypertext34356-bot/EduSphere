@@ -1,0 +1,71 @@
+{
+  "id": "D17",
+  "title": "Independence of horizontal and vertical motion",
+  "specSection": "§17",
+  "formulaId": "F03",
+  "question": "Show that, in the ideal model, the horizontal velocity is constant while the vertical motion is uniformly accelerated, and explain why they are independent.",
+  "given": [
+    "Mass $m$",
+    "Weight $mg$ downward is the only force"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch."
+  ],
+  "steps": [
+    {
+      "reason": "Start from Newton's second law written separately for each axis; forces and accelerations are vectors.",
+      "tex": "\\sum F_x=ma_x,\\qquad \\sum F_y=ma_y"
+    },
+    {
+      "reason": "No force acts horizontally (air resistance neglected, gravity is vertical).",
+      "tex": "0=ma_x"
+    },
+    {
+      "reason": "The mass is not zero, so the horizontal acceleration must be zero.",
+      "tex": "a_x=0",
+      "highlight": "acceleration"
+    },
+    {
+      "reason": "Put $a_x=0$ into $v_x=u_x+a_xt$: the horizontal velocity never changes.",
+      "tex": "v_x=u\\cos\\theta",
+      "highlight": "velocity"
+    },
+    {
+      "reason": "Integrate once more: constant velocity gives displacement proportional to time.",
+      "tex": "x=u\\cos\\theta\\cdot t"
+    },
+    {
+      "reason": "Vertically the only force is the weight, which points in the $-y$ direction.",
+      "tex": "-mg=ma_y"
+    },
+    {
+      "reason": "Cancel $m$; this is why mass does not matter in the ideal model.",
+      "tex": "a_y=-g"
+    },
+    {
+      "reason": "Apply $v=u+at$ along y.",
+      "tex": "v_y=u\\sin\\theta-gt"
+    },
+    {
+      "reason": "Apply $s=ut+\\tfrac12at^2$ along y.",
+      "tex": "y=u\\sin\\theta\\,t-\\tfrac12gt^2"
+    },
+    {
+      "reason": "Each pair of equations contains the same time $t$ but no variable from the other axis. That shared clock is the only link between the motions.",
+      "tex": "x=x(t),\\quad y=y(t)\\;\\;\\text{(no }a_x\\text{ depends on }y\\text{ and no }a_y\\text{ depends on }x\\text{)}"
+    }
+  ],
+  "result": {
+    "tex": "a_x=0,\\;v_x=u\\cos\\theta;\\qquad a_y=-g,\\;v_y=u\\sin\\theta-gt",
+    "units": "m/s and m/s²",
+    "meaning": "Horizontal motion is uniform, vertical motion is uniformly accelerated, and both happen at the same time."
+  },
+  "validity": [
+    "Ideal model only. With air drag the force on one axis depends on the speed on both axes, and independence is lost."
+  ],
+  "examTips": [
+    "Link the answer to Newton's second law: no horizontal force, therefore no horizontal acceleration.",
+    "A dropped ball and a ball thrown horizontally from the same height land together (experiment E03)."
+  ]
+}

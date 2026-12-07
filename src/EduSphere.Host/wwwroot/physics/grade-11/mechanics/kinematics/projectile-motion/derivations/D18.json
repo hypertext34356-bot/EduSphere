@@ -1,0 +1,59 @@
+{
+  "id": "D18",
+  "title": "Equation of the trajectory",
+  "specSection": "§18",
+  "formulaId": "F07",
+  "question": "Derive the equation of the trajectory of a projectile and show that it is a parabola.",
+  "given": [
+    "$u$, $\\theta$, $g$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch."
+  ],
+  "steps": [
+    {
+      "reason": "Write the horizontal and vertical positions as functions of time (D17).",
+      "tex": "x=u\\cos\\theta\\,t,\\qquad y=u\\sin\\theta\\,t-\\tfrac12gt^2"
+    },
+    {
+      "reason": "The path $y(x)$ does not contain time, so eliminate $t$. Solve the simpler (horizontal) equation for $t$.",
+      "tex": "t=\\frac{x}{u\\cos\\theta}"
+    },
+    {
+      "reason": "Substitute this expression for $t$ into the vertical equation.",
+      "tex": "y=u\\sin\\theta\\left(\\frac{x}{u\\cos\\theta}\\right)-\\frac12g\\left(\\frac{x}{u\\cos\\theta}\\right)^2"
+    },
+    {
+      "reason": "Simplify the first term: $u$ cancels and $\\sin\\theta/\\cos\\theta=\\tan\\theta$.",
+      "tex": "u\\sin\\theta\\cdot\\frac{x}{u\\cos\\theta}=x\\tan\\theta"
+    },
+    {
+      "reason": "Simplify the second term by squaring the bracket.",
+      "tex": "\\frac12g\\frac{x^2}{u^2\\cos^2\\theta}=\\frac{gx^2}{2u^2\\cos^2\\theta}"
+    },
+    {
+      "reason": "Combine the two terms.",
+      "tex": "y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}"
+    },
+    {
+      "reason": "Compare with $y=Ax-Bx^2$: $A=\\tan\\theta$ and $B=g/(2u^2\\cos^2\\theta)>0$. An equation quadratic in $x$ with $B>0$ is a downward-opening parabola.",
+      "tex": "A=\\tan\\theta,\\qquad B=\\frac{g}{2u^2\\cos^2\\theta}",
+      "highlight": "trajectory"
+    }
+  ],
+  "result": {
+    "tex": "y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}",
+    "units": "m",
+    "meaning": "Height of the projectile above the launch level when it is at horizontal distance $x$."
+  },
+  "validity": [
+    "Ideal projectile, uniform gravity.",
+    "Not valid with air resistance, where the path is not a parabola.",
+    "Needs $\\cos\\theta\\neq0$ (not a vertical throw)."
+  ],
+  "examTips": [
+    "Show the elimination of $t$ explicitly; that is where the marks are.",
+    "Finish with the sentence: quadratic in $x$, therefore parabolic."
+  ]
+}

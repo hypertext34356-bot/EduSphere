@@ -1,0 +1,89 @@
+{
+  "id": "L18",
+  "title": "Equation of the trajectory",
+  "kind": "core",
+  "specSection": "§18",
+  "syllabus": "core",
+  "summary": "Eliminate time between x(t) and y(t) to get y = x tan θ − g x² / (2u²cos²θ): a downward-opening parabola.",
+  "objectives": [
+    "Derive the equation of the trajectory.",
+    "Identify it as y = Ax − Bx² and name A and B.",
+    "Explain why the path is a parabola.",
+    "State when the equation does not apply."
+  ],
+  "requires": [
+    "L17"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "**Question:** derive the equation of the trajectory of a projectile."
+    },
+    {
+      "type": "text",
+      "md": "The idea: the path is $y$ as a function of $x$. Time is only a helper, so we *eliminate* it."
+    },
+    {
+      "type": "derivation",
+      "id": "D18"
+    },
+    {
+      "type": "formula",
+      "id": "F07"
+    },
+    {
+      "type": "heading",
+      "text": "Physical interpretation"
+    },
+    {
+      "type": "text",
+      "md": "The equation has the quadratic form $y=Ax-Bx^2$ with:"
+    },
+    {
+      "type": "equation",
+      "tex": "A=\\tan\\theta,\\qquad B=\\frac{g}{2u^2\\cos^2\\theta}"
+    },
+    {
+      "type": "text",
+      "md": "Since the coefficient of $x^2$ is negative for an upward projection, the trajectory is a **downward-opening parabola**."
+    },
+    {
+      "type": "simulation",
+      "caption": "Compare the analytic parabola with the ball's path.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 40,
+        "highlight": [
+          "trajectory"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "The equation does **not** describe a drag-affected trajectory; with air resistance the path is no longer a parabola (see L31/L32)."
+    },
+    {
+      "type": "misconception",
+      "wrong": "The path of a projectile is a straight line up followed by a straight line down.",
+      "right": "Both motions run together, so the path is a smooth parabola."
+    }
+  ],
+  "experiments": [
+    "E01"
+  ],
+  "derivations": [
+    "D18"
+  ],
+  "checkQuestionIds": [
+    "Q18-1",
+    "Q18-2"
+  ],
+  "estimatedMinutes": 25
+}

@@ -1,0 +1,52 @@
+{
+  "id": "D23",
+  "title": "Maximum horizontal range",
+  "specSection": "§23",
+  "formulaId": "F12",
+  "question": "Show that for a fixed speed the range is greatest at $45^\\circ$ and find the maximum range.",
+  "given": [
+    "$u$ and $g$ fixed; $\\theta$ varies"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch.",
+    "The projectile lands at the same height from which it was launched."
+  ],
+  "steps": [
+    {
+      "reason": "Start from the range formula (D22).",
+      "tex": "R=\\frac{u^2\\sin2\\theta}{g}"
+    },
+    {
+      "reason": "With $u$ and $g$ fixed, only $\\sin2\\theta$ can change.",
+      "tex": "R\\propto\\sin2\\theta"
+    },
+    {
+      "reason": "The sine of an angle cannot exceed 1, so $R$ is largest when $\\sin2\\theta=1$.",
+      "tex": "\\sin2\\theta=1"
+    },
+    {
+      "reason": "The smallest positive angle whose sine is 1 is $90^\\circ$.",
+      "tex": "2\\theta=90^\\circ"
+    },
+    {
+      "reason": "Divide by 2.",
+      "tex": "\\theta=45^\\circ"
+    },
+    {
+      "reason": "Put $\\sin2\\theta=1$ back in the range formula.",
+      "tex": "R_{\\max}=\\frac{u^2}{g}"
+    }
+  ],
+  "result": {
+    "tex": "\\theta=45^\\circ,\\qquad R_{\\max}=\\frac{u^2}{g}",
+    "units": "degrees; m",
+    "meaning": "Best angle and farthest distance for equal launch and landing heights."
+  },
+  "validity": [
+    "45° is not universal: it changes for a different landing height, for an incline (D30) and with air resistance."
+  ],
+  "examTips": [
+    "Write the conditions: same height, no air resistance, fixed speed."
+  ]
+}

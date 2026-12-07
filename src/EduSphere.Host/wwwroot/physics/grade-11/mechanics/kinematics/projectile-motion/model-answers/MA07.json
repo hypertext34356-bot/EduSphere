@@ -1,0 +1,52 @@
+{
+  "id": "MA07",
+  "title": "Show that the path is a parabola",
+  "question": "Show that the path of a projectile is parabolic.",
+  "type": "derivation",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Given",
+      "md": "Projectile launched from the origin with speed $u$ at angle $\\theta$; ideal model."
+    },
+    {
+      "label": "Horizontal motion",
+      "tex": "x=u\\cos\\theta\\,t\\;\\Rightarrow\\;t=\\frac{x}{u\\cos\\theta}"
+    },
+    {
+      "label": "Vertical motion",
+      "tex": "y=u\\sin\\theta\\,t-\\tfrac12gt^2"
+    },
+    {
+      "label": "Substitution",
+      "tex": "y=u\\sin\\theta\\cdot\\frac{x}{u\\cos\\theta}-\\frac12g\\left(\\frac{x}{u\\cos\\theta}\\right)^2"
+    },
+    {
+      "label": "Final answer",
+      "tex": "y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}"
+    },
+    {
+      "label": "Conclusion",
+      "md": "The equation has the form $y=Ax-Bx^2$ with $B>0$: it is quadratic in $x$. Therefore the path is a parabola under the ideal projectile model."
+    }
+  ],
+  "keyPoints": [
+    "Eliminate $t$",
+    "Result quadratic in $x$",
+    "$y=Ax-Bx^2$ with $B>0$",
+    "Ideal model only"
+  ],
+  "commonMistakes": [
+    "Stopping before concluding 'quadratic in $x$ so parabola'.",
+    "Substituting $t$ into the wrong equation."
+  ],
+  "diagram": {
+    "kind": "trajectory",
+    "caption": "Parabolic path $y=Ax-Bx^2$."
+  },
+  "relatedQuestionIds": [
+    "Q18-1"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

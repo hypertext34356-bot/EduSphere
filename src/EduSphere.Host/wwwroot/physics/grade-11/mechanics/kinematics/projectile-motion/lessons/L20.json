@@ -1,0 +1,105 @@
+{
+  "id": "L20",
+  "title": "Maximum height",
+  "kind": "core",
+  "specSection": "§20",
+  "syllabus": "core",
+  "summary": "H = u² sin²θ / 2g, derived two ways; ground height for an elevated launch is h0 + H.",
+  "objectives": [
+    "Derive H from v_y² = u_y² + 2a_yH.",
+    "Derive H again using t_H.",
+    "Convert H to height above ground for an elevated launch."
+  ],
+  "requires": [
+    "L19"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "At maximum height $v_y=0$. Use the equation that links velocity and displacement without time."
+    },
+    {
+      "type": "derivation",
+      "id": "D20"
+    },
+    {
+      "type": "formula",
+      "id": "F09"
+    },
+    {
+      "type": "heading",
+      "text": "Alternative derivation"
+    },
+    {
+      "type": "text",
+      "md": "Substituting $t_H=u\\sin\\theta/g$ into $H=u\\sin\\theta\\,t_H-\\tfrac12gt_H^2$ gives the same result. Two independent routes agreeing is a good check of an answer."
+    },
+    {
+      "type": "formula",
+      "id": "F21"
+    },
+    {
+      "type": "example",
+      "title": "Maximum height",
+      "given": [
+        "$u=20\\text{ m/s}$",
+        "$\\theta=30^\\circ$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Formula:",
+          "tex": "H=\\dfrac{u^2\\sin^2\\theta}{2g}"
+        },
+        {
+          "md": "Substitute:",
+          "tex": "H=\\dfrac{20^2\\sin^230^\\circ}{2(9.8)}=\\dfrac{400(0.25)}{19.6}"
+        },
+        {
+          "md": "Calculate:",
+          "tex": "H=5.102\\text{ m}"
+        }
+      ],
+      "answer": "$H=5.10\\text{ m}$ above the launch point"
+    },
+    {
+      "type": "simulation",
+      "caption": "Read the apex height with the vertical measurement line.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 30,
+        "highlight": [
+          "max-height"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "$H$ is measured from the **launch point**. For a launch from height $h_0$, the height above ground is $H_{\\text{ground}}=h_0+H$."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Doubling the speed doubles the maximum height.",
+      "right": "$H\\propto u^2$, so doubling the speed quadruples the height."
+    }
+  ],
+  "experiments": [
+    "E01",
+    "E02"
+  ],
+  "derivations": [
+    "D20"
+  ],
+  "checkQuestionIds": [
+    "Q20-1",
+    "Q20-2"
+  ],
+  "estimatedMinutes": 20
+}

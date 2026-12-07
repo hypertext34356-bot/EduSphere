@@ -1,0 +1,40 @@
+{
+  "id": "MA03",
+  "title": "Why is horizontal velocity constant?",
+  "question": "Why does the horizontal component of velocity remain constant in ideal projectile motion?",
+  "type": "short",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Principle",
+      "md": "By Newton's second law the acceleration of an object is proportional to the net force on it."
+    },
+    {
+      "label": "Mechanism",
+      "md": "Air resistance is neglected and gravity acts vertically downward, so there is no horizontal force."
+    },
+    {
+      "label": "Equation",
+      "tex": "F_x=ma_x=0\\;\\Rightarrow\\;a_x=0"
+    },
+    {
+      "label": "Conclusion",
+      "md": "Zero horizontal acceleration means the horizontal velocity does not change during the flight."
+    }
+  ],
+  "keyPoints": [
+    "Newton's second law",
+    "No horizontal force (air resistance neglected)",
+    "$a_x=0$",
+    "Therefore $v_x$ constant"
+  ],
+  "commonMistakes": [
+    "Saying 'inertia' without naming the absence of a horizontal force.",
+    "Claiming the horizontal velocity is constant even with air resistance."
+  ],
+  "relatedQuestionIds": [
+    "Q17-2"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

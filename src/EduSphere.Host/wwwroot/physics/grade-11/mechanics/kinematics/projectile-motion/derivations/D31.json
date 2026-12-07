@@ -1,0 +1,78 @@
+{
+  "id": "D31",
+  "title": "Linear drag motion (extension)",
+  "specSection": "§31",
+  "formulaId": "X05",
+  "question": "Solve the motion of a projectile subject to the linear drag force $\\vec F_d=-b\\vec v$ in still air and find the terminal speed.",
+  "given": [
+    "Mass $m$, drag coefficient $b$ (kg/s), $u_x$, $u_y$, $g$"
+  ],
+  "assumptions": [
+    "EXTENSION content, not part of the core syllabus.",
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Still air, $k=b/m$ constant, flat ground."
+  ],
+  "steps": [
+    {
+      "reason": "Apply Newton's second law on each axis with weight and drag.",
+      "tex": "m\\frac{dv_x}{dt}=-bv_x,\\qquad m\\frac{dv_y}{dt}=-mg-bv_y"
+    },
+    {
+      "reason": "Divide by $m$ and define $k=b/m$.",
+      "tex": "\\frac{dv_x}{dt}=-kv_x,\\qquad \\frac{dv_y}{dt}=-g-kv_y"
+    },
+    {
+      "reason": "The $x$ equation is separable: put the $v_x$ terms on one side.",
+      "tex": "\\frac{dv_x}{v_x}=-k\\,dt"
+    },
+    {
+      "reason": "Integrate from the launch value $u_x$.",
+      "tex": "\\ln\\frac{v_x}{u_x}=-kt"
+    },
+    {
+      "reason": "Exponentiate.",
+      "tex": "v_x=u_xe^{-kt}"
+    },
+    {
+      "reason": "For $y$, shift the variable: let $w=v_y+g/k$. Then $dw/dt=-kw$, the same form as the $x$ equation.",
+      "tex": "\\frac{d}{dt}\\left(v_y+\\frac gk\\right)=-k\\left(v_y+\\frac gk\\right)"
+    },
+    {
+      "reason": "Use the initial value $w_0=u_y+g/k$.",
+      "tex": "v_y=\\left(u_y+\\frac gk\\right)e^{-kt}-\\frac gk"
+    },
+    {
+      "reason": "Integrate $v_x$ with $x(0)=0$.",
+      "tex": "x=\\frac{u_x}{k}\\left(1-e^{-kt}\\right)"
+    },
+    {
+      "reason": "Integrate $v_y$ with $y(0)=0$.",
+      "tex": "y=\\frac{u_y+g/k}{k}\\left(1-e^{-kt}\\right)-\\frac gkt"
+    },
+    {
+      "reason": "Terminal velocity: let $t\\to\\infty$, so $e^{-kt}\\to0$ (equivalently $dv_y/dt=0$).",
+      "tex": "v_y\\to-\\frac gk"
+    },
+    {
+      "reason": "Express the terminal speed with the original constants.",
+      "tex": "v_t=\\frac gk=\\frac{mg}{b}"
+    },
+    {
+      "reason": "Check the limit $k\\to0$: expand $e^{-kt}\\approx1-kt+\\tfrac12k^2t^2$; the ideal equations return.",
+      "tex": "k\\to0:\\; x\\to u_xt,\\quad y\\to u_yt-\\tfrac12gt^2"
+    }
+  ],
+  "result": {
+    "tex": "v_x=u_xe^{-kt},\\;v_y=\\left(u_y+\\frac gk\\right)e^{-kt}-\\frac gk,\\;v_t=\\frac{mg}{b}",
+    "units": "m/s",
+    "meaning": "Mass matters here: a heavier ball with the same $b$ has smaller $k$ and loses less speed. For $u=20$ m/s at 45°, $k=0.2$ s⁻¹: at $t=2$ s $x=23.3$ m, $y=6.08$ m (ideal: 28.3 m, 8.68 m)."
+  },
+  "validity": [
+    "Extension model: drag proportional to speed; valid for slow motion in viscous media.",
+    "Constant $k$ and still air.",
+    "Unlike the ideal model, the two axes are no longer independent of mass."
+  ],
+  "examTips": [
+    "Quote the limit $k\\to0$ as a check."
+  ]
+}

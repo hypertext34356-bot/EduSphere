@@ -1,0 +1,94 @@
+{
+  "id": "L22",
+  "title": "Horizontal range",
+  "kind": "core",
+  "specSection": "§22",
+  "syllabus": "core",
+  "summary": "R = u² sin 2θ / g, from R = u cos θ · T and the double-angle identity.",
+  "objectives": [
+    "Define range.",
+    "Derive R = u² sin 2θ / g.",
+    "State the conditions and the invalid cases."
+  ],
+  "requires": [
+    "L21"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "definition",
+      "term": "Range",
+      "md": "The horizontal displacement between the launch point and the landing point."
+    },
+    {
+      "type": "derivation",
+      "id": "D22"
+    },
+    {
+      "type": "formula",
+      "id": "F11"
+    },
+    {
+      "type": "example",
+      "title": "Range of a ball",
+      "given": [
+        "$u=20\\text{ m/s}$",
+        "$\\theta=60^\\circ$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Formula:",
+          "tex": "R=\\dfrac{u^2\\sin2\\theta}{g}"
+        },
+        {
+          "md": "Substitute:",
+          "tex": "R=\\dfrac{400\\sin120^\\circ}{9.8}"
+        },
+        {
+          "md": "Calculate:",
+          "tex": "R=35.35\\text{ m}"
+        }
+      ],
+      "answer": "$R=35.3\\text{ m}$"
+    },
+    {
+      "type": "simulation",
+      "caption": "Measure the range with the horizontal measurement line.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 60,
+        "highlight": [
+          "range"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "md": "**Invalid application:** different launch and landing heights. The formula $R=u^2\\sin2\\theta/g$ assumes both are equal."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Range doubles when the speed doubles.",
+      "right": "$R\\propto u^2$: doubling the speed gives four times the range."
+    }
+  ],
+  "experiments": [
+    "E01",
+    "E02"
+  ],
+  "derivations": [
+    "D22"
+  ],
+  "checkQuestionIds": [
+    "Q22-1",
+    "Q22-2"
+  ],
+  "estimatedMinutes": 20
+}

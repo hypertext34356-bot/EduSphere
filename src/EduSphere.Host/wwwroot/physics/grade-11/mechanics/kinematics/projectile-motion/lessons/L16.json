@@ -1,0 +1,109 @@
+{
+  "id": "L16",
+  "title": "Initial velocity resolution",
+  "kind": "core",
+  "specSection": "§16",
+  "syllabus": "core",
+  "summary": "Resolve the launch velocity into horizontal and vertical components and rebuild it again.",
+  "objectives": [
+    "Resolve u into u_x = u cos θ and u_y = u sin θ.",
+    "Reconstruct u and θ from the components.",
+    "Explain the derivation from the right-angled triangle."
+  ],
+  "requires": [
+    "L15",
+    "P09"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "Let the initial speed be $u$ and the projection angle $\\theta$, measured **counterclockwise from the positive X axis**."
+    },
+    {
+      "type": "formula",
+      "id": "F01"
+    },
+    {
+      "type": "formula",
+      "id": "F02"
+    },
+    {
+      "type": "equation",
+      "tex": "u=\\sqrt{u_x^2+u_y^2}",
+      "caption": "Reconstruction of the speed",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "\\theta=\\operatorname{atan2}(u_y,u_x)",
+      "caption": "Reconstruction of the angle",
+      "boxed": true
+    },
+    {
+      "type": "derivation",
+      "id": "D16"
+    },
+    {
+      "type": "example",
+      "title": "Components of a launch",
+      "given": [
+        "$u=20\\text{ m/s}$",
+        "$\\theta=30^\\circ$"
+      ],
+      "steps": [
+        {
+          "md": "Horizontal component:",
+          "tex": "u_x=20\\cos30^\\circ=17.32\\text{ m/s}"
+        },
+        {
+          "md": "Vertical component:",
+          "tex": "u_y=20\\sin30^\\circ=10\\text{ m/s}"
+        },
+        {
+          "md": "Check: rebuild the speed.",
+          "tex": "\\sqrt{17.32^2+10^2}=20.0\\text{ m/s}"
+        }
+      ],
+      "answer": "$u_x=17.32\\text{ m/s},\\ u_y=10\\text{ m/s}$"
+    },
+    {
+      "type": "simulation",
+      "caption": "Change the angle and watch the two components swap importance.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 30,
+        "highlight": [
+          "components",
+          "velocity"
+        ]
+      }
+    },
+    {
+      "type": "misconception",
+      "wrong": "Using $u_x=u\\sin\\theta$ because 'x goes with sine'.",
+      "right": "With the angle measured from the horizontal, the horizontal component is the *adjacent* side: cosine. If the angle were measured from the vertical, sine and cosine would swap."
+    },
+    {
+      "type": "callout",
+      "tone": "exam",
+      "md": "Always write **both** components with units before using them. State the angle reference (\"from the horizontal\")."
+    }
+  ],
+  "experiments": [
+    "E01"
+  ],
+  "derivations": [
+    "D16"
+  ],
+  "checkQuestionIds": [
+    "Q16-1",
+    "Q16-2"
+  ],
+  "estimatedMinutes": 20
+}

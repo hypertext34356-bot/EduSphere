@@ -1,0 +1,104 @@
+{
+  "id": "L27",
+  "title": "Projectile launched from an elevated position",
+  "kind": "core",
+  "specSection": "§27",
+  "syllabus": "core",
+  "summary": "Launch from height h0 at angle θ: T = (u sin θ + √(u²sin²θ + 2g h0)) / g, R = u cos θ · T.",
+  "objectives": [
+    "Set up the elevated launch with y0 = h0.",
+    "Solve the quadratic for T and choose the physical root.",
+    "Calculate range and height above ground."
+  ],
+  "requires": [
+    "L21",
+    "L22"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "The launch is at height $h_0$ above the ground, speed $u$, angle $\\theta$. With upward-positive coordinates, $y=h_0+u\\sin\\theta\\,t-\\tfrac12gt^2$."
+    },
+    {
+      "type": "derivation",
+      "id": "D27"
+    },
+    {
+      "type": "formula",
+      "id": "F18"
+    },
+    {
+      "type": "formula",
+      "id": "F19"
+    },
+    {
+      "type": "formula",
+      "id": "F21"
+    },
+    {
+      "type": "example",
+      "title": "Throw from a cliff",
+      "given": [
+        "$h_0=20\\text{ m}$",
+        "$u=15\\text{ m/s}$",
+        "$\\theta=30^\\circ$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Vertical launch component:",
+          "tex": "u_y=15\\sin30^\\circ=7.5\\text{ m/s}"
+        },
+        {
+          "md": "Time of flight:",
+          "tex": "T=\\dfrac{7.5+\\sqrt{7.5^2+2(9.8)(20)}}{9.8}=\\dfrac{7.5+21.96}{9.8}=3.006\\text{ s}"
+        },
+        {
+          "md": "Range:",
+          "tex": "R=15\\cos30^\\circ(3.006)=39.05\\text{ m}"
+        }
+      ],
+      "answer": "$T=3.01\\text{ s},\\ R=39.0\\text{ m}$"
+    },
+    {
+      "type": "simulation",
+      "caption": "Launch from a cliff and compare with a launch from the ground.",
+      "experiment": "E06",
+      "preset": {
+        "speed": 15,
+        "angleDegrees": 30,
+        "height": 20,
+        "highlight": [
+          "range",
+          "time-of-flight"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "The formulas apply when the projectile lands on horizontal ground $h_0$ below the launch point. They do not apply to an inclined landing surface (see L30)."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Use $T=2u\\sin\\theta/g$ for the cliff launch.",
+      "right": "That formula assumes equal launch and landing heights. Use the elevated-launch formula."
+    }
+  ],
+  "experiments": [
+    "E06"
+  ],
+  "derivations": [
+    "D27"
+  ],
+  "checkQuestionIds": [
+    "Q27-1",
+    "Q27-2"
+  ],
+  "estimatedMinutes": 30
+}

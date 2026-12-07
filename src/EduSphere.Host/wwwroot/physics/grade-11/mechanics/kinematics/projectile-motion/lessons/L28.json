@@ -1,0 +1,123 @@
+{
+  "id": "L28",
+  "title": "Projectile motion graphs",
+  "kind": "core",
+  "specSection": "§28",
+  "syllabus": "core",
+  "summary": "Eight graphs generated from the same state as the simulation, and what each slope and area means.",
+  "objectives": [
+    "Sketch and recognise the eight standard graphs.",
+    "Read velocity from slope of x–t and y–t, acceleration from slope of v–t.",
+    "Use signed areas for displacement and change in velocity.",
+    "Identify the apex from the zero crossing of v_y."
+  ],
+  "requires": [
+    "L17",
+    "P07"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Graph",
+        "Equation",
+        "Shape"
+      ],
+      "rows": [
+        [
+          "$x$–$t$",
+          "$x=u\\cos\\theta\\,t$",
+          "Straight line"
+        ],
+        [
+          "$y$–$t$",
+          "$y=u\\sin\\theta\\,t-\\tfrac12gt^2$",
+          "Downward parabola"
+        ],
+        [
+          "$v_x$–$t$",
+          "$v_x=u\\cos\\theta$",
+          "Horizontal line"
+        ],
+        [
+          "$v_y$–$t$",
+          "$v_y=u\\sin\\theta-gt$",
+          "Straight decreasing line"
+        ],
+        [
+          "$a_x$–$t$",
+          "$a_x=0$",
+          "Zero line"
+        ],
+        [
+          "$a_y$–$t$",
+          "$a_y=-g$",
+          "Constant negative line"
+        ],
+        [
+          "Speed–time",
+          "Resultant speed",
+          "Curved for oblique motion"
+        ],
+        [
+          "Trajectory",
+          "$y(x)$",
+          "Parabola"
+        ]
+      ],
+      "caption": "In the lab every graph is drawn from the simulation state, never from a separate formula."
+    },
+    {
+      "type": "heading",
+      "text": "Interpretation skills"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Velocity = **slope** of the position–time graph.",
+        "Acceleration = **slope** of the velocity–time graph.",
+        "Displacement = **signed area** under the velocity–time graph.",
+        "Change in velocity = **area** under the acceleration–time graph.",
+        "Maximum height = the peak of the vertical position graph.",
+        "The apex = the moment $v_y$ crosses zero."
+      ]
+    },
+    {
+      "type": "simulation",
+      "caption": "Click any graph to scrub the timeline; use the tangent and area tools.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 50,
+        "highlight": [
+          "trajectory",
+          "velocity"
+        ]
+      }
+    },
+    {
+      "type": "misconception",
+      "wrong": "The speed–time graph of a projectile is a straight line like $v_y$.",
+      "right": "Speed is $\\sqrt{v_x^2+v_y^2}$: it curves, with its minimum at the apex (for an oblique launch)."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Signed area under the $v_y$–$t$ graph is distance.",
+      "right": "It is *displacement*. Area above the axis counts positive, below counts negative."
+    }
+  ],
+  "experiments": [
+    "E01"
+  ],
+  "derivations": [],
+  "checkQuestionIds": [
+    "Q28-1",
+    "Q28-2"
+  ],
+  "estimatedMinutes": 25
+}

@@ -1,0 +1,104 @@
+{
+  "id": "L19",
+  "title": "Time to maximum height",
+  "kind": "core",
+  "specSection": "§19",
+  "syllabus": "core",
+  "summary": "At the highest point v_y = 0, which gives t_H = u sin θ / g.",
+  "objectives": [
+    "Derive the time to maximum height.",
+    "State what is true at the apex (v_y, v_x, a_y).",
+    "Calculate t_H numerically."
+  ],
+  "requires": [
+    "L17"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "**Key idea:** at the maximum height the vertical velocity becomes zero, $v_y=0$."
+    },
+    {
+      "type": "derivation",
+      "id": "D19"
+    },
+    {
+      "type": "formula",
+      "id": "F08"
+    },
+    {
+      "type": "example",
+      "title": "Time to the highest point",
+      "given": [
+        "$u=20\\text{ m/s}$",
+        "$\\theta=30^\\circ$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Substitute:",
+          "tex": "t_H=\\dfrac{20\\sin30^\\circ}{9.8}"
+        },
+        {
+          "md": "Calculate:",
+          "tex": "t_H=1.0204\\text{ s}"
+        }
+      ],
+      "answer": "$t_H=1.0204\\text{ s}$"
+    },
+    {
+      "type": "heading",
+      "text": "What the simulation shows at the apex"
+    },
+    {
+      "type": "list",
+      "items": [
+        "$v_y=0$.",
+        "$v_x=u\\cos\\theta$ (unchanged).",
+        "$a_y=-g$ (gravity does not pause).",
+        "The velocity vector is horizontal.",
+        "The particle keeps moving horizontally."
+      ]
+    },
+    {
+      "type": "simulation",
+      "caption": "Pause at the apex and read the vectors.",
+      "experiment": "E01",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 30,
+        "highlight": [
+          "apex",
+          "velocity",
+          "acceleration"
+        ]
+      }
+    },
+    {
+      "type": "misconception",
+      "wrong": "At the top the ball is momentarily at rest, so its acceleration is zero.",
+      "right": "Only $v_y$ is zero. The acceleration is still $g$ downward; that is why the ball turns around."
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "This is the time to the apex of an **upward projection**, not the total time of flight."
+    }
+  ],
+  "experiments": [
+    "E01"
+  ],
+  "derivations": [
+    "D19"
+  ],
+  "checkQuestionIds": [
+    "Q19-1",
+    "Q19-2"
+  ],
+  "estimatedMinutes": 15
+}

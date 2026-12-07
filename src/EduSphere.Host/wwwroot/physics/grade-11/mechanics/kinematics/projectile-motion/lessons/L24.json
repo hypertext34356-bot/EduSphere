@@ -1,0 +1,118 @@
+{
+  "id": "L24",
+  "title": "Complementary projection angles",
+  "kind": "core",
+  "specSection": "§24",
+  "syllabus": "core",
+  "summary": "Angles that add to 90° give equal ranges but different heights and flight times.",
+  "objectives": [
+    "Prove R1 = R2 when θ1 + θ2 = 90°.",
+    "Compare heights and times of flight for the pair.",
+    "Run the 30° / 60° experiment."
+  ],
+  "requires": [
+    "L22",
+    "L23"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "**Sign convention used everywhere in this chapter:** origin at the launch point, $+x$ forward, $+y$ upward, so $a_x=0$ and $a_y=-g$. Every formula below is written for this convention."
+    },
+    {
+      "type": "text",
+      "md": "Take $\\theta_1+\\theta_2=90^\\circ$ with the same speed, gravity and launch height."
+    },
+    {
+      "type": "derivation",
+      "id": "D24"
+    },
+    {
+      "type": "equation",
+      "tex": "R_1=R_2",
+      "caption": "Complementary angles, equal launch and landing height",
+      "boxed": true
+    },
+    {
+      "type": "table",
+      "header": [
+        "Quantity",
+        "$30^\\circ$",
+        "$60^\\circ$"
+      ],
+      "rows": [
+        [
+          "Range",
+          "equal",
+          "equal"
+        ],
+        [
+          "Maximum height",
+          "smaller",
+          "larger"
+        ],
+        [
+          "Time of flight",
+          "shorter",
+          "longer"
+        ]
+      ],
+      "caption": "Same range, different shape"
+    },
+    {
+      "type": "example",
+      "title": "Range check for 30° and 60°",
+      "given": [
+        "$u=20\\text{ m/s}$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "At 30°:",
+          "tex": "R=\\dfrac{400\\sin60^\\circ}{9.8}=35.35\\text{ m}"
+        },
+        {
+          "md": "At 60°:",
+          "tex": "R=\\dfrac{400\\sin120^\\circ}{9.8}=35.35\\text{ m}"
+        }
+      ],
+      "answer": "Both $35.35\\text{ m}$."
+    },
+    {
+      "type": "simulation",
+      "caption": "Launch 30° and 60° at the same time and compare.",
+      "experiment": "E04",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 30,
+        "highlight": [
+          "range",
+          "max-height",
+          "time-of-flight"
+        ]
+      }
+    },
+    {
+      "type": "misconception",
+      "wrong": "Equal ranges mean equal flight times.",
+      "right": "The steeper path rises higher and stays in the air longer; only the horizontal distance is the same."
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "Equality holds only for the same launch and landing height and no air resistance."
+    }
+  ],
+  "experiments": [
+    "E04"
+  ],
+  "derivations": [
+    "D24"
+  ],
+  "checkQuestionIds": [
+    "Q24-1",
+    "Q24-2"
+  ],
+  "estimatedMinutes": 15
+}

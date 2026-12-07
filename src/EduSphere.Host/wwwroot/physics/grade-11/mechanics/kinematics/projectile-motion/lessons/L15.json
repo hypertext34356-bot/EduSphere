@@ -1,0 +1,124 @@
+{
+  "id": "L15",
+  "title": "Coordinate system and sign conventions",
+  "kind": "core",
+  "specSection": "§15",
+  "syllabus": "core",
+  "summary": "One explicit convention for the whole chapter: origin at the launch point, x forward, y upward, a_y = -g.",
+  "objectives": [
+    "State the coordinate convention used in this chapter.",
+    "Write the general equations of motion for each axis.",
+    "Adapt the equations to an elevated launch using y0 = h0."
+  ],
+  "requires": [
+    "L14",
+    "P09"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A sign mistake is the most common source of wrong answers in projectile problems. We therefore fix **one** convention and never change it silently."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Property",
+        "Convention"
+      ],
+      "rows": [
+        [
+          "Origin",
+          "Launch point"
+        ],
+        [
+          "Positive X",
+          "Horizontal, forward"
+        ],
+        [
+          "Negative X",
+          "Horizontal, backward"
+        ],
+        [
+          "Positive Y",
+          "Vertically upward"
+        ],
+        [
+          "Negative Y",
+          "Vertically downward"
+        ],
+        [
+          "Initial X",
+          "$x_0=0$"
+        ],
+        [
+          "Initial Y",
+          "$y_0=0$"
+        ],
+        [
+          "Gravity",
+          "$a_y=-g$"
+        ],
+        [
+          "Horizontal acceleration",
+          "$a_x=0$"
+        ]
+      ],
+      "caption": "Coordinate convention (spec §15). The simulation stores it as metadata, not as hidden code."
+    },
+    {
+      "type": "heading",
+      "text": "General equations"
+    },
+    {
+      "type": "equation",
+      "tex": "x=x_0+u_xt+\\tfrac12a_xt^2"
+    },
+    {
+      "type": "equation",
+      "tex": "y=y_0+u_yt+\\tfrac12a_yt^2"
+    },
+    {
+      "type": "text",
+      "md": "For the ideal projectile $a_x=0$ and $a_y=-g$, therefore:"
+    },
+    {
+      "type": "equation",
+      "tex": "x=u_xt",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "y=u_yt-\\tfrac12gt^2",
+      "boxed": true
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "For an elevated launch with the **ground** as reference level, $y_0=h_0$. The lab can show either a launch-point origin or a ground origin; the numbers change but the physics does not."
+    },
+    {
+      "type": "misconception",
+      "wrong": "\"$g=-9.8$ so I must put a minus sign inside $g$.\"",
+      "right": "$g$ is the positive magnitude $9.8\\text{ m/s}^2$. The minus sign belongs to the acceleration: $a_y=-g$."
+    },
+    {
+      "type": "simulation",
+      "caption": "Switch the origin between launch point and ground and see the coordinates change.",
+      "preset": {
+        "speed": 15,
+        "angleDegrees": 40,
+        "height": 10,
+        "highlight": [
+          "components"
+        ]
+      }
+    }
+  ],
+  "experiments": [],
+  "derivations": [],
+  "checkQuestionIds": [
+    "Q15-1",
+    "Q15-2"
+  ],
+  "estimatedMinutes": 15
+}

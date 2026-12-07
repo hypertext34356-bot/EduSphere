@@ -1,0 +1,275 @@
+{
+  "note": "Instructional rubrics. A teacher may replace them with official marking criteria (spec §58).",
+  "rubrics": [
+    {
+      "id": "RB-DER",
+      "type": "derivation",
+      "name": "Derivation rubric (spec §58)",
+      "version": "1.0",
+      "status": "instructional",
+      "criteria": [
+        {
+          "id": "diagram",
+          "label": "Diagram",
+          "description": "Correct geometry and labels.",
+          "weight": 1
+        },
+        {
+          "id": "initial",
+          "label": "Initial conditions",
+          "description": "Given quantities and starting values correctly stated.",
+          "weight": 1
+        },
+        {
+          "id": "components",
+          "label": "Components",
+          "description": "Correct vector resolution.",
+          "weight": 1
+        },
+        {
+          "id": "equation",
+          "label": "Equation",
+          "description": "Correct physical equation selected.",
+          "weight": 1.5
+        },
+        {
+          "id": "conditions",
+          "label": "Conditions",
+          "description": "Correct physical assumptions stated (for example $v_y=0$ at the apex, $y=0$ on landing).",
+          "weight": 1
+        },
+        {
+          "id": "substitution",
+          "label": "Substitution",
+          "description": "Correct values and signs.",
+          "weight": 1
+        },
+        {
+          "id": "algebra",
+          "label": "Algebra",
+          "description": "Valid transformations.",
+          "weight": 1.5
+        },
+        {
+          "id": "final",
+          "label": "Final result",
+          "description": "Correct final expression.",
+          "weight": 1.5
+        },
+        {
+          "id": "units",
+          "label": "Units",
+          "description": "Correct SI unit.",
+          "weight": 0.5
+        },
+        {
+          "id": "explanation",
+          "label": "Explanation",
+          "description": "Correct interpretation and validity conditions.",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "RB-NUM",
+      "type": "numerical",
+      "name": "Numerical rubric (spec §59)",
+      "version": "1.0",
+      "status": "instructional",
+      "criteria": [
+        {
+          "id": "given",
+          "label": "Given values",
+          "description": "Correct extraction of the given values.",
+          "weight": 1
+        },
+        {
+          "id": "find",
+          "label": "Required quantity",
+          "description": "Correct identification of what is to be found.",
+          "weight": 0.5
+        },
+        {
+          "id": "formula",
+          "label": "Formula selection",
+          "description": "Correct formula for the situation (conditions checked).",
+          "weight": 1.5
+        },
+        {
+          "id": "conversion",
+          "label": "Unit conversion",
+          "description": "Correct unit conversion.",
+          "weight": 0.5
+        },
+        {
+          "id": "substitution",
+          "label": "Substitution",
+          "description": "Values placed correctly, including angle.",
+          "weight": 1.5
+        },
+        {
+          "id": "calculation",
+          "label": "Calculation",
+          "description": "Correct arithmetic. A wrong input is reported as an input error, not a conceptual error.",
+          "weight": 1.5
+        },
+        {
+          "id": "sigfigs",
+          "label": "Significant figures",
+          "description": "Answer to an appropriate number of significant figures.",
+          "weight": 0.5
+        },
+        {
+          "id": "unit",
+          "label": "Final unit",
+          "description": "Correct SI unit on the final answer.",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "RB-CON",
+      "type": "conceptual",
+      "name": "Conceptual rubric (spec §60)",
+      "version": "1.0",
+      "status": "instructional",
+      "criteria": [
+        {
+          "id": "ax-zero",
+          "label": "Horizontal acceleration is zero",
+          "description": "Explains $a_x=0$ from the absence of horizontal force.",
+          "weight": 1
+        },
+        {
+          "id": "gravity-throughout",
+          "label": "Gravity acts throughout the flight",
+          "description": "Explains that gravity acts at every instant, including at the apex.",
+          "weight": 1
+        },
+        {
+          "id": "apex-vy",
+          "label": "$v_y=0$ at the apex",
+          "description": "Explains why the vertical velocity is zero at the highest point.",
+          "weight": 1
+        },
+        {
+          "id": "apex-speed",
+          "label": "Speed is not zero at the apex",
+          "description": "Explains that the horizontal component remains.",
+          "weight": 1
+        },
+        {
+          "id": "complementary",
+          "label": "Complementary angles",
+          "description": "Explains equal ranges from $\\sin2\\theta=\\sin(180^\\circ-2\\theta)$.",
+          "weight": 1
+        },
+        {
+          "id": "mass",
+          "label": "Mass independence",
+          "description": "Explains that $m$ cancels because the weight is proportional to mass.",
+          "weight": 1
+        },
+        {
+          "id": "limits",
+          "label": "Limitations of the model",
+          "description": "Names the ideal-model assumptions: no air resistance, constant $g$, flat Earth.",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "RB-GRA",
+      "type": "graph",
+      "name": "Graph rubric (spec §55)",
+      "version": "1.0",
+      "status": "instructional",
+      "criteria": [
+        {
+          "id": "axes",
+          "label": "Labelled axes",
+          "description": "Quantities named on both axes.",
+          "weight": 1
+        },
+        {
+          "id": "units",
+          "label": "Units",
+          "description": "Correct units on both axes.",
+          "weight": 1
+        },
+        {
+          "id": "curve",
+          "label": "Correct curve",
+          "description": "Straight line, parabola, or constant as required.",
+          "weight": 2
+        },
+        {
+          "id": "slope-area",
+          "label": "Slope or area interpretation",
+          "description": "Slope or area used correctly.",
+          "weight": 1.5
+        },
+        {
+          "id": "conclusion",
+          "label": "Physical conclusion",
+          "description": "A relevant physical conclusion is stated.",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "RB-DEF",
+      "type": "definition",
+      "name": "Definition rubric (spec §55)",
+      "version": "1.0",
+      "status": "instructional",
+      "criteria": [
+        {
+          "id": "accuracy",
+          "label": "Accurate definition",
+          "description": "The statement is correct.",
+          "weight": 2
+        },
+        {
+          "id": "terms",
+          "label": "Physical terminology",
+          "description": "Relevant physics terms used.",
+          "weight": 1
+        },
+        {
+          "id": "units",
+          "label": "Units",
+          "description": "Correct unit given where applicable.",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "RB-EXP",
+      "type": "explanation",
+      "name": "Explanation rubric (spec §55)",
+      "version": "1.0",
+      "status": "instructional",
+      "criteria": [
+        {
+          "id": "principle",
+          "label": "Principle",
+          "description": "States the physical principle.",
+          "weight": 1.5
+        },
+        {
+          "id": "mechanism",
+          "label": "Mechanism",
+          "description": "Explains how the principle acts here.",
+          "weight": 1.5
+        },
+        {
+          "id": "link",
+          "label": "Connection to the question",
+          "description": "Connects the principle to what was asked.",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

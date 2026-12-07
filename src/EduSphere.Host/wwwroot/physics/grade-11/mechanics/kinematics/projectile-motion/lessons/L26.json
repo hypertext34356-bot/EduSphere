@@ -1,0 +1,120 @@
+{
+  "id": "L26",
+  "title": "Horizontal projection from a height",
+  "kind": "core",
+  "specSection": "§26",
+  "syllabus": "core",
+  "summary": "An object projected horizontally from a platform: T = √(2h/g), R = u√(2h/g), impact speed √(u²+2gh).",
+  "objectives": [
+    "Derive T, R, impact speed and impact angle for horizontal projection.",
+    "Compare a dropped and a horizontally projected object.",
+    "State the assumptions of the model."
+  ],
+  "requires": [
+    "L17"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Local convention for this lesson:** the downward drop $h$ is taken as positive, which keeps the algebra simple. The platform is at height $h$ above the ground; the launch is horizontal: $u_x=u$, $u_y=0$."
+    },
+    {
+      "type": "derivation",
+      "id": "D26"
+    },
+    {
+      "type": "formula",
+      "id": "F15"
+    },
+    {
+      "type": "formula",
+      "id": "F16"
+    },
+    {
+      "type": "text",
+      "md": "At impact $v_x=u$ and $v_y=-gT$ (downward)."
+    },
+    {
+      "type": "formula",
+      "id": "F17"
+    },
+    {
+      "type": "equation",
+      "tex": "\\alpha=\\tan^{-1}\\!\\left(\\frac{gT}{u}\\right)",
+      "caption": "Impact angle below the horizontal",
+      "boxed": true
+    },
+    {
+      "type": "example",
+      "title": "Ball rolls off a table",
+      "given": [
+        "$h=1.25\\text{ m}$",
+        "$u=3\\text{ m/s}$",
+        "$g=9.8\\text{ m/s}^2$"
+      ],
+      "steps": [
+        {
+          "md": "Time of fall:",
+          "tex": "T=\\sqrt{\\dfrac{2(1.25)}{9.8}}=0.505\\text{ s}"
+        },
+        {
+          "md": "Range:",
+          "tex": "R=3(0.505)=1.52\\text{ m}"
+        },
+        {
+          "md": "Impact speed:",
+          "tex": "v=\\sqrt{3^2+2(9.8)(1.25)}=5.79\\text{ m/s}"
+        },
+        {
+          "md": "Impact angle:",
+          "tex": "\\alpha=\\tan^{-1}\\dfrac{9.8(0.505)}{3}=58.8^\\circ"
+        }
+      ],
+      "answer": "$T=0.505\\text{ s},\\ R=1.52\\text{ m},\\ v=5.79\\text{ m/s},\\ \\alpha=58.8^\\circ$"
+    },
+    {
+      "type": "simulation",
+      "caption": "Compare a dropped object with a horizontally projected one from the same height.",
+      "experiment": "E03",
+      "preset": {
+        "speed": 10,
+        "angleDegrees": 0,
+        "height": 20,
+        "highlight": [
+          "time-of-flight",
+          "projections"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Assumptions"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Horizontal initial velocity.",
+        "Zero initial vertical velocity.",
+        "Constant gravitational acceleration.",
+        "Negligible air resistance.",
+        "The ground is $h$ below the launch point."
+      ]
+    },
+    {
+      "type": "misconception",
+      "wrong": "A faster horizontal launch lands later.",
+      "right": "$T$ depends only on $h$ and $g$. A faster launch only travels farther."
+    }
+  ],
+  "experiments": [
+    "E03"
+  ],
+  "derivations": [
+    "D26"
+  ],
+  "checkQuestionIds": [
+    "Q26-1",
+    "Q26-2"
+  ],
+  "estimatedMinutes": 25
+}

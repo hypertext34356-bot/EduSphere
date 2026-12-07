@@ -1,16 +1,27 @@
 {
   "name": "ui",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "EduSphere front end (board + labs)",
+  "private": true,
+  "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc -p . && node scripts/vendor.mjs",
+    "watch": "tsc -p . --watch --preserveWatchOutput",
+    "vendor": "node scripts/vendor.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "postinstall": "node scripts/vendor.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "dependencies": {
+    "katex": "^0.16.22",
+    "three": "^0.187.0"
+  },
   "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.187.0",
     "typescript": "^7.0.2"
   }
 }

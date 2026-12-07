@@ -1,0 +1,172 @@
+{
+  "id": "L31",
+  "title": "Air resistance: the linear drag model",
+  "kind": "extension",
+  "specSection": "§31",
+  "syllabus": "extension",
+  "summary": "Add a drag force proportional to velocity. Solve it exactly, see how the path stops being a parabola and learn what terminal velocity means.",
+  "objectives": [
+    "State why the ideal model neglects air resistance and what it costs.",
+    "Write Newton's second law with $\\vec F_d=-b\\vec v$.",
+    "Use $v_x=u_xe^{-kt}$ and the vertical solution.",
+    "Compute terminal speed $v_t=mg/b$.",
+    "Explain why mass matters when drag acts."
+  ],
+  "requires": [
+    "L17",
+    "L28"
+  ],
+  "estimatedMinutes": 40,
+  "experiments": [
+    "E07"
+  ],
+  "derivations": [
+    "D31"
+  ],
+  "checkQuestionIds": [
+    "Q31-1",
+    "Q31-2"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "This is an **extension** lesson. It goes beyond the core Grade 11 projectile-motion curriculum and is offered as supplementary learning material; it is not presented as a compulsory NEB examination topic."
+    },
+    {
+      "type": "heading",
+      "text": "Why leave the ideal model?"
+    },
+    {
+      "type": "text",
+      "md": "In the ideal model, only gravity acts. Real projectiles also feel a drag force from the air that opposes the velocity **relative to the air**. For slow, small objects in a viscous medium the force is nearly proportional to the speed:"
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec F_d=-b(\\vec v-\\vec v_{\\text{air}})\\quad\\xrightarrow{\\ \\text{still air}\\ }\\quad \\vec F_d=-b\\vec v",
+      "caption": "$b$ is the linear drag coefficient (kg/s)."
+    },
+    {
+      "type": "derivation",
+      "id": "D31"
+    },
+    {
+      "type": "heading",
+      "text": "Velocity and position"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Quantity",
+        "Expression",
+        "Formula id"
+      ],
+      "rows": [
+        [
+          "Horizontal velocity",
+          "$v_x=u_xe^{-kt}$",
+          "X04"
+        ],
+        [
+          "Vertical velocity",
+          "$v_y=\\left(u_y+\\dfrac gk\\right)e^{-kt}-\\dfrac gk$",
+          "X05"
+        ],
+        [
+          "Horizontal position",
+          "$x=\\dfrac{u_x}{k}\\left(1-e^{-kt}\\right)$",
+          "X06"
+        ],
+        [
+          "Vertical position",
+          "$y=\\dfrac{u_y+g/k}{k}\\left(1-e^{-kt}\\right)-\\dfrac gkt$",
+          "X07"
+        ],
+        [
+          "Terminal speed",
+          "$v_t=\\dfrac{mg}{b}$",
+          "X08"
+        ]
+      ],
+      "caption": "$k=b/m$. Assumes constant $k$ and still air."
+    },
+    {
+      "type": "formula",
+      "id": "X05"
+    },
+    {
+      "type": "formula",
+      "id": "X08"
+    },
+    {
+      "type": "example",
+      "title": "20 m/s at 45° with k = 0.2 s⁻¹",
+      "given": [
+        "$u=20$ m/s, $\\theta=45^\\circ$ so $u_x=u_y=14.14$ m/s",
+        "$k=0.2\\ \\text{s}^{-1}$, $g=9.8$ m/s²",
+        "Find $x$ and $y$ at $t=2$ s"
+      ],
+      "steps": [
+        {
+          "tex": "e^{-kt}=e^{-0.4}=0.6703"
+        },
+        {
+          "tex": "x=\\frac{14.14}{0.2}(1-0.6703)=23.3\\ \\text{m}"
+        },
+        {
+          "tex": "y=\\frac{14.14+49}{0.2}(0.3297)-\\frac{9.8}{0.2}(2)=6.08\\ \\text{m}"
+        },
+        {
+          "md": "Without drag the ball would be at $x=28.3$ m and $y=8.68$ m: drag shortens the flight and lowers the path."
+        }
+      ],
+      "answer": "x = 23.3 m, y = 6.08 m (ideal: 28.3 m, 8.68 m)."
+    },
+    {
+      "type": "example",
+      "title": "Terminal speed",
+      "given": [
+        "$m=0.5$ kg, $b=0.1$ kg/s"
+      ],
+      "steps": [
+        {
+          "tex": "v_t=\\frac{mg}{b}=\\frac{0.5\\times9.8}{0.1}=49\\ \\text{m/s}"
+        }
+      ],
+      "answer": "49 m/s"
+    },
+    {
+      "type": "text",
+      "md": "As $t\\to\\infty$, the downward speed approaches $v_t$ and the acceleration approaches zero: drag has grown to equal the weight."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Mass never matters in projectile motion.",
+      "right": "Mass drops out only when there is no drag. With drag, $k=b/m$, so a heavier object (same $b$) is slowed less."
+    },
+    {
+      "type": "misconception",
+      "wrong": "With drag the path is still a parabola.",
+      "right": "The parabola came from constant $a_y$ and $a_x=0$. With drag the path is steeper on the way down than on the way up."
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "**Limitation.** Linear drag is a good model for slow motion in thick fluids. For a ball moving through air at everyday speeds, quadratic drag (L32) is usually closer to reality. $b$ is a chosen physical parameter, not a universal constant."
+    },
+    {
+      "type": "simulation",
+      "caption": "Compare ideal and linear-drag paths for the same launch (E07). Watch the range, apex and impact speed.",
+      "experiment": "E07",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 45,
+        "model": "linear-drag",
+        "highlight": [
+          "trajectory",
+          "velocity"
+        ]
+      }
+    }
+  ]
+}

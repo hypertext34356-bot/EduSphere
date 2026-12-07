@@ -1,0 +1,165 @@
+{
+  "id": "L32",
+  "title": "Air resistance: the quadratic drag model",
+  "kind": "extension",
+  "specSection": "§32",
+  "syllabus": "extension",
+  "summary": "At everyday speeds drag grows with the square of speed. Meet the formula, its parameters and the experiments that show what they change.",
+  "objectives": [
+    "Write the quadratic drag force in vector form.",
+    "Name and give units for $\\rho$, $C_d$ and $A$.",
+    "Estimate the drag force and terminal speed for a ball.",
+    "Compare no drag, linear drag and quadratic drag."
+  ],
+  "requires": [
+    "L31"
+  ],
+  "estimatedMinutes": 40,
+  "experiments": [
+    "E07",
+    "E12"
+  ],
+  "checkQuestionIds": [
+    "Q32-1",
+    "Q32-2"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "This is an **extension** lesson. It goes beyond the core Grade 11 projectile-motion curriculum and is offered as supplementary learning material; it is not presented as a compulsory NEB examination topic."
+    },
+    {
+      "type": "heading",
+      "text": "The force law"
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec F_d=-\\frac12\\rho C_dA\\,|\\vec v-\\vec v_{\\text{air}}|\\,(\\vec v-\\vec v_{\\text{air}})",
+      "boxed": true,
+      "caption": "Direction opposes the relative velocity; magnitude grows as $v^2$."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Symbol",
+        "Meaning",
+        "SI unit"
+      ],
+      "rows": [
+        [
+          "$\\rho$",
+          "Air density",
+          "kg/m³"
+        ],
+        [
+          "$C_d$",
+          "Drag coefficient",
+          "dimensionless"
+        ],
+        [
+          "$A$",
+          "Reference cross-sectional area",
+          "m²"
+        ],
+        [
+          "$\\vec v$",
+          "Projectile velocity",
+          "m/s"
+        ],
+        [
+          "$\\vec v_{\\text{air}}$",
+          "Air velocity (wind)",
+          "m/s"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "In still air the equations of motion are"
+    },
+    {
+      "type": "equation",
+      "tex": "m\\frac{dv_x}{dt}=-\\tfrac12\\rho C_dA|\\vec v|\\,v_x,\\qquad m\\frac{dv_y}{dt}=-mg-\\tfrac12\\rho C_dA|\\vec v|\\,v_y"
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "These equations have no simple closed-form solution for a projectile, because $|\\vec v|$ couples the two axes. EduSphere solves them numerically with a fixed-step Runge–Kutta (RK4) method, and checks the integrator against the exact ideal and linear-drag solutions."
+    },
+    {
+      "type": "example",
+      "title": "Drag on a ball",
+      "given": [
+        "Ball: $m=0.5$ kg, radius $0.05$ m, so $A=\\pi r^2=7.85\\times10^{-3}\\ \\text{m}^2$",
+        "$\\rho=1.2$ kg/m³, $C_d=0.47$",
+        "Speed 20 m/s"
+      ],
+      "steps": [
+        {
+          "tex": "F_d=\\tfrac12(1.2)(0.47)(7.854\\times10^{-3})(20)^2=0.886\\ \\text{N}"
+        },
+        {
+          "md": "The weight is $mg=4.9$ N, so at 20 m/s drag is about 18 % of the weight: noticeable but not dominant."
+        },
+        {
+          "tex": "v_t=\\sqrt{\\frac{2mg}{\\rho C_dA}}=47.0\\ \\text{m/s}"
+        }
+      ],
+      "answer": "F_d = 0.886 N; terminal speed 47.0 m/s."
+    },
+    {
+      "type": "heading",
+      "text": "Quadratic drag compared with linear drag"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Linear drag: $F\\propto v$ (slow motion, thick fluids). Quadratic drag: $F\\propto v^2$ (ordinary speeds in air).",
+        "Both reduce range, lower the apex and make the descent steeper than the ascent.",
+        "Both give a landing speed lower than the launch speed, because drag removes energy.",
+        "In both models mass matters, because the acceleration due to drag is $F_d/m$."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Experiments to run"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Same launch with no drag, linear drag and quadratic drag.",
+        "Same speed, different masses.",
+        "Same mass, different cross-sectional areas.",
+        "Different air densities (for example high altitude).",
+        "Different drag coefficients.",
+        "Moving air: tailwind, headwind and crosswind (E12)."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "md": "$C_d$ is not a universal constant. It depends on shape, surface and speed. The lab asks you to choose it, or take it from a documented value."
+    },
+    {
+      "type": "simulation",
+      "caption": "No drag, linear drag and quadratic drag from the same launch (E07).",
+      "experiment": "E07",
+      "preset": {
+        "speed": 30,
+        "angleDegrees": 45,
+        "model": "quadratic-drag",
+        "highlight": [
+          "trajectory",
+          "velocity"
+        ]
+      }
+    },
+    {
+      "type": "simulation",
+      "caption": "Tailwind, calm air and headwind (E12).",
+      "experiment": "E12"
+    }
+  ]
+}

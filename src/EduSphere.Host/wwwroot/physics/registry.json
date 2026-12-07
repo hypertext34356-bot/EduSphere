@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "chapters": [
+    { "id": "projectile-motion", "title": "Projectile Motion", "unit": "Kinematics", "grade": 11, "status": "available",
+      "summary": "Ideal projectiles, elevated launches, drag, inclined planes and moving frames, with a virtual lab and exam practice." },
+    { "id": "newtons-laws", "title": "Newton's Laws of Motion", "unit": "Dynamics", "grade": 11, "status": "planned",
+      "summary": "Force, mass and acceleration; free-body diagrams; friction." },
+    { "id": "work-energy-power", "title": "Work, Energy and Power", "unit": "Mechanics", "grade": 11, "status": "planned",
+      "summary": "Work–energy theorem, conservation of energy and power." },
+    { "id": "circular-motion", "title": "Circular Motion", "unit": "Mechanics", "grade": 11, "status": "planned",
+      "summary": "Centripetal force, banking and vertical circles." },
+    { "id": "gravitation", "title": "Gravitation", "unit": "Mechanics", "grade": 11, "status": "planned",
+      "summary": "Newton's law of gravitation, orbits and satellites." }
+  ]
+}

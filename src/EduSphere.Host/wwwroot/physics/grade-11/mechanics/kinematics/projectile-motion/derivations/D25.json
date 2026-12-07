@@ -1,0 +1,54 @@
+{
+  "id": "D25",
+  "title": "Resultant velocity at any instant",
+  "specSection": "§25",
+  "formulaId": "F13",
+  "question": "Find the speed and direction of the velocity at time $t$, at the highest point, and when the projectile returns to the launch level.",
+  "given": [
+    "$u$, $\\theta$, $g$, $t$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch."
+  ],
+  "steps": [
+    {
+      "reason": "Take the two components at time $t$ (D17).",
+      "tex": "v_x=u\\cos\\theta,\\qquad v_y=u\\sin\\theta-gt"
+    },
+    {
+      "reason": "The two components are perpendicular, so Pythagoras gives the magnitude.",
+      "tex": "v=\\sqrt{v_x^2+v_y^2}=\\sqrt{u^2\\cos^2\\theta+(u\\sin\\theta-gt)^2}",
+      "highlight": "velocity"
+    },
+    {
+      "reason": "The direction is the angle of the velocity vector from +x; atan2 keeps the sign of $v_y$ (negative means moving downward).",
+      "tex": "\\phi=\\operatorname{atan2}(v_y,v_x)"
+    },
+    {
+      "reason": "At the highest point $v_y=0$, so only the horizontal part is left. The speed is not zero.",
+      "tex": "v=u\\cos\\theta",
+      "highlight": "apex"
+    },
+    {
+      "reason": "When the projectile is back at the launch level, $t=T=2u\\sin\\theta/g$; evaluate $v_y$.",
+      "tex": "v_y=u\\sin\\theta-g\\cdot\\frac{2u\\sin\\theta}{g}=-u\\sin\\theta"
+    },
+    {
+      "reason": "Same horizontal part, mirrored vertical part: the speed equals the launch speed.",
+      "tex": "v=\\sqrt{u^2\\cos^2\\theta+u^2\\sin^2\\theta}=u"
+    }
+  ],
+  "result": {
+    "tex": "v=\\sqrt{u^2\\cos^2\\theta+(u\\sin\\theta-gt)^2},\\quad v_{\\text{apex}}=u\\cos\\theta,\\quad v_{\\text{landing}}=u",
+    "units": "m/s",
+    "meaning": "Speed along the path; smallest at the apex, equal to the launch speed at the same level."
+  },
+  "validity": [
+    "Ideal model.",
+    "$v=u$ on landing only if landing height equals launch height; otherwise use F17."
+  ],
+  "examTips": [
+    "Velocity at the top is horizontal, not zero."
+  ]
+}

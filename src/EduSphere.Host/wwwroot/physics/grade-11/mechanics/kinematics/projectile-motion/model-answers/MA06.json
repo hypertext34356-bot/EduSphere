@@ -1,0 +1,68 @@
+{
+  "id": "MA06",
+  "title": "Derive horizontal range",
+  "question": "Derive the expression for the horizontal range of a projectile.",
+  "type": "derivation",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "sections": [
+    {
+      "label": "Diagram",
+      "md": "Draw the parabola from launch to landing and mark the range $R$ along the ground."
+    },
+    {
+      "label": "Given",
+      "md": "Initial speed $u$, angle $\\theta$, gravity $g$. Landing at the launch height; no air resistance."
+    },
+    {
+      "label": "Formula",
+      "tex": "R=v_xT,\\qquad v_x=u\\cos\\theta"
+    },
+    {
+      "label": "Time of flight",
+      "tex": "T=\\frac{2u\\sin\\theta}{g}"
+    },
+    {
+      "label": "Substitution",
+      "tex": "R=u\\cos\\theta\\cdot\\frac{2u\\sin\\theta}{g}=\\frac{2u^2\\sin\\theta\\cos\\theta}{g}"
+    },
+    {
+      "label": "Identity",
+      "tex": "2\\sin\\theta\\cos\\theta=\\sin2\\theta"
+    },
+    {
+      "label": "Final answer",
+      "tex": "R=\\frac{u^2\\sin2\\theta}{g}"
+    },
+    {
+      "label": "Units and interpretation",
+      "md": "$R$ is in metres. It is valid only when the projectile lands at its original height and air resistance is neglected."
+    }
+  ],
+  "keyPoints": [
+    "$R=v_xT$ (horizontal velocity constant)",
+    "Time of flight substituted",
+    "Double-angle identity",
+    "Conditions of validity"
+  ],
+  "commonMistakes": [
+    "Applying the formula to a launch from a cliff.",
+    "Using degrees mode incorrectly on the calculator.",
+    "Dropping the factor 2 in the identity."
+  ],
+  "verify": {
+    "experiment": {
+      "speed": 20,
+      "angleDegrees": 30,
+      "gravity": 9.8
+    },
+    "expect": {
+      "range": 35.35
+    },
+    "sigFigs": 4
+  },
+  "relatedQuestionIds": [
+    "Q22-1"
+  ],
+  "disclaimer": "Teaching example, not an official NEB marking scheme."
+}

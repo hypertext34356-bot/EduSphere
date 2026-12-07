@@ -1,0 +1,49 @@
+{
+  "id": "D19",
+  "title": "Time to maximum height",
+  "specSection": "§19",
+  "formulaId": "F08",
+  "question": "Derive the time taken by a projectile to reach its highest point.",
+  "given": [
+    "$u$, $\\theta$, $g$"
+  ],
+  "assumptions": [
+    "Coordinates (spec §15): origin at the launch point, +x horizontal forward, +y vertically upward, so $a_x=0$ and $a_y=-g$ with $g>0$.",
+    "Ideal model: particle, no air resistance, constant $g$, flat ground, vertical plane, no force after launch."
+  ],
+  "steps": [
+    {
+      "reason": "Start from the vertical velocity equation.",
+      "tex": "v_y=u\\sin\\theta-gt"
+    },
+    {
+      "reason": "At the highest point the projectile stops rising and has not yet started falling, so the vertical velocity is zero (the horizontal velocity is not).",
+      "tex": "v_y=0\\ \\text{at}\\ t=t_H",
+      "highlight": "apex"
+    },
+    {
+      "reason": "Substitute.",
+      "tex": "0=u\\sin\\theta-gt_H"
+    },
+    {
+      "reason": "Rearrange to isolate $t_H$.",
+      "tex": "gt_H=u\\sin\\theta"
+    },
+    {
+      "reason": "Divide by $g$.",
+      "tex": "t_H=\\frac{u\\sin\\theta}{g}"
+    }
+  ],
+  "result": {
+    "tex": "t_H=\\frac{u\\sin\\theta}{g}",
+    "units": "s",
+    "meaning": "Time from launch to the apex. For $u=20$ m/s, $\\theta=30^\\circ$, $g=9.8$ m/s²: $t_H=1.02$ s."
+  },
+  "validity": [
+    "Constant downward gravity, no other vertical force.",
+    "Gives the time to the apex, not the total time of flight."
+  ],
+  "examTips": [
+    "State $v_y=0$ at the top; do not write $v=0$."
+  ]
+}
