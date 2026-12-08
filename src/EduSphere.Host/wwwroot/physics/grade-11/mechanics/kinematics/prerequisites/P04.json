@@ -1,0 +1,83 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P04",
+  "title": "Speed and velocity",
+  "specSection": "§5",
+  "requires": [
+    "P03"
+  ],
+  "summary": "Average speed uses distance; average velocity uses displacement. Instantaneous velocity is the slope of the position–time graph.",
+  "objectives": [
+    "Calculate average speed and average velocity.",
+    "Explain instantaneous velocity as dx/dt.",
+    "Connect velocity to the slope of an x–t graph."
+  ],
+  "estimatedMinutes": 30,
+  "activity": "journeys",
+  "blocks": [
+    {
+      "type": "equation",
+      "tex": "\\text{Average speed}=\\frac{\\text{total distance}}{\\text{total time}}",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec v_{\\text{avg}}=\\frac{\\Delta\\vec r}{\\Delta t},\\qquad v_{\\text{avg}}=\\frac{x_f-x_i}{t_f-t_i}",
+      "boxed": true
+    },
+    {
+      "type": "text",
+      "md": "Speed is never negative. Velocity carries a sign (or direction) set by the chosen axis."
+    },
+    {
+      "type": "heading",
+      "text": "Instantaneous velocity"
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec v=\\frac{d\\vec r}{dt},\\qquad v=\\frac{dx}{dt},\\qquad \\text{instantaneous speed}=|\\vec v|",
+      "boxed": true
+    },
+    {
+      "type": "text",
+      "md": "Shrink the time interval $\\Delta t$ towards zero and the average velocity becomes the instantaneous velocity: the **slope of the position–time graph at that point**."
+    },
+    {
+      "type": "example",
+      "title": "One journey, two averages",
+      "given": [
+        "30 m east in 10 s, then 10 m west in 10 s"
+      ],
+      "steps": [
+        {
+          "tex": "\\text{average speed}=\\frac{30+10}{20}=2.0\\ \\text{m/s}"
+        },
+        {
+          "tex": "v_{\\text{avg}}=\\frac{30-10}{20}=1.0\\ \\text{m/s east}"
+        }
+      ],
+      "answer": "Speed 2.0 m/s; velocity 1.0 m/s east"
+    },
+    {
+      "type": "activity",
+      "id": "journeys",
+      "caption": "Compare two journeys that have the same average speed but different instantaneous velocities."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Average speed is the magnitude of average velocity.",
+      "right": "Only for motion in a straight line without turning back. Here 2.0 m/s is not the magnitude of 1.0 m/s."
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "Whenever the velocity changes direction, distance exceeds displacement, so average speed exceeds the magnitude of average velocity."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ09",
+    "DQ10",
+    "DQ11"
+  ]
+}

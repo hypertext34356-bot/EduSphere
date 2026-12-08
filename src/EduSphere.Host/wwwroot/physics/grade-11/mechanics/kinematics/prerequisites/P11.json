@@ -1,0 +1,95 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P11",
+  "title": "Two-dimensional motion",
+  "specSection": "§12",
+  "requires": [
+    "P09",
+    "P08",
+    "P05"
+  ],
+  "summary": "In two dimensions position, velocity and acceleration are vectors. Perpendicular components can be solved separately — the key idea behind projectile motion.",
+  "objectives": [
+    "Write position, velocity and acceleration vectors in components.",
+    "Find speed and direction of velocity.",
+    "State when perpendicular motions are independent."
+  ],
+  "estimatedMinutes": 35,
+  "activity": "motion-2d-lab",
+  "blocks": [
+    {
+      "type": "equation",
+      "tex": "\\vec r=x\\hat i+y\\hat j",
+      "caption": "Position",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec v=\\frac{d\\vec r}{dt}=v_x\\hat i+v_y\\hat j",
+      "caption": "Velocity",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec a=\\frac{d\\vec v}{dt}=a_x\\hat i+a_y\\hat j",
+      "caption": "Acceleration",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "v=\\sqrt{v_x^2+v_y^2},\\qquad \\varphi=\\operatorname{atan2}(v_y,v_x)"
+    },
+    {
+      "type": "heading",
+      "text": "Independent perpendicular motions"
+    },
+    {
+      "type": "text",
+      "md": "Each component obeys its own one-dimensional equations. This works **provided the acceleration components are correctly specified**: the horizontal and vertical motions share only the time $t$."
+    },
+    {
+      "type": "example",
+      "title": "A moving point",
+      "given": [
+        "$v_x=6$ m/s constant; $v_y=8-10t$ m/s"
+      ],
+      "steps": [
+        {
+          "md": "At $t=0.5$ s: $v_y=3$ m/s."
+        },
+        {
+          "tex": "v=\\sqrt{6^2+3^2}=6.71\\ \\text{m/s},\\quad \\varphi=\\operatorname{atan2}(3,6)=26.6^\\circ"
+        }
+      ],
+      "answer": "6.71 m/s at 26.6° above +x"
+    },
+    {
+      "type": "simulation",
+      "caption": "A ball launched at an angle: horizontal and vertical motions side by side.",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 45,
+        "highlight": [
+          "components",
+          "projections"
+        ]
+      }
+    },
+    {
+      "type": "activity",
+      "id": "motion-2d-lab",
+      "caption": "Set ax and ay separately and compare the two component motions."
+    },
+    {
+      "type": "misconception",
+      "wrong": "A faster horizontal motion makes the ball fall more slowly.",
+      "right": "Horizontal and vertical motions are independent: gravity acts only vertically."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ26",
+    "DQ27",
+    "DQ28"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "DP06",
+  "title": "Equations of uniformly accelerated motion",
+  "specSection": "§7",
+  "question": "Derive $v=u+at$, $s=ut+\\tfrac12at^2$ and $v^2=u^2+2as$ for constant acceleration along a straight line.",
+  "given": [
+    "Initial velocity $u$ at $t=0$",
+    "Constant acceleration $a$",
+    "Velocity $v$ and displacement $s$ at time $t$"
+  ],
+  "assumptions": [
+    "Motion is along one straight line with a fixed positive direction.",
+    "The acceleration $a$ is constant (uniform) for the whole interval."
+  ],
+  "steps": [
+    {
+      "reason": "Start from the definition of constant acceleration: the change in velocity divided by the time taken.",
+      "tex": "a=\\frac{v-u}{t}"
+    },
+    {
+      "reason": "Multiply by $t$ and add $u$ to isolate $v$. This is the first equation.",
+      "tex": "v=u+at"
+    },
+    {
+      "reason": "For constant acceleration the velocity changes at a steady rate, so the average velocity is the mean of the first and last values.",
+      "tex": "v_{\\text{avg}}=\\frac{u+v}{2}"
+    },
+    {
+      "reason": "Displacement is average velocity multiplied by time.",
+      "tex": "s=v_{\\text{avg}}\\,t=\\frac{u+v}{2}\\,t"
+    },
+    {
+      "reason": "Replace $v$ with $u+at$ from the first equation so that only $u$, $a$, $t$ remain.",
+      "tex": "s=\\frac{u+(u+at)}{2}\\,t"
+    },
+    {
+      "reason": "Simplify the numerator: $2u+at$ over 2 gives $u+\\tfrac12at$. This is the second equation.",
+      "tex": "s=ut+\\tfrac12at^2"
+    },
+    {
+      "reason": "To remove time, take $s=\\frac{u+v}{2}t$ and replace $t$ using the first equation.",
+      "tex": "t=\\frac{v-u}{a},\\qquad s=\\frac{u+v}{2}\\cdot\\frac{v-u}{a}"
+    },
+    {
+      "reason": "Multiply both sides by $2a$.",
+      "tex": "2as=(v+u)(v-u)"
+    },
+    {
+      "reason": "Expand the difference of squares and rearrange. This is the third equation.",
+      "tex": "v^2=u^2+2as"
+    }
+  ],
+  "result": {
+    "tex": "v=u+at,\\qquad s=ut+\\tfrac12at^2,\\qquad v^2=u^2+2as",
+    "units": "m/s, m, m²/s²",
+    "meaning": "Three relations between u, v, a, s and t for constant acceleration; the first leaves out s, the second leaves out v, the third leaves out t."
+  },
+  "validity": [
+    "Constant acceleration only.",
+    "One straight line with a consistent sign convention.",
+    "For $v^2=u^2+2as$ the root has two signs; choose using the direction of motion."
+  ],
+  "examTips": [
+    "Write which variable is missing from the data, then pick the equation that omits it.",
+    "Always state the sign convention before substituting."
+  ]
+}

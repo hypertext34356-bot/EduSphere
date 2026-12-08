@@ -1,0 +1,138 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P12",
+  "title": "Projectile readiness assessment",
+  "specSection": "§13",
+  "requires": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11"
+  ],
+  "summary": "A 30-question diagnostic checks every prerequisite skill and decides whether to open the chapter or revise first.",
+  "objectives": [
+    "Complete the 30-question diagnostic.",
+    "Read the readiness category and the per-skill report.",
+    "Revise the lessons the report points to."
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The diagnostic covers ten skills with objective, numerical, graph-interpretation and conceptual questions. Memorising formulas is not enough: you must also use correct signs, units and reasons."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Skill",
+        "Questions",
+        "Lesson"
+      ],
+      "rows": [
+        [
+          "Units and dimensions",
+          "3",
+          "P01"
+        ],
+        [
+          "Scalars and vectors",
+          "3",
+          "P02"
+        ],
+        [
+          "Distance and displacement",
+          "2",
+          "P03"
+        ],
+        [
+          "Speed and velocity",
+          "3",
+          "P04"
+        ],
+        [
+          "Acceleration",
+          "3",
+          "P05"
+        ],
+        [
+          "Motion graphs",
+          "4",
+          "P07"
+        ],
+        [
+          "Equations of motion",
+          "4",
+          "P06"
+        ],
+        [
+          "Free fall",
+          "3",
+          "P08"
+        ],
+        [
+          "Vector resolution",
+          "3",
+          "P09"
+        ],
+        [
+          "Relative velocity",
+          "2",
+          "P10"
+        ],
+        [
+          "**Total**",
+          "**30**",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Readiness categories"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Score",
+        "Category"
+      ],
+      "rows": [
+        [
+          "85–100%",
+          "Ready"
+        ],
+        [
+          "65–84%",
+          "Ready with targeted revision"
+        ],
+        [
+          "Below 65%",
+          "Recommended prerequisite remediation"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "These are **platform-defined instructional thresholds**, not official NEB grading standards."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "md": "Some questions are marked **critical** (e.g. acceleration at the top of a throw, quadrant of an angle). Getting one wrong triggers revision of its lesson even when the total score is high."
+    },
+    {
+      "type": "text",
+      "md": "Open the **Diagnostic** from the navigation menu when you are ready."
+    }
+  ],
+  "checkQuestionIds": []
+}

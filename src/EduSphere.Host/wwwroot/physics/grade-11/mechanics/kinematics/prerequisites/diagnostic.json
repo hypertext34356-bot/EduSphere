@@ -1,0 +1,1571 @@
+{
+ "spec": {
+  "id": "DIAG-PROJ",
+  "title": "Projectile motion readiness diagnostic",
+  "version": "1.0",
+  "skills": [
+   {
+    "id": "units-dimensions",
+    "label": "Units and dimensions",
+    "lessonId": "P01",
+    "count": 3
+   },
+   {
+    "id": "scalars-vectors",
+    "label": "Scalars and vectors",
+    "lessonId": "P02",
+    "count": 3
+   },
+   {
+    "id": "distance-displacement",
+    "label": "Distance and displacement",
+    "lessonId": "P03",
+    "count": 2
+   },
+   {
+    "id": "speed-velocity",
+    "label": "Speed and velocity",
+    "lessonId": "P04",
+    "count": 3
+   },
+   {
+    "id": "acceleration",
+    "label": "Acceleration",
+    "lessonId": "P05",
+    "count": 3
+   },
+   {
+    "id": "motion-graphs",
+    "label": "Motion graphs",
+    "lessonId": "P07",
+    "count": 4
+   },
+   {
+    "id": "equations-of-motion",
+    "label": "Equations of motion",
+    "lessonId": "P06",
+    "count": 4
+   },
+   {
+    "id": "free-fall",
+    "label": "Free fall",
+    "lessonId": "P08",
+    "count": 3
+   },
+   {
+    "id": "vector-resolution",
+    "label": "Vector resolution",
+    "lessonId": "P09",
+    "count": 3
+   },
+   {
+    "id": "relative-velocity",
+    "label": "Relative velocity",
+    "lessonId": "P10",
+    "count": 2
+   }
+  ],
+  "questionIds": [
+   "DQ01",
+   "DQ02",
+   "DQ03",
+   "DQ04",
+   "DQ05",
+   "DQ06",
+   "DQ07",
+   "DQ08",
+   "DQ09",
+   "DQ10",
+   "DQ11",
+   "DQ12",
+   "DQ13",
+   "DQ14",
+   "DQ15",
+   "DQ16",
+   "DQ17",
+   "DQ18",
+   "DQ19",
+   "DQ20",
+   "DQ21",
+   "DQ22",
+   "DQ23",
+   "DQ24",
+   "DQ25",
+   "DQ26",
+   "DQ27",
+   "DQ28",
+   "DQ29",
+   "DQ30"
+  ],
+  "thresholds": {
+   "ready": 85,
+   "targeted": 65
+  },
+  "note": "Readiness levels are this platform's own teaching thresholds, not NEB grades. Marks are practice marks (1 per question)."
+ },
+ "questions": [
+  {
+   "id": "DQ01",
+   "topicId": "P01",
+   "type": "mcq",
+   "cognitiveLevel": "remembering",
+   "question": "Which of these is a base SI unit?",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "units-dimensions",
+   "options": [
+    {
+     "id": "a",
+     "text": "newton"
+    },
+    {
+     "id": "b",
+     "text": "kilogram"
+    },
+    {
+     "id": "c",
+     "text": "joule"
+    },
+    {
+     "id": "d",
+     "text": "watt"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "A derived unit (kg m/s²).",
+    "c": "A derived unit.",
+    "d": "A derived unit."
+   }
+  },
+  {
+   "id": "DQ02",
+   "topicId": "P01",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "The dimensions of acceleration are",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "units-dimensions",
+   "options": [
+    {
+     "id": "a",
+     "text": "[L T⁻¹]"
+    },
+    {
+     "id": "b",
+     "text": "[L T⁻²]"
+    },
+    {
+     "id": "c",
+     "text": "[M L T⁻²]"
+    },
+    {
+     "id": "d",
+     "text": "[L² T⁻²]"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "That is velocity.",
+    "c": "That is force.",
+    "d": "Acceleration is length per time squared."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ03",
+   "topicId": "P01",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "An equation that is dimensionally correct is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "units-dimensions",
+   "options": [
+    {
+     "id": "a",
+     "text": "always physically true"
+    },
+    {
+     "id": "b",
+     "text": "not necessarily physically true"
+    },
+    {
+     "id": "c",
+     "text": "always numerically exact"
+    },
+    {
+     "id": "d",
+     "text": "wrong if it has a constant"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "Dimensional consistency is necessary, not sufficient.",
+    "c": "Numerical factors cannot be checked by dimensions.",
+    "d": "Dimensionless constants are allowed."
+   }
+  },
+  {
+   "id": "DQ04",
+   "topicId": "P02",
+   "type": "mcq",
+   "cognitiveLevel": "remembering",
+   "question": "Which of these is a vector quantity?",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "scalars-vectors",
+   "options": [
+    {
+     "id": "a",
+     "text": "speed"
+    },
+    {
+     "id": "b",
+     "text": "distance"
+    },
+    {
+     "id": "c",
+     "text": "displacement"
+    },
+    {
+     "id": "d",
+     "text": "time"
+    }
+   ],
+   "correctOptionId": "c",
+   "optionFeedback": {
+    "a": "Speed has magnitude only.",
+    "b": "Distance has magnitude only.",
+    "d": "Time has no direction."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ05",
+   "topicId": "P02",
+   "type": "mcq",
+   "cognitiveLevel": "applying",
+   "question": "Two forces of 3 N and 4 N act at right angles. The magnitude of the resultant is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "scalars-vectors",
+   "options": [
+    {
+     "id": "a",
+     "text": "7 N"
+    },
+    {
+     "id": "b",
+     "text": "1 N"
+    },
+    {
+     "id": "c",
+     "text": "5 N"
+    },
+    {
+     "id": "d",
+     "text": "12 N"
+    }
+   ],
+   "correctOptionId": "c",
+   "optionFeedback": {
+    "a": "That is the sum, valid only for the same direction.",
+    "b": "That is the difference, valid only for opposite directions.",
+    "d": "The magnitudes are not multiplied."
+   }
+  },
+  {
+   "id": "DQ06",
+   "topicId": "P02",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "A negative sign in front of a one-dimensional velocity means",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "scalars-vectors",
+   "options": [
+    {
+     "id": "a",
+     "text": "the speed is negative"
+    },
+    {
+     "id": "b",
+     "text": "motion in the negative direction"
+    },
+    {
+     "id": "c",
+     "text": "the body is slowing down"
+    },
+    {
+     "id": "d",
+     "text": "the body is at rest"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "Speed is never negative.",
+    "c": "Slowing down depends on both velocity and acceleration.",
+    "d": "Rest means zero velocity."
+   }
+  },
+  {
+   "id": "DQ07",
+   "topicId": "P03",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "A runner goes once round a 400 m circular track and ends where she started. Her displacement is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "distance-displacement",
+   "options": [
+    {
+     "id": "a",
+     "text": "400 m"
+    },
+    {
+     "id": "b",
+     "text": "200 m"
+    },
+    {
+     "id": "c",
+     "text": "0 m"
+    },
+    {
+     "id": "d",
+     "text": "800 m"
+    }
+   ],
+   "correctOptionId": "c",
+   "optionFeedback": {
+    "a": "That is her distance.",
+    "b": "Not the displacement.",
+    "d": "Not correct."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ08",
+   "topicId": "P03",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "Displacement is always",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "distance-displacement",
+   "options": [
+    {
+     "id": "a",
+     "text": "greater than distance"
+    },
+    {
+     "id": "b",
+     "text": "less than or equal to distance"
+    },
+    {
+     "id": "c",
+     "text": "equal to distance"
+    },
+    {
+     "id": "d",
+     "text": "negative"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "Distance is the length of the path, so it is at least as large as the magnitude of displacement.",
+    "c": "Equal only for straight-line motion without turning back.",
+    "d": "It may be positive, negative or zero."
+   }
+  },
+  {
+   "id": "DQ09",
+   "topicId": "P04",
+   "type": "mcq",
+   "cognitiveLevel": "applying",
+   "question": "A car travels 120 km in 2 h. Its average speed is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "speed-velocity",
+   "options": [
+    {
+     "id": "a",
+     "text": "240 km/h"
+    },
+    {
+     "id": "b",
+     "text": "60 km/h"
+    },
+    {
+     "id": "c",
+     "text": "122 km/h"
+    },
+    {
+     "id": "d",
+     "text": "0.017 km/h"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "That multiplies instead of divides.",
+    "c": "Added instead of divided.",
+    "d": "Inverted the ratio."
+   }
+  },
+  {
+   "id": "DQ10",
+   "topicId": "P04",
+   "type": "mcq",
+   "cognitiveLevel": "remembering",
+   "question": "Average velocity is defined as",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "speed-velocity",
+   "options": [
+    {
+     "id": "a",
+     "text": "total distance ÷ time"
+    },
+    {
+     "id": "b",
+     "text": "displacement ÷ time"
+    },
+    {
+     "id": "c",
+     "text": "speed × time"
+    },
+    {
+     "id": "d",
+     "text": "change of speed ÷ time"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "That is average speed.",
+    "c": "That is distance.",
+    "d": "That is acceleration-like."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ11",
+   "topicId": "P04",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "An object moving in a circle at constant speed has",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "speed-velocity",
+   "options": [
+    {
+     "id": "a",
+     "text": "constant velocity"
+    },
+    {
+     "id": "b",
+     "text": "changing velocity"
+    },
+    {
+     "id": "c",
+     "text": "zero velocity"
+    },
+    {
+     "id": "d",
+     "text": "zero speed"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "Velocity includes direction, which keeps changing.",
+    "c": "It is moving.",
+    "d": "It is moving."
+   }
+  },
+  {
+   "id": "DQ12",
+   "topicId": "P05",
+   "type": "mcq",
+   "cognitiveLevel": "remembering",
+   "question": "Acceleration is the rate of change of",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "acceleration",
+   "options": [
+    {
+     "id": "a",
+     "text": "position"
+    },
+    {
+     "id": "b",
+     "text": "speed only"
+    },
+    {
+     "id": "c",
+     "text": "velocity"
+    },
+    {
+     "id": "d",
+     "text": "distance"
+    }
+   ],
+   "correctOptionId": "c",
+   "optionFeedback": {
+    "a": "That is velocity.",
+    "b": "Direction matters too.",
+    "d": "That is speed."
+   }
+  },
+  {
+   "id": "DQ13",
+   "topicId": "P05",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "A cyclist's velocity changes from 2 m/s to 10 m/s in 4 s. Find her average acceleration.",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "acceleration",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "v_i",
+      "value": 2,
+      "unit": "m/s"
+     },
+     {
+      "symbol": "v_f",
+      "value": 10,
+      "unit": "m/s"
+     },
+     {
+      "symbol": "t",
+      "value": 4,
+      "unit": "s"
+     }
+    ],
+    "find": "average acceleration",
+    "answer": 2.0,
+    "unit": "m/s²",
+    "relTolerance": 0.01,
+    "sigFigs": 2,
+    "formulaIds": [
+     "F20"
+    ],
+    "errorModels": [
+     {
+      "id": "mult",
+      "kind": "algebraic",
+      "description": "Multiplied instead of divided",
+      "value": 32.0,
+      "feedback": "Divide the change in velocity by the time."
+     }
+    ]
+   },
+   "expectedAnswer": "2.0 m/s²"
+  },
+  {
+   "id": "DQ14",
+   "topicId": "P05",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "A ball is thrown up. At its highest point its acceleration is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "acceleration",
+   "options": [
+    {
+     "id": "a",
+     "text": "zero"
+    },
+    {
+     "id": "b",
+     "text": "9.8 m/s² upward"
+    },
+    {
+     "id": "c",
+     "text": "9.8 m/s² downward"
+    },
+    {
+     "id": "d",
+     "text": "equal to its velocity"
+    }
+   ],
+   "correctOptionId": "c",
+   "optionFeedback": {
+    "a": "Gravity still acts.",
+    "b": "Gravity points down.",
+    "d": "Different quantities."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ15",
+   "topicId": "P07",
+   "type": "graph",
+   "cognitiveLevel": "understanding",
+   "question": "Which x–t graph represents a body at rest?",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 90,
+   "prerequisites": [],
+   "diagramRequired": true,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "motion-graphs",
+   "graphOptions": [
+    {
+     "id": "A",
+     "preset": "line-flat",
+     "caption": "horizontal line"
+    },
+    {
+     "id": "B",
+     "preset": "line-up",
+     "caption": "sloping line up"
+    },
+    {
+     "id": "C",
+     "preset": "parabola-up",
+     "caption": "curved up"
+    },
+    {
+     "id": "D",
+     "preset": "line-down",
+     "caption": "sloping line down"
+    }
+   ],
+   "correctGraphId": "A",
+   "expectedAnswer": "Constant position: horizontal line."
+  },
+  {
+   "id": "DQ16",
+   "topicId": "P07",
+   "type": "graph",
+   "cognitiveLevel": "understanding",
+   "question": "Which v–t graph shows constant acceleration?",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 90,
+   "prerequisites": [],
+   "diagramRequired": true,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "motion-graphs",
+   "graphOptions": [
+    {
+     "id": "A",
+     "preset": "line-flat",
+     "caption": "horizontal line"
+    },
+    {
+     "id": "B",
+     "preset": "line-up",
+     "caption": "sloping straight line"
+    },
+    {
+     "id": "C",
+     "preset": "arch-speed",
+     "caption": "arch"
+    },
+    {
+     "id": "D",
+     "preset": "line-zero",
+     "caption": "zero line"
+    }
+   ],
+   "correctGraphId": "B",
+   "expectedAnswer": "A straight sloping line."
+  },
+  {
+   "id": "DQ17",
+   "topicId": "P07",
+   "type": "mcq",
+   "cognitiveLevel": "remembering",
+   "question": "The slope of a velocity–time graph gives",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "motion-graphs",
+   "options": [
+    {
+     "id": "a",
+     "text": "displacement"
+    },
+    {
+     "id": "b",
+     "text": "acceleration"
+    },
+    {
+     "id": "c",
+     "text": "speed"
+    },
+    {
+     "id": "d",
+     "text": "distance"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "That is the area.",
+    "c": "Not the slope.",
+    "d": "Not the slope."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ18",
+   "topicId": "P07",
+   "type": "mcq",
+   "cognitiveLevel": "remembering",
+   "question": "The area under a velocity–time graph gives",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "motion-graphs",
+   "options": [
+    {
+     "id": "a",
+     "text": "acceleration"
+    },
+    {
+     "id": "b",
+     "text": "displacement"
+    },
+    {
+     "id": "c",
+     "text": "force"
+    },
+    {
+     "id": "d",
+     "text": "speed"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "That is the slope.",
+    "c": "Not obtained from this graph.",
+    "d": "Not an area."
+   }
+  },
+  {
+   "id": "DQ19",
+   "topicId": "P06",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "A car accelerates from rest at 3.0 m/s². Find its speed after 5.0 s.",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "equations-of-motion",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "u",
+      "value": 0,
+      "unit": "m/s"
+     },
+     {
+      "symbol": "a",
+      "value": 3,
+      "unit": "m/s²"
+     },
+     {
+      "symbol": "t",
+      "value": 5,
+      "unit": "s"
+     }
+    ],
+    "find": "final speed",
+    "answer": 15.0,
+    "unit": "m/s",
+    "relTolerance": 0.01,
+    "sigFigs": 2,
+    "formulaIds": [
+     "F04"
+    ],
+    "errorModels": [
+     {
+      "id": "sq",
+      "kind": "algebraic",
+      "description": "Used at²",
+      "value": 75.0,
+      "feedback": "v = u + at"
+     }
+    ]
+   },
+   "expectedAnswer": "15.0 m/s"
+  },
+  {
+   "id": "DQ20",
+   "topicId": "P06",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "A body starts from rest with a = 2.0 m/s². Find the distance in 4.0 s.",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "equations-of-motion",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "a",
+      "value": 2,
+      "unit": "m/s²"
+     },
+     {
+      "symbol": "t",
+      "value": 4,
+      "unit": "s"
+     }
+    ],
+    "find": "distance",
+    "answer": 16.0,
+    "unit": "m",
+    "relTolerance": 0.01,
+    "sigFigs": 2,
+    "formulaIds": [
+     "F06"
+    ],
+    "errorModels": [
+     {
+      "id": "nohalf",
+      "kind": "algebraic",
+      "description": "Forgot the half",
+      "value": 32.0,
+      "feedback": "s = ut + ½at²"
+     }
+    ]
+   },
+   "expectedAnswer": "16.0 m"
+  },
+  {
+   "id": "DQ21",
+   "topicId": "P06",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "The equation v² = u² + 2as applies when",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "equations-of-motion",
+   "options": [
+    {
+     "id": "a",
+     "text": "acceleration is constant"
+    },
+    {
+     "id": "b",
+     "text": "velocity is constant"
+    },
+    {
+     "id": "c",
+     "text": "time is known"
+    },
+    {
+     "id": "d",
+     "text": "acceleration changes"
+    }
+   ],
+   "correctOptionId": "a",
+   "optionFeedback": {
+    "b": "Then a = 0.",
+    "c": "It does not need time.",
+    "d": "The equation requires constant acceleration."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ22",
+   "topicId": "P06",
+   "type": "mcq",
+   "cognitiveLevel": "applying",
+   "question": "A body moves with constant acceleration. If its velocity doubles in a time t, its acceleration is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "equations-of-motion",
+   "options": [
+    {
+     "id": "a",
+     "text": "u/t"
+    },
+    {
+     "id": "b",
+     "text": "2u/t"
+    },
+    {
+     "id": "c",
+     "text": "u/(2t)"
+    },
+    {
+     "id": "d",
+     "text": "zero"
+    }
+   ],
+   "correctOptionId": "a",
+   "optionFeedback": {
+    "b": "That is the change if velocity triples.",
+    "c": "Wrong factor.",
+    "d": "Velocity changes, so a ≠ 0."
+   }
+  },
+  {
+   "id": "DQ23",
+   "topicId": "P08",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "A stone is dropped from rest. Find its speed after 2.0 s (g = 9.8 m/s²).",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "free-fall",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "t",
+      "value": 2,
+      "unit": "s"
+     },
+     {
+      "symbol": "g",
+      "value": 9.8,
+      "unit": "m/s²"
+     }
+    ],
+    "find": "speed",
+    "answer": 19.6,
+    "unit": "m/s",
+    "relTolerance": 0.01,
+    "sigFigs": 3,
+    "formulaIds": [
+     "F04"
+    ],
+    "errorModels": [
+     {
+      "id": "half",
+      "kind": "algebraic",
+      "description": "Used ½gt",
+      "value": 9.8,
+      "feedback": "v = gt for a stone dropped from rest."
+     }
+    ]
+   },
+   "expectedAnswer": "19.6 m/s"
+  },
+  {
+   "id": "DQ24",
+   "topicId": "P08",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "In the absence of air, a feather and a hammer dropped together on the Moon",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "free-fall",
+   "options": [
+    {
+     "id": "a",
+     "text": "hammer lands first"
+    },
+    {
+     "id": "b",
+     "text": "feather lands first"
+    },
+    {
+     "id": "c",
+     "text": "land together"
+    },
+    {
+     "id": "d",
+     "text": "depends on mass"
+    }
+   ],
+   "correctOptionId": "c",
+   "optionFeedback": {
+    "a": "Mass does not matter.",
+    "b": "Mass does not matter.",
+    "d": "All objects have the same acceleration."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ25",
+   "topicId": "P08",
+   "type": "mcq",
+   "cognitiveLevel": "understanding",
+   "question": "A ball thrown straight up has zero velocity at the top. Its acceleration there is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "free-fall",
+   "options": [
+    {
+     "id": "a",
+     "text": "zero"
+    },
+    {
+     "id": "b",
+     "text": "g downward"
+    },
+    {
+     "id": "c",
+     "text": "g upward"
+    },
+    {
+     "id": "d",
+     "text": "unknown"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "Velocity is zero, acceleration is not.",
+    "c": "Gravity is downward.",
+    "d": "It is known."
+   },
+   "critical": true
+  },
+  {
+   "id": "DQ26",
+   "topicId": "P09",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "A velocity of 20 m/s makes 30° with the horizontal. Find the horizontal component.",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "vector-resolution",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "v",
+      "value": 20,
+      "unit": "m/s"
+     },
+     {
+      "symbol": "θ",
+      "value": 30,
+      "unit": "°"
+     }
+    ],
+    "find": "horizontal component",
+    "answer": 17.3205,
+    "unit": "m/s",
+    "relTolerance": 0.01,
+    "sigFigs": 3,
+    "formulaIds": [
+     "F01"
+    ],
+    "errorModels": [
+     {
+      "id": "sin",
+      "kind": "conceptual",
+      "description": "Used sin 30°",
+      "value": 10.0,
+      "feedback": "The horizontal component is next to the angle: use cos."
+     }
+    ]
+   },
+   "expectedAnswer": "17.3 m/s"
+  },
+  {
+   "id": "DQ27",
+   "topicId": "P09",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "A velocity of 20 m/s makes 30° with the horizontal. Find the vertical component.",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "vector-resolution",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "v",
+      "value": 20,
+      "unit": "m/s"
+     },
+     {
+      "symbol": "θ",
+      "value": 30,
+      "unit": "°"
+     }
+    ],
+    "find": "vertical component",
+    "answer": 10.0,
+    "unit": "m/s",
+    "relTolerance": 0.01,
+    "sigFigs": 3,
+    "formulaIds": [
+     "F02"
+    ],
+    "errorModels": [
+     {
+      "id": "cos",
+      "kind": "conceptual",
+      "description": "Used cos 30°",
+      "value": 17.3205,
+      "feedback": "The vertical component uses sin."
+     }
+    ]
+   },
+   "expectedAnswer": "10.0 m/s"
+  },
+  {
+   "id": "DQ28",
+   "topicId": "P09",
+   "type": "mcq",
+   "cognitiveLevel": "applying",
+   "question": "If θ = 90°, the horizontal component of a vector is",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Chooses the correct option",
+     "marks": 1,
+     "feedback": "Re-read the question and test each option."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "vector-resolution",
+   "options": [
+    {
+     "id": "a",
+     "text": "the full magnitude"
+    },
+    {
+     "id": "b",
+     "text": "zero"
+    },
+    {
+     "id": "c",
+     "text": "half the magnitude"
+    },
+    {
+     "id": "d",
+     "text": "undefined"
+    }
+   ],
+   "correctOptionId": "b",
+   "optionFeedback": {
+    "a": "That is for θ = 0°.",
+    "c": "That is for 60°.",
+    "d": "It is defined."
+   }
+  },
+  {
+   "id": "DQ29",
+   "topicId": "P10",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "A train travels at 30 m/s east. A car alongside moves at 20 m/s east. Find the velocity of the train relative to the car.",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "relative-velocity",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "v_A",
+      "value": 30,
+      "unit": "m/s"
+     },
+     {
+      "symbol": "v_B",
+      "value": 20,
+      "unit": "m/s"
+     }
+    ],
+    "find": "relative velocity",
+    "answer": 10.0,
+    "unit": "m/s",
+    "relTolerance": 0.01,
+    "sigFigs": 2,
+    "formulaIds": [
+     "F20"
+    ],
+    "errorModels": [
+     {
+      "id": "sum",
+      "kind": "sign",
+      "description": "Added the velocities",
+      "value": 50.0,
+      "feedback": "Subtract when the velocities point the same way."
+     }
+    ]
+   },
+   "expectedAnswer": "10.0 m/s"
+  },
+  {
+   "id": "DQ30",
+   "topicId": "P10",
+   "type": "numerical",
+   "cognitiveLevel": "applying",
+   "question": "Two cars move towards each other at 15 m/s and 25 m/s. Find the speed of one relative to the other.",
+   "marks": 1,
+   "marksSource": "practice-rubric",
+   "timeEstimateSeconds": 60,
+   "prerequisites": [],
+   "diagramRequired": false,
+   "markingCriteria": [
+    {
+     "criterion": "Correct final answer with unit",
+     "marks": 1,
+     "feedback": "Re-check the formula, the substitution and the unit."
+    }
+   ],
+   "difficulty": "basic",
+   "syllabusStatus": "core",
+   "skill": "relative-velocity",
+   "numeric": {
+    "given": [
+     {
+      "symbol": "v_A",
+      "value": 15,
+      "unit": "m/s"
+     },
+     {
+      "symbol": "v_B",
+      "value": -25,
+      "unit": "m/s"
+     }
+    ],
+    "find": "relative speed",
+    "answer": 40.0,
+    "unit": "m/s",
+    "relTolerance": 0.01,
+    "sigFigs": 2,
+    "formulaIds": [
+     "F20"
+    ],
+    "errorModels": [
+     {
+      "id": "diff",
+      "kind": "sign",
+      "description": "Subtracted magnitudes",
+      "value": 10.0,
+      "feedback": "They approach each other, so relative speed is the sum."
+     }
+    ]
+   },
+   "expectedAnswer": "40.0 m/s"
+  }
+ ]
+}

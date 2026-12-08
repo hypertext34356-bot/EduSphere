@@ -1,0 +1,67 @@
+[
+ {
+  "id": "PAPER-MINI-01",
+  "title": "Mini test: projectile basics (10 questions)",
+  "gridId": "neb-g11-physics-theory",
+  "questionIds": [
+   "Q14-2",
+   "Q15-1",
+   "Q16-1",
+   "Q18-2",
+   "Q19-1",
+   "Q21-2",
+   "Q15-2",
+   "Q16-2",
+   "Q23-2",
+   "QM-07"
+  ],
+  "durationMinutes": 20,
+  "note": "Practice material. Not an NEB paper."
+ },
+ {
+  "id": "PAPER-FULL-01",
+  "title": "Full practice paper (75 marks, 3 hours)",
+  "gridId": "neb-g11-physics-theory",
+  "questionIds": [
+   "Q14-2",
+   "Q15-1",
+   "Q16-1",
+   "Q18-2",
+   "Q19-1",
+   "Q21-2",
+   "Q23-1",
+   "Q24-1",
+   "Q25-1",
+   "Q26-1",
+   "Q27-1",
+   "Q18-1",
+   "Q19-2",
+   "Q20-1",
+   "Q20-2",
+   "Q21-1",
+   "Q22-1",
+   "Q24-2",
+   "Q25-2",
+   "QM-09",
+   "QM-10",
+   "QM-11"
+  ],
+  "durationMinutes": 180,
+  "note": "Follows the 11 x 1 + 8 x 5 + 3 x 8 pattern of the grid. The 75 marks are whole-paper marks; this paper uses only projectile-motion questions as practice, so it is not a model of a real paper."
+ },
+ {
+  "id": "PAPER-CONCEPTS-01",
+  "title": "Concept quick check (written answers)",
+  "gridId": "neb-g11-physics-theory",
+  "questionIds": [
+   "Q14-1",
+   "Q17-1",
+   "Q17-2",
+   "Q24-2",
+   "QM-12",
+   "QM-13"
+  ],
+  "durationMinutes": 60,
+  "note": "Written answers are checked against the key ideas; a teacher can review them."
+ }
+]

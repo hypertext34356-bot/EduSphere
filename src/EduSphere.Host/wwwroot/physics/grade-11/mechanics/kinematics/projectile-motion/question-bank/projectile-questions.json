@@ -1,0 +1,5620 @@
+[
+ {
+  "id": "Q14-1",
+  "topicId": "L14",
+  "type": "very-short",
+  "cognitiveLevel": "understanding",
+  "question": "Define projectile motion.",
+  "marks": 2,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 120,
+  "prerequisites": [
+   "P11"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Correct main idea",
+    "marks": 1,
+    "feedback": "State the central physical idea clearly."
+   },
+   {
+    "criterion": "Reason or equation that supports it",
+    "marks": 1,
+    "feedback": "Give the reason, not only the statement."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "skill": "projectile",
+  "concepts": [
+   {
+    "id": "free",
+    "label": "moves freely after release / under gravity alone",
+    "weight": 1,
+    "anyOf": [
+     "under gravity",
+     "only gravity",
+     "only force",
+     "free",
+     "after it is thrown",
+     "after projection",
+     "after release"
+    ],
+    "missingFeedback": "Say that the body moves only under the action of gravity after it is launched."
+   },
+   {
+    "id": "2d",
+    "label": "two-dimensional path in a vertical plane (curved path)",
+    "weight": 1,
+    "anyOf": [
+     "two-dimension",
+     "2d",
+     "curved path",
+     "parabol",
+     "vertical plane",
+     "horizontal and vertical",
+     "at an angle"
+    ],
+    "missingFeedback": "Mention that the path is in a vertical plane (it has horizontal and vertical parts)."
+   }
+  ],
+  "misconceptions": [
+   {
+    "pattern": "(force|push).{0,30}(keeps|continues|carries).{0,20}(horizontal|forward)",
+    "feedback": "After release no horizontal force acts; the ball keeps moving forward because of its inertia."
+   }
+  ],
+  "expectedAnswer": "Projectile motion is the motion of a body thrown into the air that moves under the action of gravity alone, along a curved path in a vertical plane."
+ },
+ {
+  "id": "Q14-2",
+  "topicId": "L14",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "After a ball leaves the thrower's hand, which force acts on it in ideal projectile motion?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "P11"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "Gravity only"
+   },
+   {
+    "id": "b",
+    "text": "Gravity and a forward force from the throw"
+   },
+   {
+    "id": "c",
+    "text": "Gravity and air resistance"
+   },
+   {
+    "id": "d",
+    "text": "A force along the direction of motion"
+   }
+  ],
+  "correctOptionId": "a",
+  "optionFeedback": {
+   "b": "The throw ends when the ball leaves the hand; no force 'carries' it forward.",
+   "c": "Air resistance is ignored in the ideal model.",
+   "d": "Forces are not needed to keep motion going; only a change in velocity needs a force."
+  },
+  "critical": true
+ },
+ {
+  "id": "Q15-1",
+  "topicId": "L15",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "With +y upward, what is the sign and value of the vertical acceleration of a projectile at every instant of its flight (g = 9.8 m/s²)?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L14"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "+9.8 m/s²"
+   },
+   {
+    "id": "b",
+    "text": "−9.8 m/s²"
+   },
+   {
+    "id": "c",
+    "text": "Zero at the top, −9.8 m/s² elsewhere"
+   },
+   {
+    "id": "d",
+    "text": "Changes from + to − at the top"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "Gravity points downward, which is the negative direction when +y is upward.",
+   "c": "Gravity does not switch off at the apex: only the velocity is zero there.",
+   "d": "The acceleration is constant throughout the flight."
+  },
+  "critical": true
+ },
+ {
+  "id": "Q15-2",
+  "topicId": "L15",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is thrown vertically upward at 12 m/s. Find its vertical velocity after 2.0 s. Take +y upward and g = 9.8 m/s².",
+  "marks": 2,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 120,
+  "prerequisites": [
+   "P06",
+   "P08"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula and substitutes",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "skill": "free-fall",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u_y",
+     "value": 12,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "t",
+     "value": 2.0,
+     "unit": "s"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "v_y after 2.0 s",
+   "answer": -7.6,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 2,
+   "formulaIds": [
+    "F04"
+   ],
+   "errorModels": [
+    {
+     "id": "sign",
+     "kind": "sign",
+     "description": "Forgot the sign convention: added gt instead of subtracting",
+     "value": 31.6,
+     "feedback": "Gravity points down, so subtract gt from u_y when +y is upward."
+    },
+    {
+     "id": "nog",
+     "kind": "conceptual",
+     "description": "Used v = u (no gravity)",
+     "value": 12.0,
+     "feedback": "The vertical velocity changes by g every second."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 12,
+    "angleDegrees": 90,
+    "quantity": "vyAtT",
+    "atTime": 2
+   }
+  },
+  "expectedAnswer": "-7.6 m/s"
+ },
+ {
+  "id": "Q16-1",
+  "topicId": "L16",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "A ball is launched at 20 m/s at 30° above the horizontal. What is the horizontal component of the launch velocity?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "P09"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "10.0 m/s"
+   },
+   {
+    "id": "b",
+    "text": "17.3 m/s"
+   },
+   {
+    "id": "c",
+    "text": "20.0 m/s"
+   },
+   {
+    "id": "d",
+    "text": "34.6 m/s"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "That is u sin 30° = the vertical component.",
+   "c": "That is the full speed, not a component.",
+   "d": "A component can never exceed the speed."
+  },
+  "critical": true
+ },
+ {
+  "id": "Q16-2",
+  "topicId": "L16",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A stone is projected at 50 m/s at 37° above the horizontal. Find the vertical component of the initial velocity.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "P09"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "skill": "vector-resolution",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 50,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 37,
+     "unit": "°"
+    }
+   ],
+   "find": "u_y",
+   "answer": 30.0908,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F02"
+   ],
+   "errorModels": [
+    {
+     "id": "cos",
+     "kind": "conceptual",
+     "description": "Used cosine instead of sine",
+     "value": 39.9318,
+     "feedback": "The component opposite to the angle (the vertical one) uses sin θ."
+    },
+    {
+     "id": "rad",
+     "kind": "unit",
+     "description": "Calculator in radian mode",
+     "value": -32.1769,
+     "feedback": "Set the calculator to degrees."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 50,
+    "angleDegrees": 37,
+    "quantity": "vyAtT",
+    "atTime": 0
+   }
+  },
+  "expectedAnswer": "30.1 m/s"
+ },
+ {
+  "id": "Q17-1",
+  "topicId": "L17",
+  "type": "short",
+  "cognitiveLevel": "understanding",
+  "question": "Explain why projectile motion is considered two-dimensional motion.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L14",
+   "L16"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Correct main idea",
+    "marks": 2,
+    "feedback": "State the central physical idea clearly."
+   },
+   {
+    "criterion": "Reason or equation that supports it",
+    "marks": 1,
+    "feedback": "Give the reason, not only the statement."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "concepts": [
+   {
+    "id": "both",
+    "label": "there is horizontal and vertical motion at once",
+    "weight": 1,
+    "anyOf": [
+     "horizontal and vertical",
+     "x and y",
+     "both directions",
+     "two directions",
+     "two components",
+     "in a plane"
+    ],
+    "missingFeedback": "Say that the body moves horizontally and vertically at the same time."
+   },
+   {
+    "id": "indep",
+    "label": "the two motions are independent",
+    "weight": 1,
+    "anyOf": [
+     "independent",
+     "separately",
+     "do not affect",
+     "does not affect",
+     "not affect each other"
+    ],
+    "missingFeedback": "Mention that the horizontal and vertical motions are independent."
+   },
+   {
+    "id": "path",
+    "label": "the path is curved in the x–y plane so needs two coordinates",
+    "weight": 1,
+    "anyOf": [
+     "curved",
+     "parabol",
+     "two coordinates",
+     "plane",
+     "x and y coordinates"
+    ],
+    "missingFeedback": "Say that two coordinates (x and y) are needed to describe the position."
+   }
+  ],
+  "expectedAnswer": "A projectile moves horizontally and vertically at the same time. Its position needs two coordinates, x and y, and the path is a curve in the vertical plane. The two motions are independent: gravity changes only the vertical motion."
+ },
+ {
+  "id": "Q17-2",
+  "topicId": "L17",
+  "type": "short",
+  "cognitiveLevel": "understanding",
+  "question": "Why does the horizontal component of velocity remain constant in ideal projectile motion?",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L14",
+   "L16"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Correct main idea",
+    "marks": 2,
+    "feedback": "State the central physical idea clearly."
+   },
+   {
+    "criterion": "Reason or equation that supports it",
+    "marks": 1,
+    "feedback": "Give the reason, not only the statement."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "concepts": [
+   {
+    "id": "noforce",
+    "label": "no horizontal force / acceleration",
+    "weight": 1,
+    "anyOf": [
+     "no horizontal force",
+     "no force in the horizontal",
+     "no horizontal acceleration",
+     "zero horizontal acceleration",
+     "a_x = 0",
+     "ax = 0",
+     "acceleration is zero"
+    ],
+    "missingFeedback": "State that no horizontal force acts, so the horizontal acceleration is zero."
+   },
+   {
+    "id": "gravity",
+    "label": "gravity acts only vertically / air resistance neglected",
+    "weight": 1,
+    "anyOf": [
+     "gravity acts",
+     "downward",
+     "vertically",
+     "vertical",
+     "air resistance is neglected",
+     "no air resistance",
+     "ignore air"
+    ],
+    "missingFeedback": "Explain that gravity acts only downward and air resistance is ignored."
+   },
+   {
+    "id": "newton",
+    "label": "Newton's first law / inertia",
+    "weight": 1,
+    "anyOf": [
+     "inertia",
+     "first law",
+     "unchanged",
+     "constant velocity",
+     "no change in velocity"
+    ],
+    "missingFeedback": "Link to Newton's first law: no net force means no change in velocity."
+   }
+  ],
+  "misconceptions": [
+   {
+    "pattern": "(because|due to).{0,20}(initial|throw|push).{0,20}force",
+    "feedback": "The throwing force stops when the ball is released. The horizontal velocity stays constant because there is NO horizontal force."
+   }
+  ]
+ },
+ {
+  "id": "Q18-1",
+  "topicId": "L18",
+  "type": "derivation",
+  "cognitiveLevel": "understanding",
+  "question": "Show that the path of a projectile is a parabola. Arrange the steps of the derivation in the correct order.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L17"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "States the assumptions and the coordinate convention",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Writes the correct starting equation(s)",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Applies the condition (e.g. v_y = 0, y = 0) correctly",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Algebra is shown step by step",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Final expression with meaning and units",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "derivationOrder": {
+   "steps": [
+    {
+     "id": "s1",
+     "tex": "x=u\\cos\\theta\\,t",
+     "reason": "Horizontal motion has no acceleration."
+    },
+    {
+     "id": "s2",
+     "tex": "y=u\\sin\\theta\\,t-\\tfrac12 g t^2",
+     "reason": "Vertical motion has acceleration −g."
+    },
+    {
+     "id": "s3",
+     "tex": "t=\\dfrac{x}{u\\cos\\theta}",
+     "reason": "Solve the horizontal equation for t to eliminate time."
+    },
+    {
+     "id": "s4",
+     "tex": "y=x\\tan\\theta-\\dfrac{g x^2}{2u^2\\cos^2\\theta}",
+     "reason": "Substitute t into the y equation."
+    },
+    {
+     "id": "s5",
+     "tex": "y=ax-bx^2\\ \\text{with constant } a,b\\Rightarrow\\text{parabola}",
+     "reason": "The form y = ax − bx² is a parabola."
+    }
+   ],
+   "distractors": [
+    {
+     "id": "x1",
+     "tex": "x=u\\sin\\theta\\,t",
+     "why": "Wrong component: the horizontal motion uses cos θ."
+    },
+    {
+     "id": "x2",
+     "tex": "y=u\\cos\\theta\\,t-\\tfrac12 g t^2",
+     "why": "Wrong component for vertical motion."
+    }
+   ]
+  }
+ },
+ {
+  "id": "Q18-2",
+  "topicId": "L18",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "In the equation y = x tan θ − g x² / (2u² cos² θ), which quantity is not present?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L17"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "The launch angle θ"
+   },
+   {
+    "id": "b",
+    "text": "Time t"
+   },
+   {
+    "id": "c",
+    "text": "The launch speed u"
+   },
+   {
+    "id": "d",
+    "text": "The acceleration g"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "θ is present.",
+   "c": "u is present in the denominator.",
+   "d": "g is present."
+  }
+ },
+ {
+  "id": "Q19-1",
+  "topicId": "L19",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "At the highest point of the flight of an ideal projectile, which statement is correct?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L17"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "Velocity is zero"
+   },
+   {
+    "id": "b",
+    "text": "Vertical velocity is zero but horizontal velocity is not"
+   },
+   {
+    "id": "c",
+    "text": "Acceleration is zero"
+   },
+   {
+    "id": "d",
+    "text": "Horizontal velocity is zero"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "Only the vertical component is zero; the horizontal part keeps going.",
+   "c": "Gravity still acts, a = −g.",
+   "d": "Horizontal velocity never changes in the ideal model."
+  },
+  "critical": true
+ },
+ {
+  "id": "Q19-2",
+  "topicId": "L19",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected at 30 m/s at 60° above the horizontal. Find the time it takes to reach the maximum height.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L16",
+   "L18"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 30,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 60,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time to maximum height",
+   "answer": 2.6511,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F08"
+   ],
+   "errorModels": [
+    {
+     "id": "cos",
+     "kind": "conceptual",
+     "description": "Used cos θ",
+     "value": 1.53061,
+     "feedback": "Time to the top comes from the vertical component u sin θ."
+    },
+    {
+     "id": "T",
+     "kind": "conceptual",
+     "description": "Gave the total flight time instead",
+     "value": 5.3022,
+     "feedback": "At the top the ball has flown for half of the time of flight."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 30,
+    "angleDegrees": 60,
+    "quantity": "apexTime"
+   }
+  },
+  "expectedAnswer": "2.65 s"
+ },
+ {
+  "id": "Q20-1",
+  "topicId": "L20",
+  "type": "derivation",
+  "cognitiveLevel": "understanding",
+  "question": "Derive the expression for the maximum height reached by a projectile launched with speed u at angle θ. Arrange the steps.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "P06",
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "States the assumptions and the coordinate convention",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Writes the correct starting equation(s)",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Applies the condition (e.g. v_y = 0, y = 0) correctly",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Algebra is shown step by step",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Final expression with meaning and units",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "derivationOrder": {
+   "steps": [
+    {
+     "id": "s1",
+     "tex": "v_y=0\\ \\text{at the highest point}",
+     "reason": "At the top the vertical velocity is zero."
+    },
+    {
+     "id": "s2",
+     "tex": "v_y^2=u_y^2-2gy",
+     "reason": "Use the equation of motion with a = −g."
+    },
+    {
+     "id": "s3",
+     "tex": "0=u^2\\sin^2\\theta-2gH",
+     "reason": "Put v_y = 0, u_y = u sin θ and y = H."
+    },
+    {
+     "id": "s4",
+     "tex": "H=\\dfrac{u^2\\sin^2\\theta}{2g}",
+     "reason": "Solve for H."
+    }
+   ],
+   "distractors": [
+    {
+     "id": "x1",
+     "tex": "H=\\dfrac{u^2\\cos^2\\theta}{2g}",
+     "why": "Uses the horizontal component, which does not affect height."
+    },
+    {
+     "id": "x2",
+     "tex": "H=\\dfrac{u\\sin\\theta}{2g}",
+     "why": "The speed must be squared."
+    }
+   ]
+  }
+ },
+ {
+  "id": "Q20-2",
+  "topicId": "L20",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A cricket ball is hit at 40 m/s at 30° to the horizontal from ground level. Find the maximum height it reaches.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 40,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 30,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "maximum height",
+   "answer": 20.4082,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F09"
+   ],
+   "errorModels": [
+    {
+     "id": "sq",
+     "kind": "algebraic",
+     "description": "Did not square sin θ (used u² sin θ)",
+     "value": 40.8163,
+     "feedback": "Both u and sin θ are squared."
+    },
+    {
+     "id": "cos",
+     "kind": "conceptual",
+     "description": "Used cos 30°",
+     "value": 61.2245,
+     "feedback": "Height depends on the vertical component u sin θ."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 40,
+    "angleDegrees": 30,
+    "quantity": "maxHeight"
+   }
+  },
+  "expectedAnswer": "20.4 m"
+ },
+ {
+  "id": "Q21-1",
+  "topicId": "L21",
+  "type": "derivation",
+  "cognitiveLevel": "understanding",
+  "question": "Derive an expression for the time of flight of a projectile that returns to its launch level. Arrange the steps.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "States the assumptions and the coordinate convention",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Writes the correct starting equation(s)",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Applies the condition (e.g. v_y = 0, y = 0) correctly",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Algebra is shown step by step",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Final expression with meaning and units",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "derivationOrder": {
+   "steps": [
+    {
+     "id": "s1",
+     "tex": "y=u\\sin\\theta\\,t-\\tfrac12 g t^2",
+     "reason": "Vertical position equation with a = −g."
+    },
+    {
+     "id": "s2",
+     "tex": "y=0\\ \\text{at landing}",
+     "reason": "The projectile lands at the launch level."
+    },
+    {
+     "id": "s3",
+     "tex": "t\\left(u\\sin\\theta-\\tfrac12 g t\\right)=0",
+     "reason": "Factorise: t is a common factor."
+    },
+    {
+     "id": "s4",
+     "tex": "t=0\\ \\text{(launch)}\\ \\text{or}\\ t=\\dfrac{2u\\sin\\theta}{g}",
+     "reason": "Reject t = 0, it is the launch instant."
+    },
+    {
+     "id": "s5",
+     "tex": "T=\\dfrac{2u\\sin\\theta}{g}",
+     "reason": "This is the time of flight."
+    }
+   ],
+   "distractors": [
+    {
+     "id": "x1",
+     "tex": "T=\\dfrac{u\\sin\\theta}{g}",
+     "why": "That is only the time to the top."
+    }
+   ]
+  }
+ },
+ {
+  "id": "Q21-2",
+  "topicId": "L21",
+  "type": "mcq",
+  "cognitiveLevel": "applying",
+  "question": "Two balls are launched at the same speed from the ground, one at 30° and one at 60°. Which stays in the air longer?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "The 30° ball"
+   },
+   {
+    "id": "b",
+    "text": "The 60° ball"
+   },
+   {
+    "id": "c",
+    "text": "They stay equally long"
+   },
+   {
+    "id": "d",
+    "text": "It depends on the mass"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "T ∝ sin θ, and sin 30° < sin 60°.",
+   "c": "Their ranges are equal, but their flight times are not.",
+   "d": "Mass does not affect ideal projectile motion."
+  }
+ },
+ {
+  "id": "Q22-1",
+  "topicId": "L22",
+  "type": "derivation",
+  "cognitiveLevel": "understanding",
+  "question": "Derive the expression for the horizontal range of a projectile. Arrange the steps.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "States the assumptions and the coordinate convention",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Writes the correct starting equation(s)",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Applies the condition (e.g. v_y = 0, y = 0) correctly",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Algebra is shown step by step",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   },
+   {
+    "criterion": "Final expression with meaning and units",
+    "marks": 1,
+    "feedback": "Marks are awarded for each stated step, not only for the final formula."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "derivationOrder": {
+   "steps": [
+    {
+     "id": "s1",
+     "tex": "R=u\\cos\\theta\\times T",
+     "reason": "Horizontal motion is uniform: distance = velocity × time."
+    },
+    {
+     "id": "s2",
+     "tex": "T=\\dfrac{2u\\sin\\theta}{g}",
+     "reason": "Use the time of flight."
+    },
+    {
+     "id": "s3",
+     "tex": "R=\\dfrac{2u^2\\sin\\theta\\cos\\theta}{g}",
+     "reason": "Substitute T."
+    },
+    {
+     "id": "s4",
+     "tex": "2\\sin\\theta\\cos\\theta=\\sin2\\theta",
+     "reason": "Use the double-angle identity."
+    },
+    {
+     "id": "s5",
+     "tex": "R=\\dfrac{u^2\\sin2\\theta}{g}",
+     "reason": "Final expression for the range."
+    }
+   ],
+   "distractors": [
+    {
+     "id": "x1",
+     "tex": "R=\\dfrac{u^2\\sin\\theta}{g}",
+     "why": "The 2θ is lost: the identity is missing."
+    }
+   ]
+  }
+ },
+ {
+  "id": "Q22-2",
+  "topicId": "L22",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected with an initial velocity of 20 m/s at an angle of 30° to the horizontal on level ground. Find the horizontal range. (Take g = 9.8 m/s².)",
+  "marks": 6,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 480,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 2,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 20,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 30,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "horizontal range",
+   "answer": 35.348,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F10",
+    "F11"
+   ],
+   "errorModels": [
+    {
+     "id": "sin",
+     "kind": "algebraic",
+     "description": "Used sin θ instead of sin 2θ",
+     "value": 20.4082,
+     "feedback": "The formula contains sin 2θ."
+    },
+    {
+     "id": "rad",
+     "kind": "unit",
+     "description": "Calculator in radian mode",
+     "value": -12.4412,
+     "feedback": "Switch the calculator to degree mode."
+    },
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s²",
+     "value": 34.641,
+     "feedback": "Use g = 9.8 m/s² as stated in the question."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 20,
+    "angleDegrees": 30,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "35.3 m"
+ },
+ {
+  "id": "Q23-1",
+  "topicId": "L23",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "On level ground and without air resistance, which launch angle gives the greatest range for a given speed?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "30°"
+   },
+   {
+    "id": "b",
+    "text": "45°"
+   },
+   {
+    "id": "c",
+    "text": "60°"
+   },
+   {
+    "id": "d",
+    "text": "90°"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "R = u² sin 60° / g < R at 45°.",
+   "c": "Equal to the 30° range, but less than 45°.",
+   "d": "A vertical launch has zero range."
+  },
+  "critical": true
+ },
+ {
+  "id": "Q23-2",
+  "topicId": "L23",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A javelin thrower can launch at 20 m/s. Find the maximum range on level ground for this speed.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 20,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "maximum range",
+   "answer": 40.8163,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F12"
+   ],
+   "errorModels": [
+    {
+     "id": "g2",
+     "kind": "algebraic",
+     "description": "Divided u by g instead of u²/g",
+     "value": 2.04082,
+     "feedback": "The speed is squared in R_max = u²/g."
+    },
+    {
+     "id": "half",
+     "kind": "algebraic",
+     "description": "Used u²/2g (that is the maximum height for 90°)",
+     "value": 20.4082,
+     "feedback": "u²/2g is the maximum height of a vertical throw."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 20,
+    "angleDegrees": 45,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "40.8 m"
+ },
+ {
+  "id": "Q24-1",
+  "topicId": "L24",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "A projectile launched at 30° has the same range as one launched at which other angle (same speed, level ground)?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L23"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "45°"
+   },
+   {
+    "id": "b",
+    "text": "60°"
+   },
+   {
+    "id": "c",
+    "text": "75°"
+   },
+   {
+    "id": "d",
+    "text": "90°"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "45° is the best angle, not the partner of 30°.",
+   "c": "75° pairs with 15°.",
+   "d": "90° gives zero range."
+  }
+ },
+ {
+  "id": "Q24-2",
+  "topicId": "L24",
+  "type": "short",
+  "cognitiveLevel": "understanding",
+  "question": "Two projectiles are launched at the same speed, at 25° and at 65°. Explain why they have the same range but not the same maximum height or time of flight.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L23"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Correct main idea",
+    "marks": 3,
+    "feedback": "State the central physical idea clearly."
+   },
+   {
+    "criterion": "Reason or equation that supports it",
+    "marks": 2,
+    "feedback": "Give the reason, not only the statement."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "concepts": [
+   {
+    "id": "comp",
+    "label": "complementary angles (sum to 90°)",
+    "weight": 1,
+    "anyOf": [
+     "complementary",
+     "add up to 90",
+     "sum to 90",
+     "90°",
+     "90 degrees"
+    ],
+    "missingFeedback": "Note that 25° + 65° = 90°; these are complementary angles."
+   },
+   {
+    "id": "sin2",
+    "label": "sin 2θ is equal for θ and 90°−θ",
+    "weight": 2,
+    "anyOf": [
+     "sin 2",
+     "sin2",
+     "2θ",
+     "sin(2",
+     "sin 50",
+     "sin 130"
+    ],
+    "missingFeedback": "Show R ∝ sin 2θ, and sin 50° = sin 130°."
+   },
+   {
+    "id": "height",
+    "label": "height and time depend on sin θ, which is different",
+    "weight": 2,
+    "anyOf": [
+     "sin θ",
+     "sin θ",
+     "sin theta",
+     "vertical component",
+     "greater height",
+     "higher",
+     "longer time"
+    ],
+    "missingFeedback": "Explain that H and T depend on sin θ (or the vertical component), larger for 65°."
+   }
+  ]
+ },
+ {
+  "id": "Q25-1",
+  "topicId": "L25",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "At the highest point of an ideal projectile's path, its speed equals",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "zero"
+   },
+   {
+    "id": "b",
+    "text": "the initial speed u"
+   },
+   {
+    "id": "c",
+    "text": "u cos θ"
+   },
+   {
+    "id": "d",
+    "text": "u sin θ"
+   }
+  ],
+  "correctOptionId": "c",
+  "optionFeedback": {
+   "a": "The horizontal velocity is still there.",
+   "b": "The speed is u only at launch and at landing on the same level.",
+   "d": "u sin θ is the initial vertical component, zero at the top."
+  }
+ },
+ {
+  "id": "Q25-2",
+  "topicId": "L25",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from the ground at 30 m/s at 40° to the horizontal. Find its speed 2.0 s after launch.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L16",
+   "L17"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 30,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 40,
+     "unit": "°"
+    },
+    {
+     "symbol": "t",
+     "value": 2.0,
+     "unit": "s"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "speed at t = 2.0 s",
+   "answer": 22.9835,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F03",
+    "F04",
+    "F13"
+   ],
+   "errorModels": [
+    {
+     "id": "vyonly",
+     "kind": "conceptual",
+     "description": "Gave only v_y",
+     "value": 0.316372,
+     "feedback": "Speed needs both components: v = √(v_x² + v_y²)."
+    },
+    {
+     "id": "sum",
+     "kind": "conceptual",
+     "description": "Added v_x + v_y",
+     "value": 22.665,
+     "feedback": "Components add as vectors, not as numbers."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 30,
+    "angleDegrees": 40,
+    "quantity": "speedAtT",
+    "atTime": 2
+   }
+  },
+  "expectedAnswer": "23.0 m/s"
+ },
+ {
+  "id": "Q26-1",
+  "topicId": "L26",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "A stone is thrown horizontally from the top of a cliff. The time to reach the sea depends on",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L17"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "the horizontal speed only"
+   },
+   {
+    "id": "b",
+    "text": "the height of the cliff only"
+   },
+   {
+    "id": "c",
+    "text": "both the speed and the height"
+   },
+   {
+    "id": "d",
+    "text": "the mass of the stone"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "The horizontal speed does not affect the fall time.",
+   "c": "Only the height matters; speed affects the range.",
+   "d": "Mass does not matter without air resistance."
+  },
+  "critical": true
+ },
+ {
+  "id": "Q26-2",
+  "topicId": "L26",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is thrown horizontally at 15 m/s from the top of a 45 m cliff. Find the horizontal distance from the foot of the cliff to where it lands.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L25"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 15,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "h",
+     "value": 45,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "horizontal range",
+   "answer": 45.4569,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F15",
+    "F16"
+   ],
+   "errorModels": [
+    {
+     "id": "h",
+     "kind": "conceptual",
+     "description": "Used T = h/g",
+     "value": 68.8776,
+     "feedback": "The fall time is √(2h/g)."
+    },
+    {
+     "id": "no2",
+     "kind": "algebraic",
+     "description": "Forgot the factor 2 inside the root",
+     "value": 32.1429,
+     "feedback": "T = √(2h/g)."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 15,
+    "angleDegrees": 0,
+    "quantity": "range",
+    "height": 45
+   }
+  },
+  "expectedAnswer": "45.5 m"
+ },
+ {
+  "id": "Q27-1",
+  "topicId": "L27",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "A ball is launched at the same speed and angle from the ground and from a 20 m platform. Compared with the ground launch, the platform launch has",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "a shorter time of flight"
+   },
+   {
+    "id": "b",
+    "text": "the same time of flight"
+   },
+   {
+    "id": "c",
+    "text": "a longer time of flight"
+   },
+   {
+    "id": "d",
+    "text": "zero range"
+   }
+  ],
+  "correctOptionId": "c",
+  "optionFeedback": {
+   "a": "It has further to fall, so it takes longer.",
+   "b": "The extra fall adds time.",
+   "d": "It still moves horizontally."
+  }
+ },
+ {
+  "id": "Q27-2",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is thrown at 20 m/s at 30° above the horizontal from the edge of a 25 m high platform. Find the speed with which it reaches the ground.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 20,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 30,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 25,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "impact speed",
+   "answer": 29.8329,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F17"
+   ],
+   "errorModels": [
+    {
+     "id": "u",
+     "kind": "conceptual",
+     "description": "Said the speed on landing equals the launch speed",
+     "value": 20.0,
+     "feedback": "That is only true when the landing level equals the launch level."
+    },
+    {
+     "id": "noh",
+     "kind": "input",
+     "description": "Ignored the extra height",
+     "value": 20.0,
+     "feedback": "The extra fall of 25 m adds kinetic energy."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 20,
+    "angleDegrees": 30,
+    "quantity": "impactSpeed",
+    "height": 25
+   }
+  },
+  "expectedAnswer": "29.8 m/s"
+ },
+ {
+  "id": "Q28-1",
+  "topicId": "L28",
+  "type": "graph",
+  "cognitiveLevel": "understanding",
+  "question": "A ball is projected upward at an angle with +y upward. Which graph shows its vertical velocity v_y against time t?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 90,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": true,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "graphOptions": [
+   {
+    "id": "A",
+    "preset": "line-down",
+    "caption": "straight line sloping down"
+   },
+   {
+    "id": "B",
+    "preset": "line-flat",
+    "caption": "horizontal line"
+   },
+   {
+    "id": "C",
+    "preset": "parabola-down",
+    "caption": "downward parabola"
+   },
+   {
+    "id": "D",
+    "preset": "line-up",
+    "caption": "straight line sloping up"
+   }
+  ],
+  "correctGraphId": "A",
+  "expectedAnswer": "Straight line with negative slope (−g)."
+ },
+ {
+  "id": "Q28-2",
+  "topicId": "L28",
+  "type": "graph",
+  "cognitiveLevel": "understanding",
+  "question": "Which graph shows the vertical acceleration a_y against time for a projectile (+y upward)?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 90,
+  "prerequisites": [
+   "L15"
+  ],
+  "diagramRequired": true,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "graphOptions": [
+   {
+    "id": "A",
+    "preset": "line-zero",
+    "caption": "zero line"
+   },
+   {
+    "id": "B",
+    "preset": "line-neg-const",
+    "caption": "negative constant"
+   },
+   {
+    "id": "C",
+    "preset": "line-down",
+    "caption": "line sloping down"
+   },
+   {
+    "id": "D",
+    "preset": "line-flat",
+    "caption": "positive constant"
+   }
+  ],
+  "correctGraphId": "B",
+  "expectedAnswer": "A horizontal line at −g."
+ },
+ {
+  "id": "Q30-1",
+  "topicId": "L30",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "For a projectile launched at angle θ from a plane inclined at β to the horizontal, the flight time formula T = 2u sin(θ − β)/(g cos β) needs",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "extension",
+  "options": [
+   {
+    "id": "a",
+    "text": "θ < β"
+   },
+   {
+    "id": "b",
+    "text": "θ = β"
+   },
+   {
+    "id": "c",
+    "text": "θ > β"
+   },
+   {
+    "id": "d",
+    "text": "β = 0 only"
+   }
+  ],
+  "correctOptionId": "c",
+  "optionFeedback": {
+   "a": "Then the projectile would hit the plane immediately.",
+   "b": "Then it starts along the plane and does not leave it.",
+   "d": "The formula covers any β."
+  }
+ },
+ {
+  "id": "Q30-2",
+  "topicId": "L30",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "[Extension] A ball is launched at 20 m/s at 60° to the horizontal from the bottom of a plane inclined at 30°. Find the time of flight until it hits the plane.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "extension",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 20,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 60,
+     "unit": "°"
+    },
+    {
+     "symbol": "β",
+     "value": 30,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight on the incline",
+   "answer": 2.35653,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "X03"
+   ],
+   "errorModels": [
+    {
+     "id": "nobeta",
+     "kind": "conceptual",
+     "description": "Used flat-ground T = 2u sinθ/g",
+     "value": 3.5348,
+     "feedback": "Use the angle between the launch direction and the plane, θ − β."
+    }
+   ]
+  },
+  "expectedAnswer": "2.36 s"
+ },
+ {
+  "id": "Q31-1",
+  "topicId": "L31",
+  "type": "mcq",
+  "cognitiveLevel": "applying",
+  "question": "With linear drag (force = −bv), the terminal speed is",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "extension",
+  "options": [
+   {
+    "id": "a",
+    "text": "mb/g"
+   },
+   {
+    "id": "b",
+    "text": "mg/b"
+   },
+   {
+    "id": "c",
+    "text": "bg/m"
+   },
+   {
+    "id": "d",
+    "text": "g/(mb)"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "Units do not work.",
+   "c": "Units do not work.",
+   "d": "Units do not work."
+  }
+ },
+ {
+  "id": "Q31-2",
+  "topicId": "L31",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "[Extension] A 0.50 kg object falls through a fluid with linear drag coefficient b = 0.20 kg/s. Find its terminal speed.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L31"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "extension",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "m",
+     "value": 0.5,
+     "unit": "kg"
+    },
+    {
+     "symbol": "b",
+     "value": 0.2,
+     "unit": "kg/s"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "terminal speed",
+   "answer": 24.5,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "X08"
+   ],
+   "errorModels": [
+    {
+     "id": "inv",
+     "kind": "algebraic",
+     "description": "Inverted the fraction: b/(mg)",
+     "value": 0.0408163,
+     "feedback": "Terminal speed is mg divided by b."
+    }
+   ]
+  },
+  "expectedAnswer": "24.5 m/s"
+ },
+ {
+  "id": "Q32-1",
+  "topicId": "L32",
+  "type": "mcq",
+  "cognitiveLevel": "remembering",
+  "question": "In the quadratic drag model the drag force on a fast-moving ball is proportional to",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L31"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "extension",
+  "options": [
+   {
+    "id": "a",
+    "text": "its speed v"
+   },
+   {
+    "id": "b",
+    "text": "its speed squared v²"
+   },
+   {
+    "id": "c",
+    "text": "its mass"
+   },
+   {
+    "id": "d",
+    "text": "its height"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "That is linear drag.",
+   "c": "Drag depends on speed and shape, not mass.",
+   "d": "Height is not involved."
+  }
+ },
+ {
+  "id": "Q32-2",
+  "topicId": "L32",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "[Extension] A ball of radius 5.0 cm moves at 30 m/s through air (ρ = 1.2 kg/m³, C_d = 0.47). Find the drag force on it.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L31"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "extension",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "ρ",
+     "value": 1.2,
+     "unit": "kg/m³"
+    },
+    {
+     "symbol": "C_d",
+     "value": 0.47,
+     "unit": "—"
+    },
+    {
+     "symbol": "r",
+     "value": 0.05,
+     "unit": "m"
+    },
+    {
+     "symbol": "v",
+     "value": 30,
+     "unit": "m/s"
+    }
+   ],
+   "find": "drag force",
+   "answer": 1.99334,
+   "unit": "N",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "X09"
+   ],
+   "errorModels": [
+    {
+     "id": "diam",
+     "kind": "input",
+     "description": "Used the diameter as the radius in A = πr²",
+     "value": 7.97336,
+     "feedback": "A = πr² with r = 5.0 cm = 0.050 m."
+    },
+    {
+     "id": "lin",
+     "kind": "conceptual",
+     "description": "Used v instead of v²",
+     "value": 0.0664447,
+     "feedback": "The drag force is proportional to v²."
+    }
+   ]
+  },
+  "expectedAnswer": "1.99 N"
+ },
+ {
+  "id": "Q33-1",
+  "topicId": "L33",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "A ball is thrown straight up from a cart moving at constant velocity. Ignoring air resistance, where does it land (as seen by the person on the ground)?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L25"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "extension",
+  "options": [
+   {
+    "id": "a",
+    "text": "Behind the cart"
+   },
+   {
+    "id": "b",
+    "text": "In front of the cart"
+   },
+   {
+    "id": "c",
+    "text": "Back in the cart"
+   },
+   {
+    "id": "d",
+    "text": "Cannot be known"
+   }
+  ],
+  "correctOptionId": "c",
+  "optionFeedback": {
+   "a": "The ball keeps the cart's horizontal velocity.",
+   "b": "The ball keeps the same horizontal velocity as the cart.",
+   "d": "It can be predicted: relative horizontal velocity is zero."
+  }
+ },
+ {
+  "id": "Q33-2",
+  "topicId": "L33",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "[Extension] A launcher on a cart moving at 5.0 m/s forward fires a ball at 10 m/s at 60° above the horizontal (relative to the cart), in the direction of motion. Find the ball's horizontal velocity relative to the ground.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L25"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "extension",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "V",
+     "value": 5,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "u",
+     "value": 10,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 60,
+     "unit": "°"
+    }
+   ],
+   "find": "horizontal velocity in the ground frame",
+   "answer": 10.0,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "X10"
+   ],
+   "errorModels": [
+    {
+     "id": "novelo",
+     "kind": "conceptual",
+     "description": "Forgot the cart's velocity",
+     "value": 5.0,
+     "feedback": "Add V: the ground sees the cart's velocity plus the launch component."
+    }
+   ]
+  },
+  "expectedAnswer": "10.0 m/s"
+ },
+ {
+  "id": "QM-01",
+  "topicId": "L22",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A footballer kicks a ball at 25 m/s at 40° above the horizontal on level ground. Find (a) the time of flight. Give your answer in seconds.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 25,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 40,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 3.27953,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F10"
+   ],
+   "errorModels": [
+    {
+     "id": "half",
+     "kind": "conceptual",
+     "description": "Gave the time to the top",
+     "value": 1.63976,
+     "feedback": "Total time in the air is twice the time to the top."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 25,
+    "angleDegrees": 40,
+    "quantity": "flightTime"
+   }
+  },
+  "expectedAnswer": "3.28 s"
+ },
+ {
+  "id": "QM-02",
+  "topicId": "L22",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A football is kicked at 25 m/s at 40° above the horizontal on level ground. Find its horizontal range.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 25,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 40,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "range",
+   "answer": 62.8066,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F11"
+   ],
+   "errorModels": [
+    {
+     "id": "rad",
+     "kind": "unit",
+     "description": "Calculator in radian mode",
+     "value": -63.3858,
+     "feedback": "Use degree mode."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 25,
+    "angleDegrees": 40,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "62.8 m"
+ },
+ {
+  "id": "QM-03",
+  "topicId": "L20",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A shot is thrown at 14 m/s at 50° above the horizontal from ground level. Find the maximum height.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L20"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 14,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 50,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "maximum height",
+   "answer": 5.86824,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F09"
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 14,
+    "angleDegrees": 50,
+    "quantity": "maxHeight"
+   }
+  },
+  "expectedAnswer": "5.87 m"
+ },
+ {
+  "id": "QM-04",
+  "topicId": "L26",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A plane drops supplies while flying horizontally at 60 m/s at height 320 m. Find the time the package takes to reach the ground.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 60,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "h",
+     "value": 320,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of fall",
+   "answer": 8.08122,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F15"
+   ],
+   "errorModels": [
+    {
+     "id": "v",
+     "kind": "conceptual",
+     "description": "Used the horizontal speed in the time",
+     "value": 5.33333,
+     "feedback": "The fall time does not use the horizontal speed."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 60,
+    "angleDegrees": 0,
+    "quantity": "flightTime",
+    "height": 320
+   }
+  },
+  "expectedAnswer": "8.08 s"
+ },
+ {
+  "id": "QM-05",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is thrown at 12 m/s at 45° above the horizontal from a window 8.0 m above the ground. Find the time of flight.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L27"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 12,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 45,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 8,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 2.40933,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F18"
+   ],
+   "errorModels": [
+    {
+     "id": "neg",
+     "kind": "algebraic",
+     "description": "Used the negative root",
+     "value": -0.677638,
+     "feedback": "Take the positive root: time cannot be negative."
+    },
+    {
+     "id": "flat",
+     "kind": "conceptual",
+     "description": "Used the flat-ground time",
+     "value": 1.73169,
+     "feedback": "The ball lands 8 m below its launch point, so it flies longer."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 12,
+    "angleDegrees": 45,
+    "quantity": "flightTime",
+    "height": 8
+   }
+  },
+  "expectedAnswer": "2.41 s"
+ },
+ {
+  "id": "QM-06",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "For the ball in QM-05 (12 m/s at 45° from 8.0 m), find the horizontal range.",
+  "marks": 5,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 420,
+  "prerequisites": [
+   "L27"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 1,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 12,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 45,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 8,
+     "unit": "m"
+    }
+   ],
+   "find": "range",
+   "answer": 20.4438,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F18",
+    "F19"
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 12,
+    "angleDegrees": 45,
+    "quantity": "range",
+    "height": 8
+   }
+  },
+  "expectedAnswer": "20.4 m"
+ },
+ {
+  "id": "QM-07",
+  "topicId": "L25",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A projectile is launched at 20 m/s at 30° on level ground. Find the speed at the instant it lands.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L25"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 20,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 30,
+     "unit": "°"
+    }
+   ],
+   "find": "landing speed",
+   "answer": 20.0,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F13"
+   ],
+   "errorModels": [
+    {
+     "id": "zero",
+     "kind": "conceptual",
+     "description": "Said the speed is zero when it lands",
+     "value": 0.0001,
+     "feedback": "Speed is never zero in flight; it equals the launch speed on level ground."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 20,
+    "angleDegrees": 30,
+    "quantity": "impactSpeed"
+   }
+  },
+  "expectedAnswer": "20.0 m/s"
+ },
+ {
+  "id": "QM-08",
+  "topicId": "L25",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is launched at 20 m/s at 30° on level ground. Find the direction of its velocity at landing (angle below the horizontal).",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L25"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 20,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 30,
+     "unit": "°"
+    }
+   ],
+   "find": "angle below the horizontal",
+   "answer": 30.0,
+   "unit": "°",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F14"
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 20,
+    "angleDegrees": 30,
+    "quantity": "impactAngle"
+   }
+  },
+  "expectedAnswer": "30.0 °"
+ },
+ {
+  "id": "QM-09",
+  "topicId": "L28",
+  "type": "numerical",
+  "cognitiveLevel": "higher-ability",
+  "question": "A projectile is launched at 24 m/s at 35° above the horizontal from ground level. Find the horizontal range, showing all steps: components, time of flight, then range.",
+  "marks": 8,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 720,
+  "prerequisites": [
+   "L22",
+   "L27"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 4,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 24,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 35,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "range",
+   "answer": 55.2309,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F01",
+    "F02",
+    "F10",
+    "F11"
+   ],
+   "errorModels": [
+    {
+     "id": "sin",
+     "kind": "algebraic",
+     "description": "Used sin θ not sin 2θ",
+     "value": 33.7122,
+     "feedback": "The formula has sin 2θ."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 24,
+    "angleDegrees": 35,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "55.2 m"
+ },
+ {
+  "id": "QM-10",
+  "topicId": "L28",
+  "type": "numerical",
+  "cognitiveLevel": "higher-ability",
+  "question": "A projectile is launched at 16 m/s at 50° above the horizontal from a platform 12 m above the ground. Find the horizontal range, showing all steps: components, time of flight, then range.",
+  "marks": 8,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 720,
+  "prerequisites": [
+   "L22",
+   "L27"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 4,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 16,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 50,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    },
+    {
+     "symbol": "h",
+     "value": 12,
+     "unit": "m"
+    }
+   ],
+   "find": "range",
+   "answer": 33.4659,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F01",
+    "F02",
+    "F18",
+    "F19"
+   ],
+   "errorModels": [
+    {
+     "id": "flatT",
+     "kind": "conceptual",
+     "description": "Used the flat-ground range formula",
+     "value": 25.7256,
+     "feedback": "The landing level differs from the launch level; use F18 and F19."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 16,
+    "angleDegrees": 50,
+    "quantity": "range",
+    "height": 12
+   }
+  },
+  "expectedAnswer": "33.5 m"
+ },
+ {
+  "id": "QM-11",
+  "topicId": "L28",
+  "type": "numerical",
+  "cognitiveLevel": "higher-ability",
+  "question": "A projectile is launched at 30 m/s at 25° above the horizontal from a platform 20 m above the ground. Find the horizontal range, showing all steps: components, time of flight, then range.",
+  "marks": 8,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 720,
+  "prerequisites": [
+   "L22",
+   "L27"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "Calculates correctly",
+    "marks": 4,
+    "feedback": "Check the arithmetic and that the calculator is in degree mode."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   },
+   {
+    "criterion": "Gives the final statement or interpretation",
+    "marks": 1,
+    "feedback": "Add a final statement such as 'the range is …'."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 30,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 25,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    },
+    {
+     "symbol": "h",
+     "value": 20,
+     "unit": "m"
+    }
+   ],
+   "find": "range",
+   "answer": 100.403,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F01",
+    "F02",
+    "F18",
+    "F19"
+   ],
+   "errorModels": [
+    {
+     "id": "flatT",
+     "kind": "conceptual",
+     "description": "Used the flat-ground range formula",
+     "value": 70.351,
+     "feedback": "The landing level differs from the launch level; use F18 and F19."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 30,
+    "angleDegrees": 25,
+    "quantity": "range",
+    "height": 20
+   }
+  },
+  "expectedAnswer": "100.0 m"
+ },
+ {
+  "id": "QM-12",
+  "topicId": "L17",
+  "type": "long",
+  "cognitiveLevel": "higher-ability",
+  "question": "Two stones are released at the same instant from the top of a tower: stone A is dropped, stone B is thrown horizontally. Compare (i) their times of fall, (ii) their speeds on landing, and (iii) their paths. Give reasons.",
+  "marks": 8,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 720,
+  "prerequisites": [
+   "L17",
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Correct main idea",
+    "marks": 4,
+    "feedback": "State the central physical idea clearly."
+   },
+   {
+    "criterion": "Reason or equation that supports it",
+    "marks": 4,
+    "feedback": "Give the reason, not only the statement."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "concepts": [
+   {
+    "id": "t",
+    "label": "same time of fall",
+    "weight": 2,
+    "anyOf": [
+     "same time",
+     "equal time",
+     "land together",
+     "at the same instant",
+     "simultaneously"
+    ],
+    "missingFeedback": "Both start with zero vertical velocity and fall the same height, so they land at the same time."
+   },
+   {
+    "id": "why",
+    "label": "vertical motion independent of horizontal",
+    "weight": 2,
+    "anyOf": [
+     "independent",
+     "horizontal motion does not",
+     "no effect on",
+     "not affect"
+    ],
+    "missingFeedback": "Say that horizontal motion does not affect vertical motion."
+   },
+   {
+    "id": "v",
+    "label": "B lands faster because it also has horizontal velocity",
+    "weight": 2,
+    "anyOf": [
+     "greater speed",
+     "higher speed",
+     "more speed",
+     "B is faster",
+     "faster",
+     "greater"
+    ],
+    "missingFeedback": "B has the same v_y but also v_x, so its speed is greater."
+   },
+   {
+    "id": "path",
+    "label": "A straight line, B a parabola",
+    "weight": 2,
+    "anyOf": [
+     "straight",
+     "vertical line",
+     "parabol",
+     "curved"
+    ],
+    "missingFeedback": "A falls on a straight vertical line; B follows a parabola."
+   }
+  ]
+ },
+ {
+  "id": "QM-13",
+  "topicId": "L20",
+  "type": "long",
+  "cognitiveLevel": "higher-ability",
+  "question": "A cricketer says that a faster throw always travels farther. Discuss this using the formulas for range and maximum height, and state the conditions under which each formula applies.",
+  "marks": 8,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 720,
+  "prerequisites": [
+   "L22",
+   "L23"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Correct main idea",
+    "marks": 4,
+    "feedback": "State the central physical idea clearly."
+   },
+   {
+    "criterion": "Reason or equation that supports it",
+    "marks": 4,
+    "feedback": "Give the reason, not only the statement."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "concepts": [
+   {
+    "id": "rng",
+    "label": "R = u² sin 2θ / g, so R grows with u²",
+    "weight": 2,
+    "anyOf": [
+     "u²",
+     "u squared",
+     "square of",
+     "u^2",
+     "proportional to the square"
+    ],
+    "missingFeedback": "Range grows with the square of the launch speed."
+   },
+   {
+    "id": "ang",
+    "label": "also depends on the angle (45° is best on level ground)",
+    "weight": 2,
+    "anyOf": [
+     "45",
+     "angle",
+     "sin 2"
+    ],
+    "missingFeedback": "Range depends on angle, with the best angle 45° on level ground."
+   },
+   {
+    "id": "h",
+    "label": "H = u² sin²θ / 2g",
+    "weight": 2,
+    "anyOf": [
+     "sin²",
+     "sin^2",
+     "h =",
+     "height",
+     "2g"
+    ],
+    "missingFeedback": "Maximum height uses u² sin² θ / 2g."
+   },
+   {
+    "id": "cond",
+    "label": "valid for level ground, no air resistance, constant g",
+    "weight": 2,
+    "anyOf": [
+     "level",
+     "same height",
+     "no air",
+     "air resistance",
+     "neglect",
+     "ideal",
+     "constant g"
+    ],
+    "missingFeedback": "State the conditions: same launch and landing height, no air resistance."
+   }
+  ]
+ },
+ {
+  "id": "QM-14",
+  "topicId": "L17",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "A ball is dropped and another is thrown horizontally from the same height at the same instant. They hit the ground",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L17"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "together"
+   },
+   {
+    "id": "b",
+    "text": "with the dropped one first"
+   },
+   {
+    "id": "c",
+    "text": "with the thrown one first"
+   },
+   {
+    "id": "d",
+    "text": "at times depending on the thrown speed"
+   }
+  ],
+  "correctOptionId": "a",
+  "optionFeedback": {
+   "b": "Not correct. Independence of motions.",
+   "c": "Not correct. Independence of motions.",
+   "d": "Not correct. Independence of motions."
+  },
+  "critical": true
+ },
+ {
+  "id": "QM-15",
+  "topicId": "L19",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "The vertical velocity of a projectile at the moment it lands on level ground, compared with its launch value, is",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "equal and opposite"
+   },
+   {
+    "id": "b",
+    "text": "the same"
+   },
+   {
+    "id": "c",
+    "text": "zero"
+   },
+   {
+    "id": "d",
+    "text": "double"
+   }
+  ],
+  "correctOptionId": "a",
+  "optionFeedback": {
+   "b": "Not correct. v_y = −u_y on landing at the same level.",
+   "c": "Not correct. v_y = −u_y on landing at the same level.",
+   "d": "Not correct. v_y = −u_y on landing at the same level."
+  }
+ },
+ {
+  "id": "QM-16",
+  "topicId": "L22",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "The range of a projectile on level ground is equal for angles 20° and",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L24"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "60°"
+   },
+   {
+    "id": "b",
+    "text": "70°"
+   },
+   {
+    "id": "c",
+    "text": "80°"
+   },
+   {
+    "id": "d",
+    "text": "45°"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "Not correct. 20° + 70° = 90°.",
+   "c": "Not correct. 20° + 70° = 90°.",
+   "d": "Not correct. 20° + 70° = 90°."
+  }
+ },
+ {
+  "id": "QM-17",
+  "topicId": "L16",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "Which launch angle gives zero vertical component of the initial velocity?",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L16"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "0°"
+   },
+   {
+    "id": "b",
+    "text": "45°"
+   },
+   {
+    "id": "c",
+    "text": "90°"
+   },
+   {
+    "id": "d",
+    "text": "−45°"
+   }
+  ],
+  "correctOptionId": "a",
+  "optionFeedback": {
+   "b": "Not correct. u sin 0° = 0.",
+   "c": "Not correct. u sin 0° = 0.",
+   "d": "Not correct. u sin 0° = 0."
+  }
+ },
+ {
+  "id": "QM-18",
+  "topicId": "L15",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "In the coordinate system used for projectile motion, the origin is normally taken at",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L15"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "the launch point"
+   },
+   {
+    "id": "b",
+    "text": "the highest point"
+   },
+   {
+    "id": "c",
+    "text": "the landing point"
+   },
+   {
+    "id": "d",
+    "text": "the ground below the highest point"
+   }
+  ],
+  "correctOptionId": "a",
+  "optionFeedback": {
+   "b": "Not correct. The spec convention: launch point is the origin.",
+   "c": "Not correct. The spec convention: launch point is the origin.",
+   "d": "Not correct. The spec convention: launch point is the origin."
+  }
+ },
+ {
+  "id": "QM-19",
+  "topicId": "L25",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "The acceleration of a projectile at its highest point is",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "zero"
+   },
+   {
+    "id": "b",
+    "text": "g downward"
+   },
+   {
+    "id": "c",
+    "text": "g upward"
+   },
+   {
+    "id": "d",
+    "text": "u cos θ"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "Gravity still acts at the top.",
+   "c": "Gravity points downward.",
+   "d": "That is a speed, not an acceleration."
+  },
+  "critical": true
+ },
+ {
+  "id": "QM-20",
+  "topicId": "L28",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "The horizontal position x of an ideal projectile plotted against time is",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L28"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "a straight line through the origin"
+   },
+   {
+    "id": "b",
+    "text": "a parabola"
+   },
+   {
+    "id": "c",
+    "text": "a horizontal line"
+   },
+   {
+    "id": "d",
+    "text": "a curve that flattens"
+   }
+  ],
+  "correctOptionId": "a",
+  "optionFeedback": {
+   "b": "x grows at a constant rate.",
+   "c": "That would mean no horizontal motion.",
+   "d": "That would need drag."
+  }
+ },
+ {
+  "id": "QM-21",
+  "topicId": "L28",
+  "type": "mcq",
+  "cognitiveLevel": "understanding",
+  "question": "The speed of an ideal projectile launched at an angle is smallest",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L25"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "at launch"
+   },
+   {
+    "id": "b",
+    "text": "at the highest point"
+   },
+   {
+    "id": "c",
+    "text": "at landing"
+   },
+   {
+    "id": "d",
+    "text": "halfway between launch and top"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "It is greater at launch.",
+   "c": "Landing speed equals launch speed on level ground.",
+   "d": "Speed is decreasing until the top."
+  }
+ },
+ {
+  "id": "QM-22",
+  "topicId": "L24",
+  "type": "mcq",
+  "cognitiveLevel": "applying",
+  "question": "Increasing the launch speed of a ground launch from 10 m/s to 20 m/s at a fixed angle changes the range by a factor of",
+  "marks": 1,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 60,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Chooses the correct option",
+    "marks": 1,
+    "feedback": "Re-read the question and test each option."
+   }
+  ],
+  "difficulty": "basic",
+  "syllabusStatus": "core",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "b",
+  "optionFeedback": {
+   "a": "R ∝ u², not u.",
+   "c": "R ∝ u², not u³.",
+   "d": "R ∝ u², not u⁴."
+  }
+ },
+ {
+  "id": "QM-23",
+  "topicId": "L21",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 22 m/s at 35° above the horizontal. Find the time of flight.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 22,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 35,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 2.57524,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F10"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 2.52374,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 22,
+    "angleDegrees": 35,
+    "quantity": "flightTime"
+   }
+  },
+  "expectedAnswer": "2.58 s"
+ },
+ {
+  "id": "QM-24",
+  "topicId": "L20",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 30 m/s at 50° above the horizontal. Find the maximum height.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L20"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 30,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 50,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "maximum height",
+   "answer": 26.946,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F09"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 26.4071,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 30,
+    "angleDegrees": 50,
+    "quantity": "maxHeight"
+   }
+  },
+  "expectedAnswer": "26.9 m"
+ },
+ {
+  "id": "QM-25",
+  "topicId": "L22",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 18 m/s at 60° above the horizontal. Find the horizontal range.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 18,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 60,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "horizontal range",
+   "answer": 28.6319,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F11"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 28.0592,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 18,
+    "angleDegrees": 60,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "28.6 m"
+ },
+ {
+  "id": "QM-26",
+  "topicId": "L19",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 27 m/s at 20° above the horizontal. Find the time to the highest point.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 27,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 20,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time to the highest point",
+   "answer": 0.9423,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F08"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 0.923454,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 27,
+    "angleDegrees": 20,
+    "quantity": "apexTime"
+   }
+  },
+  "expectedAnswer": "0.942 s"
+ },
+ {
+  "id": "QM-27",
+  "topicId": "L21",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 45 m/s at 15° above the horizontal. Find the time of flight.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 45,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 15,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 2.37691,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F10"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 2.32937,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 45,
+    "angleDegrees": 15,
+    "quantity": "flightTime"
+   }
+  },
+  "expectedAnswer": "2.38 s"
+ },
+ {
+  "id": "QM-28",
+  "topicId": "L20",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 16 m/s at 70° above the horizontal. Find the maximum height.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L20"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 16,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 70,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "maximum height",
+   "answer": 11.5334,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F09"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 11.3027,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 16,
+    "angleDegrees": 70,
+    "quantity": "maxHeight"
+   }
+  },
+  "expectedAnswer": "11.5 m"
+ },
+ {
+  "id": "QM-29",
+  "topicId": "L22",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 38 m/s at 40° above the horizontal. Find the horizontal range.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 38,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 40,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "horizontal range",
+   "answer": 145.108,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F11"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 142.206,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 38,
+    "angleDegrees": 40,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "145.0 m"
+ },
+ {
+  "id": "QM-30",
+  "topicId": "L19",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 12 m/s at 25° above the horizontal. Find the time to the highest point.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 12,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 25,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time to the highest point",
+   "answer": 0.517492,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F08"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 0.507142,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 12,
+    "angleDegrees": 25,
+    "quantity": "apexTime"
+   }
+  },
+  "expectedAnswer": "0.517 s"
+ },
+ {
+  "id": "QM-31",
+  "topicId": "L21",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 33 m/s at 55° above the horizontal. Find the time of flight.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 33,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 55,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 5.51674,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F10"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 5.4064,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 33,
+    "angleDegrees": 55,
+    "quantity": "flightTime"
+   }
+  },
+  "expectedAnswer": "5.52 s"
+ },
+ {
+  "id": "QM-32",
+  "topicId": "L20",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 21 m/s at 65° above the horizontal. Find the maximum height.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L20"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 21,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 65,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "maximum height",
+   "answer": 18.4814,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F09"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 18.1117,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 21,
+    "angleDegrees": 65,
+    "quantity": "maxHeight"
+   }
+  },
+  "expectedAnswer": "18.5 m"
+ },
+ {
+  "id": "QM-33",
+  "topicId": "L22",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 26 m/s at 30° above the horizontal. Find the horizontal range.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 26,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 30,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "horizontal range",
+   "answer": 59.7381,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F11"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 58.5433,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 26,
+    "angleDegrees": 30,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "59.7 m"
+ },
+ {
+  "id": "QM-34",
+  "topicId": "L19",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 15 m/s at 45° above the horizontal. Find the time to the highest point.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L19"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 15,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 45,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time to the highest point",
+   "answer": 1.08231,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F08"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 1.06066,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 15,
+    "angleDegrees": 45,
+    "quantity": "apexTime"
+   }
+  },
+  "expectedAnswer": "1.08 s"
+ },
+ {
+  "id": "QM-35",
+  "topicId": "L21",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 40 m/s at 65° above the horizontal. Find the time of flight.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L21"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 40,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 65,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 7.39843,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F10"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 7.25046,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 40,
+    "angleDegrees": 65,
+    "quantity": "flightTime"
+   }
+  },
+  "expectedAnswer": "7.4 s"
+ },
+ {
+  "id": "QM-36",
+  "topicId": "L20",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 19 m/s at 35° above the horizontal. Find the maximum height.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L20"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 19,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 35,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "maximum height",
+   "answer": 6.05946,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F09"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 5.93827,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 19,
+    "angleDegrees": 35,
+    "quantity": "maxHeight"
+   }
+  },
+  "expectedAnswer": "6.06 m"
+ },
+ {
+  "id": "QM-37",
+  "topicId": "L22",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A ball is projected from level ground at 24 m/s at 75° above the horizontal. Find the horizontal range.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L22"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "intermediate",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 24,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 75,
+     "unit": "°"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "horizontal range",
+   "answer": 29.3878,
+   "unit": "m",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F11"
+   ],
+   "errorModels": [
+    {
+     "id": "g10",
+     "kind": "input",
+     "description": "Used g = 10 m/s² instead of 9.8 m/s²",
+     "value": 28.8,
+     "feedback": "Use g = 9.8 m/s² as the question states."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 24,
+    "angleDegrees": 75,
+    "quantity": "range"
+   }
+  },
+  "expectedAnswer": "29.4 m"
+ },
+ {
+  "id": "QM-38",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A stone is thrown at 10 m/s at 0° (horizontally) from a point 20 m above level ground. Find the time of flight.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 10,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 0,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 20,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 2.02031,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F18"
+   ],
+   "errorModels": [
+    {
+     "id": "flat",
+     "kind": "conceptual",
+     "description": "Ignored the launch height",
+     "value": 0.0,
+     "feedback": "The landing is lower than the launch point: include h."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 10,
+    "angleDegrees": 0,
+    "quantity": "flightTime",
+    "height": 20
+   }
+  },
+  "expectedAnswer": "2.02 s"
+ },
+ {
+  "id": "QM-39",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A stone is thrown at 14 m/s at 0° (horizontally) from a point 35 m above level ground. Find the speed on reaching the ground.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 14,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 0,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 35,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "impact speed",
+   "answer": 29.6985,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F17"
+   ],
+   "errorModels": [
+    {
+     "id": "flat",
+     "kind": "conceptual",
+     "description": "Ignored the launch height",
+     "value": 14.0,
+     "feedback": "The landing is lower than the launch point: include h."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 14,
+    "angleDegrees": 0,
+    "quantity": "impactSpeed",
+    "height": 35
+   }
+  },
+  "expectedAnswer": "29.7 m/s"
+ },
+ {
+  "id": "QM-40",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A stone is thrown at 8 m/s at 30° above the horizontal from a point 15 m above level ground. Find the time of flight.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 8,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 30,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 15,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 2.20478,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F18"
+   ],
+   "errorModels": [
+    {
+     "id": "flat",
+     "kind": "conceptual",
+     "description": "Ignored the launch height",
+     "value": 0.816327,
+     "feedback": "The landing is lower than the launch point: include h."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 8,
+    "angleDegrees": 30,
+    "quantity": "flightTime",
+    "height": 15
+   }
+  },
+  "expectedAnswer": "2.2 s"
+ },
+ {
+  "id": "QM-41",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A stone is thrown at 18 m/s at 20° above the horizontal from a point 10 m above level ground. Find the speed on reaching the ground.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 18,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 20,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 10,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "impact speed",
+   "answer": 22.8035,
+   "unit": "m/s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F17"
+   ],
+   "errorModels": [
+    {
+     "id": "flat",
+     "kind": "conceptual",
+     "description": "Ignored the launch height",
+     "value": 18.0,
+     "feedback": "The landing is lower than the launch point: include h."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 18,
+    "angleDegrees": 20,
+    "quantity": "impactSpeed",
+    "height": 10
+   }
+  },
+  "expectedAnswer": "22.8 m/s"
+ },
+ {
+  "id": "QM-42",
+  "topicId": "L27",
+  "type": "numerical",
+  "cognitiveLevel": "applying",
+  "question": "A stone is thrown at 25 m/s at 0° (horizontally) from a point 50 m above level ground. Find the time of flight.",
+  "marks": 3,
+  "marksSource": "practice-rubric",
+  "timeEstimateSeconds": 180,
+  "prerequisites": [
+   "L26"
+  ],
+  "diagramRequired": false,
+  "markingCriteria": [
+   {
+    "criterion": "Writes the correct formula",
+    "marks": 1,
+    "feedback": "State the formula with symbols before substituting."
+   },
+   {
+    "criterion": "Substitutes the given values with correct signs and units",
+    "marks": 1,
+    "feedback": "Substitute every value, keeping the sign convention (+y upward)."
+   },
+   {
+    "criterion": "States the answer with unit and sensible significant figures",
+    "marks": 1,
+    "feedback": "Always finish with the unit; keep 3 significant figures unless told otherwise."
+   }
+  ],
+  "difficulty": "advanced",
+  "syllabusStatus": "core",
+  "numeric": {
+   "given": [
+    {
+     "symbol": "u",
+     "value": 25,
+     "unit": "m/s"
+    },
+    {
+     "symbol": "θ",
+     "value": 0,
+     "unit": "°"
+    },
+    {
+     "symbol": "h",
+     "value": 50,
+     "unit": "m"
+    },
+    {
+     "symbol": "g",
+     "value": 9.8,
+     "unit": "m/s²"
+    }
+   ],
+   "find": "time of flight",
+   "answer": 3.19438,
+   "unit": "s",
+   "relTolerance": 0.01,
+   "sigFigs": 3,
+   "formulaIds": [
+    "F18"
+   ],
+   "errorModels": [
+    {
+     "id": "flat",
+     "kind": "conceptual",
+     "description": "Ignored the launch height",
+     "value": 0.0,
+     "feedback": "The landing is lower than the launch point: include h."
+    }
+   ],
+   "solver": {
+    "kind": "ideal",
+    "speed": 25,
+    "angleDegrees": 0,
+    "quantity": "flightTime",
+    "height": 50
+   }
+  },
+  "expectedAnswer": "3.19 s"
+ }
+]

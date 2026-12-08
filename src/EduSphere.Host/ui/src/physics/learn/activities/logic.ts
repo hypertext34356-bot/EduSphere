@@ -159,3 +159,18 @@ export const DIMENSION_PRESETS: { equation: string; note: string }[] = [
   { equation: "H = u^2 sin^2(theta) / (2 g)", note: "Maximum height." },
   { equation: "s = u + a t", note: "A deliberately wrong one: can you see why?" }
 ];
+
+// ---- velocity and acceleration lab ------------------------------------------
+export type VaKind = "at rest" | "constant velocity" | "speeding up" | "slowing down" | "turning round";
+/** Describes 1-D motion from the signs of velocity and acceleration (speeding up when they agree). */
+export function vaKind(v: number, a: number, eps = 1e-9): VaKind {
+  if (Math.abs(a) < eps) return Math.abs(v) < eps ? "at rest" : "constant velocity";
+  if (Math.abs(v) < eps) return "speeding up";
+  return v * a > 0 ? "speeding up" : "slowing down";
+}
+/** Time at which a 1-D motion momentarily stops, or null if it never does for t >= 0. */
+export function vaStopTime(p: Uniform1D): number | null {
+  if (Math.abs(p.a) < 1e-12) return null;
+  const t = -p.u / p.a;
+  return t > 0 ? t : null;
+}

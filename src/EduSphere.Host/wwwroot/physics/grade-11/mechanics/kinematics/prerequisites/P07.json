@@ -1,0 +1,127 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P07",
+  "title": "Motion graphs",
+  "specSection": "§8",
+  "requires": [
+    "P06"
+  ],
+  "summary": "Slope and signed area turn graphs into calculators: x–t slope is velocity, v–t slope is acceleration, v–t area is displacement, a–t area is change in velocity.",
+  "objectives": [
+    "Read velocity from an x–t graph and acceleration from a v–t graph.",
+    "Use signed area to find displacement and change in velocity.",
+    "Separate displacement from total distance.",
+    "Sketch the three graphs for a ball thrown straight up."
+  ],
+  "estimatedMinutes": 40,
+  "activity": "graph-lab",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Position–time graph"
+    },
+    {
+      "type": "equation",
+      "tex": "v=\\frac{dx}{dt}",
+      "caption": "Slope = velocity"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Positive slope: positive velocity.",
+        "Negative slope: negative velocity.",
+        "Zero slope: at rest.",
+        "Curved graph: the velocity is changing."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Velocity–time graph"
+    },
+    {
+      "type": "equation",
+      "tex": "a=\\frac{dv}{dt}\\ \\ (\\text{slope}),\\qquad \\Delta x=\\int_{t_1}^{t_2}v\\,dt\\ \\ (\\text{signed area})"
+    },
+    {
+      "type": "equation",
+      "tex": "s_{\\text{total}}=\\int_{t_1}^{t_2}|v|\\,dt",
+      "caption": "Distance uses the area of |v|"
+    },
+    {
+      "type": "heading",
+      "text": "Acceleration–time graph"
+    },
+    {
+      "type": "equation",
+      "tex": "\\Delta v=\\int_{t_1}^{t_2}a\\,dt",
+      "caption": "Signed area = change in velocity"
+    },
+    {
+      "type": "example",
+      "title": "Area below the axis",
+      "given": [
+        "A v–t graph is $+4$ m/s for 3 s, then $-2$ m/s for 3 s."
+      ],
+      "steps": [
+        {
+          "tex": "\\Delta x=(4)(3)+(-2)(3)=6\\ \\text{m}"
+        },
+        {
+          "tex": "s=(4)(3)+|-2|(3)=18\\ \\text{m}"
+        }
+      ],
+      "answer": "Displacement +6 m; distance 18 m"
+    },
+    {
+      "type": "heading",
+      "text": "A ball thrown straight up (up is +)"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Graph",
+        "Shape",
+        "Why"
+      ],
+      "rows": [
+        [
+          "y–t",
+          "arch (opening down)",
+          "rises, stops, falls"
+        ],
+        [
+          "v–t",
+          "straight line sloping down",
+          "$v=u-gt$"
+        ],
+        [
+          "a–t",
+          "horizontal line at $-g$",
+          "constant gravity"
+        ],
+        [
+          "speed–t",
+          "V shape touching zero",
+          "speed is |v|"
+        ]
+      ]
+    },
+    {
+      "type": "activity",
+      "id": "graph-lab",
+      "caption": "Click a point to see the state, tangent and shaded area."
+    },
+    {
+      "type": "misconception",
+      "wrong": "A v–t graph that slopes downward means the object moves downward.",
+      "right": "Slope shows acceleration. The object moves downward only where the graph is below the axis."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ15",
+    "DQ16",
+    "DQ17",
+    "DQ18"
+  ]
+}

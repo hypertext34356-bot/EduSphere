@@ -1,0 +1,26 @@
+/* Prerequisite activities (pa- classes). Uses the --ph-* tokens from physics.css. */
+.pa-activity { display: flex; flex-direction: column; gap: 12px; }
+.pa-title { margin: 0; font-size: 1.25rem; }
+.pa-intro, .pa-story, .pa-note { margin: 0; color: var(--ph-ink-2, #4a5468); line-height: 1.5; }
+.pa-body { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 16px; align-items: start; }
+.pa-controls, .pa-quiz { display: flex; flex-direction: column; gap: 10px; }
+.pa-stage { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pa-canvas { width: 100%; display: block; border: 1px solid var(--ph-line, #dde3ee); border-radius: 12px; background: var(--ph-surface, #fff); touch-action: manipulation; }
+.pa-slider { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: .88rem; }
+.pa-slider-name { color: var(--ph-ink-2, #4a5468); }
+.pa-slider input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--ph-s1, #2563eb); }
+.pa-slider-out { font-variant-numeric: tabular-nums; font-weight: 600; }
+.pa-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 16px; padding: 12px 14px; border-radius: 12px; background: var(--ph-surface-2, #eef1f7); }
+.pa-row { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; }
+.pa-k { color: var(--ph-ink-2, #4a5468); }
+.pa-v { font-variant-numeric: tabular-nums; text-align: right; }
+.pa-eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; }
+.pa-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.pa-result { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--ph-line, #dde3ee); display: grid; gap: 4px; }
+.pa-result.ok { border-color: #2f9e44; background: #2f9e4414; }
+.pa-result.bad { border-color: #d6336c; background: #d6336c14; }
+.pa-problem { color: #d6336c; }
+.pa-term { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+.pa-check { display: flex; align-items: center; gap: 6px; font-size: .9rem; }
+@media (max-width: 760px) { .pa-body { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pa-canvas { scroll-behavior: auto; } }

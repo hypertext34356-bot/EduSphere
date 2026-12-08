@@ -1,0 +1,101 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P05",
+  "title": "Average and instantaneous acceleration",
+  "specSection": "§6",
+  "requires": [
+    "P04"
+  ],
+  "summary": "Acceleration is the rate of change of velocity. Whether the speed rises or falls depends on how velocity and acceleration point relative to each other.",
+  "objectives": [
+    "Calculate average acceleration.",
+    "Define instantaneous acceleration as dv/dt = d²x/dt².",
+    "Predict speeding up or slowing down from the signs of v and a."
+  ],
+  "estimatedMinutes": 30,
+  "activity": "va-lab",
+  "blocks": [
+    {
+      "type": "equation",
+      "tex": "\\vec a_{\\text{avg}}=\\frac{\\vec v_f-\\vec v_i}{\\Delta t}",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec a=\\frac{d\\vec v}{dt},\\qquad a=\\frac{dv}{dt}=\\frac{d^2x}{dt^2}",
+      "boxed": true
+    },
+    {
+      "type": "example",
+      "title": "Slowing down",
+      "given": [
+        "A car slows from 20 m/s to 8 m/s in 4 s (forward is +)"
+      ],
+      "steps": [
+        {
+          "tex": "a=\\frac{8-20}{4}=-3\\ \\text{m/s}^2"
+        }
+      ],
+      "answer": "a = −3 m/s² (3 m/s² opposite to the motion)"
+    },
+    {
+      "type": "heading",
+      "text": "The sign of acceleration does not decide speeding up"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Velocity",
+        "Acceleration",
+        "Speed"
+      ],
+      "rows": [
+        [
+          "positive",
+          "positive",
+          "increases"
+        ],
+        [
+          "positive",
+          "negative",
+          "decreases"
+        ],
+        [
+          "negative",
+          "negative",
+          "increases"
+        ],
+        [
+          "negative",
+          "positive",
+          "decreases"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "The rule: **same direction → speeds up; opposite directions → slows down.**"
+    },
+    {
+      "type": "activity",
+      "id": "va-lab",
+      "caption": "Set velocity and acceleration independently and watch the speed."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Negative acceleration always means slowing down.",
+      "right": "A body moving in the negative direction with negative acceleration speeds up."
+    },
+    {
+      "type": "callout",
+      "tone": "exam",
+      "md": "Later, a projectile has $a_y = -g$ the whole time. It slows while rising (velocity up, acceleration down) and speeds up while falling (both down)."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ12",
+    "DQ13",
+    "DQ14"
+  ]
+}

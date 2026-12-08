@@ -1,0 +1,36 @@
+{
+ "id": "neb-g11-physics-theory",
+ "version": "1",
+ "board": "NEB",
+ "grade": 11,
+ "subject": "Physics (theory)",
+ "source": {
+  "title": "CDC Grade 11 Physics Specification Grid",
+  "url": "https://moecdc.gov.np/storage/gallery/1674713655.pdf#page=137",
+  "note": "As retrieved for specification PHY-KIN-PROJ-002 v2.0. Re-check against the current official grid before relying on it."
+ },
+ "durationMinutes": 180,
+ "totalMarks": 75,
+ "mechanicsMarks": 19,
+ "sections": [
+  {
+   "type": "mcq",
+   "count": 11,
+   "marksEach": 1,
+   "label": "Multiple-choice questions"
+  },
+  {
+   "type": "short",
+   "count": 8,
+   "marksEach": 5,
+   "label": "Short answer questions"
+  },
+  {
+   "type": "long",
+   "count": 3,
+   "marksEach": 8,
+   "label": "Long answer questions"
+  }
+ ],
+ "disclaimer": "Whole-paper figures. Mechanics (19 marks) is NOT the weightage of projectile motion. Practice papers here are teaching material, not official NEB papers."
+}

@@ -1,0 +1,1332 @@
+[
+ {
+  "id": "F01",
+  "name": "Horizontal component of the launch velocity",
+  "tex": "u_x = u\\cos\\theta",
+  "meaning": "The part of the launch velocity that points along the ground.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "u_x",
+    "meaning": "horizontal component of the launch velocity",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "θ measured from the +x axis (horizontal)",
+   "Valid for any launch angle −90° ≤ θ ≤ 90°"
+  ],
+  "limitation": "A component is a signed number: it is negative if the launch points backwards.",
+  "simulationLink": "lab: highlight=components",
+  "level": "core",
+  "derivationId": "D16"
+ },
+ {
+  "id": "F02",
+  "name": "Vertical component of the launch velocity",
+  "tex": "u_y = u\\sin\\theta",
+  "meaning": "The part of the launch velocity that points up (+) or down (−).",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "u_y",
+    "meaning": "vertical component of the launch velocity",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "+y upward",
+   "θ measured from the +x axis"
+  ],
+  "limitation": "The sign matters: a downward launch (θ < 0) gives a negative u_y.",
+  "simulationLink": "lab: highlight=components",
+  "level": "core",
+  "derivationId": "D16"
+ },
+ {
+  "id": "F03",
+  "name": "Horizontal velocity at any time",
+  "tex": "v_x = u\\cos\\theta",
+  "meaning": "Horizontal velocity never changes because no horizontal force acts.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "v_x",
+    "meaning": "horizontal velocity at time t",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "Fails when air resistance matters (fast, light or large objects): switch the lab to a drag model to see the difference.",
+  "simulationLink": "lab: highlight=velocity",
+  "level": "core",
+  "derivationId": "D17"
+ },
+ {
+  "id": "F04",
+  "name": "Vertical velocity at any time",
+  "tex": "v_y = u\\sin\\theta - g t",
+  "meaning": "Gravity changes the vertical velocity by g every second.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "t",
+    "meaning": "time since launch",
+    "unit": "s"
+   },
+   {
+    "symbol": "v_y",
+    "meaning": "vertical velocity at time t",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "Fails when air resistance matters (fast, light or large objects): switch the lab to a drag model to see the difference.",
+  "simulationLink": "lab: highlight=velocity",
+  "level": "core",
+  "derivationId": "D17"
+ },
+ {
+  "id": "F05",
+  "name": "Horizontal position",
+  "tex": "x = u\\cos\\theta\\, t",
+  "meaning": "Distance travelled along the ground after time t.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "t",
+    "meaning": "time since launch",
+    "unit": "s"
+   },
+   {
+    "symbol": "x",
+    "meaning": "horizontal position",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "Fails when air resistance matters (fast, light or large objects): switch the lab to a drag model to see the difference.",
+  "simulationLink": "lab: highlight=projections",
+  "level": "core",
+  "derivationId": "D17"
+ },
+ {
+  "id": "F06",
+  "name": "Vertical position",
+  "tex": "y = u\\sin\\theta\\, t - \\tfrac12 g t^2",
+  "meaning": "Height above the launch point after time t.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "t",
+    "meaning": "time since launch",
+    "unit": "s"
+   },
+   {
+    "symbol": "y",
+    "meaning": "vertical position (launch point = 0)",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "Fails when air resistance matters (fast, light or large objects): switch the lab to a drag model to see the difference.",
+  "simulationLink": "lab: highlight=projections",
+  "level": "core",
+  "derivationId": "D17"
+ },
+ {
+  "id": "F07",
+  "name": "Equation of the trajectory",
+  "tex": "y = x\\tan\\theta - \\dfrac{g x^2}{2u^2\\cos^2\\theta}",
+  "meaning": "The path y(x): eliminate t between F05 and F06. It is a parabola.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "x",
+    "meaning": "horizontal position",
+    "unit": "m"
+   },
+   {
+    "symbol": "y",
+    "meaning": "height at that x",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "Describes the shape of the path only; it contains no time. Fails when air resistance matters (fast, light or large objects): switch the lab to a drag model to see the difference.",
+  "simulationLink": "lab: highlight=trajectory",
+  "level": "core",
+  "derivationId": "D18"
+ },
+ {
+  "id": "F08",
+  "name": "Time to maximum height",
+  "tex": "t_H = \\dfrac{u\\sin\\theta}{g}",
+  "meaning": "Time for the vertical velocity to reach zero.",
+  "siUnit": "s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "t_H",
+    "meaning": "time to the highest point",
+    "unit": "s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Upward projection (θ > 0)"
+  ],
+  "limitation": "Not defined for θ ≤ 0 (the projectile never rises).",
+  "simulationLink": "lab: highlight=apex",
+  "level": "core",
+  "derivationId": "D19"
+ },
+ {
+  "id": "F09",
+  "name": "Maximum height",
+  "tex": "H = \\dfrac{u^2\\sin^2\\theta}{2g}",
+  "meaning": "Greatest height above the launch point.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "H",
+    "meaning": "maximum height above the launch point",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Upward projection (θ > 0)"
+  ],
+  "limitation": "Measured from the launch point. From the ground add h₀ (see F21).",
+  "simulationLink": "lab: highlight=max-height",
+  "level": "core",
+  "derivationId": "D20"
+ },
+ {
+  "id": "F10",
+  "name": "Time of flight (same level)",
+  "tex": "T = \\dfrac{2u\\sin\\theta}{g}",
+  "meaning": "Total time in the air when landing at the launch height.",
+  "siUnit": "s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "T",
+    "meaning": "time of flight",
+    "unit": "s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Lands at the same height it was launched from (h₀ = 0)"
+  ],
+  "limitation": "Wrong if the landing point is higher or lower than the launch point; use F18.",
+  "simulationLink": "lab: highlight=time-of-flight",
+  "level": "core",
+  "derivationId": "D21"
+ },
+ {
+  "id": "F11",
+  "name": "Horizontal range (same level)",
+  "tex": "R = \\dfrac{u^2\\sin 2\\theta}{g}",
+  "meaning": "Horizontal distance from launch to landing.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "R",
+    "meaning": "horizontal range",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Lands at the same height it was launched from (h₀ = 0)"
+  ],
+  "limitation": "Wrong for landing at a different height; use F19.",
+  "simulationLink": "lab: highlight=range",
+  "level": "core",
+  "derivationId": "D22"
+ },
+ {
+  "id": "F12",
+  "name": "Maximum range (same level)",
+  "tex": "R_{\\max} = \\dfrac{u^2}{g}",
+  "meaning": "Largest possible range for a given speed; occurs at θ = 45°.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "R_{\\max}",
+    "meaning": "maximum horizontal range",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Lands at the same height it was launched from (h₀ = 0)"
+  ],
+  "limitation": "Only for launch and landing at the same height. From a height the best angle is below 45°.",
+  "simulationLink": "lab: highlight=range",
+  "level": "core",
+  "derivationId": "D23"
+ },
+ {
+  "id": "F13",
+  "name": "Speed at any instant",
+  "tex": "v = \\sqrt{v_x^2 + v_y^2}",
+  "meaning": "Magnitude of the resultant velocity.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "v_x",
+    "meaning": "horizontal velocity",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "v_y",
+    "meaning": "vertical velocity",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "v",
+    "meaning": "speed",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "Speed is not v_x + v_y: components add as vectors.",
+  "simulationLink": "lab: highlight=velocity",
+  "level": "core",
+  "derivationId": "D25"
+ },
+ {
+  "id": "F14",
+  "name": "Direction of the velocity",
+  "tex": "\\phi = \\tan^{-1}\\!\\left(\\dfrac{v_y}{v_x}\\right)",
+  "meaning": "Angle of the velocity above (+) or below (−) the horizontal.",
+  "siUnit": "degree (°)",
+  "variables": [
+   {
+    "symbol": "v_x",
+    "meaning": "horizontal velocity",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "v_y",
+    "meaning": "vertical velocity",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\phi",
+    "meaning": "direction of velocity",
+    "unit": "degree (°)"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Use atan2(v_y, v_x) so the quadrant is always right"
+  ],
+  "limitation": "A negative φ means the projectile is moving downward.",
+  "simulationLink": "lab: highlight=velocity",
+  "level": "core",
+  "derivationId": "D25"
+ },
+ {
+  "id": "F15",
+  "name": "Time of fall: horizontal projection",
+  "tex": "T = \\sqrt{\\dfrac{2h_0}{g}}",
+  "meaning": "Time to fall a height h₀ when launched horizontally.",
+  "siUnit": "s",
+  "variables": [
+   {
+    "symbol": "h_0",
+    "meaning": "launch height above the landing level",
+    "unit": "m"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "T",
+    "meaning": "time of flight",
+    "unit": "s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Horizontal launch (θ = 0) from height h₀ above the ground"
+  ],
+  "limitation": "Independent of the horizontal speed.",
+  "simulationLink": "lab: experiment=E06",
+  "level": "core",
+  "derivationId": "D26"
+ },
+ {
+  "id": "F16",
+  "name": "Range: horizontal projection",
+  "tex": "R = u\\sqrt{\\dfrac{2h_0}{g}}",
+  "meaning": "Horizontal distance for a horizontal launch from height h₀.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "h_0",
+    "meaning": "launch height above the landing level",
+    "unit": "m"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "R",
+    "meaning": "horizontal range",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Horizontal launch (θ = 0) from height h₀ above the ground"
+  ],
+  "limitation": "Only θ = 0.",
+  "simulationLink": "lab: experiment=E06",
+  "level": "core",
+  "derivationId": "D26"
+ },
+ {
+  "id": "F17",
+  "name": "Impact speed from a height",
+  "tex": "v = \\sqrt{u^2 + 2 g h_0}",
+  "meaning": "Speed on reaching the ground, whatever the launch angle.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "h_0",
+    "meaning": "launch height above the landing level",
+    "unit": "m"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "v",
+    "meaning": "impact speed",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Launch height h₀ above the ground (θ may be positive, zero or negative)",
+   "Follows from energy conservation or from components"
+  ],
+  "limitation": "Gives speed only, not direction.",
+  "simulationLink": "lab: experiment=E06",
+  "level": "core",
+  "derivationId": "D27"
+ },
+ {
+  "id": "F18",
+  "name": "Time of flight from a height",
+  "tex": "T = \\dfrac{u\\sin\\theta + \\sqrt{u^2\\sin^2\\theta + 2 g h_0}}{g}",
+  "meaning": "Time to land on ground h₀ below the launch point (positive root of y = −h₀).",
+  "siUnit": "s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "h_0",
+    "meaning": "launch height above the landing level",
+    "unit": "m"
+   },
+   {
+    "symbol": "T",
+    "meaning": "time of flight",
+    "unit": "s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Launch height h₀ above the ground (θ may be positive, zero or negative)"
+  ],
+  "limitation": "Take the positive root only; the negative root is a time before launch.",
+  "simulationLink": "lab: experiment=E06",
+  "level": "core",
+  "derivationId": "D27"
+ },
+ {
+  "id": "F19",
+  "name": "Range from a height",
+  "tex": "R = u\\cos\\theta\\, T",
+  "meaning": "Horizontal distance when landing h₀ below the launch point, with T from F18.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "h_0",
+    "meaning": "launch height above the landing level",
+    "unit": "m"
+   },
+   {
+    "symbol": "T",
+    "meaning": "time of flight from F18",
+    "unit": "s"
+   },
+   {
+    "symbol": "R",
+    "meaning": "horizontal range",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Launch height h₀ above the ground (θ may be positive, zero or negative)"
+  ],
+  "limitation": "Compute T first.",
+  "simulationLink": "lab: experiment=E06",
+  "level": "core",
+  "derivationId": "D27"
+ },
+ {
+  "id": "F20",
+  "name": "Relative velocity (one dimension)",
+  "tex": "v_{A/B} = v_A - v_B",
+  "meaning": "Velocity of A as seen from B.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "v_A",
+    "meaning": "velocity of A in the ground frame",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "v_B",
+    "meaning": "velocity of B in the ground frame",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "v_{A/B}",
+    "meaning": "velocity of A relative to B",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Both velocities measured in the same frame and along the same axis",
+   "Signs follow the chosen positive direction"
+  ],
+  "limitation": "Valid for speeds far below the speed of light.",
+  "simulationLink": "lab: experiment=E11",
+  "level": "core"
+ },
+ {
+  "id": "F21",
+  "name": "Maximum height above the ground",
+  "tex": "H_{\\text{ground}} = h_0 + \\dfrac{u^2\\sin^2\\theta}{2g}",
+  "meaning": "Greatest height measured from the ground when launched from height h₀.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "h_0",
+    "meaning": "launch height above the landing level",
+    "unit": "m"
+   },
+   {
+    "symbol": "H_{\\text{ground}}",
+    "meaning": "maximum height above the ground",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Upward projection (θ > 0)",
+   "Launch height h₀ above the ground"
+  ],
+  "limitation": "For θ ≤ 0 the highest point is the launch point itself (height h₀).",
+  "simulationLink": "lab: highlight=max-height",
+  "level": "core",
+  "derivationId": "D27"
+ },
+ {
+  "id": "X01",
+  "name": "Horizontal distance on an incline",
+  "tex": "x = \\dfrac{2u^2\\cos\\theta\\,\\sin(\\theta-\\beta)}{g\\cos\\beta}",
+  "meaning": "Horizontal distance to the landing point on an inclined plane.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "\\beta",
+    "meaning": "inclination of the plane",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "x",
+    "meaning": "horizontal distance",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile launched from a plane inclined at β to the horizontal, landing on the same plane",
+   "θ is measured from the horizontal and θ > β"
+  ],
+  "limitation": "Extension topic: confirm with your teacher whether it is examined.",
+  "simulationLink": "lab: model=incline",
+  "level": "extension",
+  "derivationId": "D30"
+ },
+ {
+  "id": "X02",
+  "name": "Distance along the incline",
+  "tex": "S = \\dfrac{2u^2\\cos\\theta\\,\\sin(\\theta-\\beta)}{g\\cos^2\\beta}",
+  "meaning": "Distance measured along the sloping surface.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "\\beta",
+    "meaning": "inclination of the plane",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "S",
+    "meaning": "distance along the plane",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile launched from a plane inclined at β to the horizontal, landing on the same plane",
+   "θ is measured from the horizontal and θ > β"
+  ],
+  "limitation": "Extension topic.",
+  "simulationLink": "lab: model=incline",
+  "level": "extension",
+  "derivationId": "D30"
+ },
+ {
+  "id": "X03",
+  "name": "Time of flight on an incline",
+  "tex": "T = \\dfrac{2u\\sin(\\theta-\\beta)}{g\\cos\\beta}",
+  "meaning": "Time in the air before hitting the plane.",
+  "siUnit": "s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "\\beta",
+    "meaning": "inclination of the plane",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "T",
+    "meaning": "time of flight",
+    "unit": "s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile launched from a plane inclined at β to the horizontal, landing on the same plane",
+   "θ is measured from the horizontal and θ > β"
+  ],
+  "limitation": "Extension topic.",
+  "simulationLink": "lab: model=incline",
+  "level": "extension",
+  "derivationId": "D30"
+ },
+ {
+  "id": "X04",
+  "name": "Horizontal velocity with linear drag",
+  "tex": "v_x = u\\cos\\theta\\, e^{-kt}",
+  "meaning": "Horizontal velocity decays exponentially.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "t",
+    "meaning": "time since launch",
+    "unit": "s"
+   },
+   {
+    "symbol": "k",
+    "meaning": "drag rate b/m",
+    "unit": "1/s"
+   },
+   {
+    "symbol": "v_x",
+    "meaning": "horizontal velocity",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Linear drag: force = −b v, so k = b/m",
+   "Constant gravity, still air"
+  ],
+  "limitation": "Linear drag suits slow motion in thick fluids; for balls in air use quadratic drag (X09).",
+  "simulationLink": "lab: model=linear-drag",
+  "level": "extension",
+  "derivationId": "D31"
+ },
+ {
+  "id": "X05",
+  "name": "Vertical velocity with linear drag",
+  "tex": "v_y = \\left(u\\sin\\theta + \\dfrac{g}{k}\\right)e^{-kt} - \\dfrac{g}{k}",
+  "meaning": "Vertical velocity approaches −g/k (terminal velocity).",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "t",
+    "meaning": "time since launch",
+    "unit": "s"
+   },
+   {
+    "symbol": "k",
+    "meaning": "drag rate b/m",
+    "unit": "1/s"
+   },
+   {
+    "symbol": "v_y",
+    "meaning": "vertical velocity",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Linear drag: force = −b v, so k = b/m",
+   "Constant gravity, still air"
+  ],
+  "limitation": "As X04.",
+  "simulationLink": "lab: model=linear-drag",
+  "level": "extension",
+  "derivationId": "D31"
+ },
+ {
+  "id": "X06",
+  "name": "Horizontal position with linear drag",
+  "tex": "x = \\dfrac{u\\cos\\theta}{k}\\left(1 - e^{-kt}\\right)",
+  "meaning": "Horizontal distance approaches u cosθ / k and never exceeds it.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "t",
+    "meaning": "time since launch",
+    "unit": "s"
+   },
+   {
+    "symbol": "k",
+    "meaning": "drag rate b/m",
+    "unit": "1/s"
+   },
+   {
+    "symbol": "x",
+    "meaning": "horizontal position",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Linear drag: force = −b v, so k = b/m",
+   "Constant gravity, still air"
+  ],
+  "limitation": "As X04.",
+  "simulationLink": "lab: model=linear-drag",
+  "level": "extension",
+  "derivationId": "D31"
+ },
+ {
+  "id": "X07",
+  "name": "Vertical position with linear drag",
+  "tex": "y = \\dfrac{u\\sin\\theta + g/k}{k}\\left(1 - e^{-kt}\\right) - \\dfrac{g}{k}t",
+  "meaning": "Height above the launch point with linear drag.",
+  "siUnit": "m",
+  "variables": [
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "t",
+    "meaning": "time since launch",
+    "unit": "s"
+   },
+   {
+    "symbol": "k",
+    "meaning": "drag rate b/m",
+    "unit": "1/s"
+   },
+   {
+    "symbol": "y",
+    "meaning": "vertical position",
+    "unit": "m"
+   }
+  ],
+  "conditions": [
+   "Linear drag: force = −b v, so k = b/m",
+   "Constant gravity, still air"
+  ],
+  "limitation": "As X04.",
+  "simulationLink": "lab: model=linear-drag",
+  "level": "extension",
+  "derivationId": "D31"
+ },
+ {
+  "id": "X08",
+  "name": "Terminal speed (linear drag)",
+  "tex": "v_t = \\dfrac{m g}{b}",
+  "meaning": "Speed at which drag balances weight.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "m",
+    "meaning": "mass",
+    "unit": "kg"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "b",
+    "meaning": "linear drag coefficient",
+    "unit": "kg/s"
+   },
+   {
+    "symbol": "v_t",
+    "meaning": "terminal speed",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Linear drag: force = −b v, so k = b/m",
+   "Constant gravity, still air"
+  ],
+  "limitation": "Applies to the linear model only.",
+  "simulationLink": "lab: model=linear-drag",
+  "level": "extension",
+  "derivationId": "D31"
+ },
+ {
+  "id": "X09",
+  "name": "Quadratic drag force",
+  "tex": "F_d = \\tfrac12 \\rho C_d A v^2",
+  "meaning": "Size of the air drag on a fast-moving object.",
+  "siUnit": "N",
+  "variables": [
+   {
+    "symbol": "\\rho",
+    "meaning": "air density",
+    "unit": "kg/m³"
+   },
+   {
+    "symbol": "C_d",
+    "meaning": "drag coefficient (dimensionless)",
+    "unit": "—"
+   },
+   {
+    "symbol": "A",
+    "meaning": "cross-section area",
+    "unit": "m²"
+   },
+   {
+    "symbol": "v",
+    "meaning": "speed relative to the air",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "F_d",
+    "meaning": "drag force (opposes velocity)",
+    "unit": "N"
+   }
+  ],
+  "conditions": [
+   "Turbulent flow at everyday speeds",
+   "Force acts opposite to the velocity relative to the air"
+  ],
+  "limitation": "There is no closed-form trajectory; the lab solves it numerically (RK4).",
+  "simulationLink": "lab: model=quadratic-drag",
+  "level": "extension"
+ },
+ {
+  "id": "X10",
+  "name": "Horizontal velocity seen from the ground (moving launcher)",
+  "tex": "v_x = V + u\\cos\\theta",
+  "meaning": "Launcher moving at V adds V to the horizontal velocity.",
+  "siUnit": "m/s",
+  "variables": [
+   {
+    "symbol": "V",
+    "meaning": "launcher velocity relative to the ground",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "u",
+    "meaning": "launch speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "\\theta",
+    "meaning": "launch angle above the horizontal",
+    "unit": "degree (°)"
+   },
+   {
+    "symbol": "v_x",
+    "meaning": "horizontal velocity in the ground frame",
+    "unit": "m/s"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Launch speed u measured relative to the launcher"
+  ],
+  "limitation": "Vertical motion is unchanged by V.",
+  "simulationLink": "lab: experiment=E11",
+  "level": "extension"
+ },
+ {
+  "id": "X11",
+  "name": "Kinetic energy",
+  "tex": "K = \\tfrac12 m v^2",
+  "meaning": "Energy of motion at an instant.",
+  "siUnit": "J",
+  "variables": [
+   {
+    "symbol": "m",
+    "meaning": "mass",
+    "unit": "kg"
+   },
+   {
+    "symbol": "v",
+    "meaning": "speed",
+    "unit": "m/s"
+   },
+   {
+    "symbol": "K",
+    "meaning": "kinetic energy",
+    "unit": "J"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "Uses speed, not a component.",
+  "simulationLink": "lab: graph=energy",
+  "level": "extension"
+ },
+ {
+  "id": "X12",
+  "name": "Gravitational potential energy",
+  "tex": "U = m g y",
+  "meaning": "Energy stored by height y above the launch point.",
+  "siUnit": "J",
+  "variables": [
+   {
+    "symbol": "m",
+    "meaning": "mass",
+    "unit": "kg"
+   },
+   {
+    "symbol": "g",
+    "meaning": "magnitude of gravitational acceleration (9.8 m/s² on Earth)",
+    "unit": "m/s²"
+   },
+   {
+    "symbol": "y",
+    "meaning": "height above the launch point",
+    "unit": "m"
+   },
+   {
+    "symbol": "U",
+    "meaning": "potential energy",
+    "unit": "J"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward",
+   "Reference level at the launch point"
+  ],
+  "limitation": "The zero level is chosen; only changes matter.",
+  "simulationLink": "lab: graph=energy",
+  "level": "extension"
+ },
+ {
+  "id": "X13",
+  "name": "Mechanical energy",
+  "tex": "E = K + U",
+  "meaning": "Constant for an ideal projectile; decreases with drag.",
+  "siUnit": "J",
+  "variables": [
+   {
+    "symbol": "K",
+    "meaning": "kinetic energy",
+    "unit": "J"
+   },
+   {
+    "symbol": "U",
+    "meaning": "potential energy",
+    "unit": "J"
+   },
+   {
+    "symbol": "E",
+    "meaning": "total mechanical energy",
+    "unit": "J"
+   }
+  ],
+  "conditions": [
+   "Ideal projectile: no air resistance",
+   "Constant gravitational acceleration g (downward)",
+   "Flat ground; the launch point is the origin, +y upward, +x forward"
+  ],
+  "limitation": "With drag E decreases because drag does negative work.",
+  "simulationLink": "lab: graph=energy",
+  "level": "extension"
+ }
+]

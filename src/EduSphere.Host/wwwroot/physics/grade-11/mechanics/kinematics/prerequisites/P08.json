@@ -1,0 +1,113 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P08",
+  "title": "Free fall",
+  "specSection": "§9",
+  "requires": [
+    "P06"
+  ],
+  "summary": "Free fall is motion under gravity alone. Acceleration is g downward the whole time — going up, at the top and coming down.",
+  "objectives": [
+    "Define free fall.",
+    "Write the free-fall equations with upward as positive.",
+    "Find fall time, maximum height, time to the top and return time.",
+    "Explain why acceleration is not zero at the top."
+  ],
+  "estimatedMinutes": 40,
+  "activity": "free-fall-lab",
+  "blocks": [
+    {
+      "type": "definition",
+      "term": "Free fall",
+      "md": "Motion under gravity alone, with air resistance neglected."
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "Upward is **positive**, so $a_y = -g$ with $g = 9.8\\ \\text{m/s}^2$ (the value used in this module unless stated)."
+    },
+    {
+      "type": "equation",
+      "tex": "v_y=u_y-gt",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "y=y_0+u_yt-\\tfrac12gt^2",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "v_y^2=u_y^2-2g(y-y_0)",
+      "boxed": true
+    },
+    {
+      "type": "heading",
+      "text": "Dropped from rest"
+    },
+    {
+      "type": "equation",
+      "tex": "h=\\tfrac12gt^2\\ \\Rightarrow\\ t=\\sqrt{\\frac{2h}{g}}",
+      "boxed": true
+    },
+    {
+      "type": "heading",
+      "text": "Thrown straight up with speed u"
+    },
+    {
+      "type": "equation",
+      "tex": "H=\\frac{u^2}{2g},\\qquad t_H=\\frac ug,\\qquad T=\\frac{2u}{g}",
+      "caption": "At the top $v_y=0$",
+      "boxed": true
+    },
+    {
+      "type": "example",
+      "title": "Ball thrown up",
+      "given": [
+        "$u=19.6$ m/s upward, $g=9.8$ m/s²"
+      ],
+      "steps": [
+        {
+          "tex": "H=\\frac{19.6^2}{2(9.8)}=19.6\\ \\text{m}"
+        },
+        {
+          "tex": "T=\\frac{2(19.6)}{9.8}=4.0\\ \\text{s}"
+        }
+      ],
+      "answer": "H = 19.6 m, T = 4.0 s"
+    },
+    {
+      "type": "simulation",
+      "caption": "Throw a ball straight up and watch v_y fall linearly while a_y stays at −g.",
+      "preset": {
+        "speed": 19.6,
+        "angleDegrees": 90,
+        "highlight": [
+          "velocity",
+          "acceleration"
+        ]
+      }
+    },
+    {
+      "type": "activity",
+      "id": "free-fall-lab",
+      "caption": "Drop and throw objects; compare readouts with the equations."
+    },
+    {
+      "type": "misconception",
+      "wrong": "At the highest point the acceleration is zero.",
+      "right": "Only the **velocity** is zero for an instant. Gravity still acts, so $a_y=-g$ there."
+    },
+    {
+      "type": "callout",
+      "tone": "exam",
+      "md": "Free fall of mass: heavy and light objects fall together when air resistance is neglected, because $a=g$ does not depend on mass."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ23",
+    "DQ24",
+    "DQ25"
+  ]
+}

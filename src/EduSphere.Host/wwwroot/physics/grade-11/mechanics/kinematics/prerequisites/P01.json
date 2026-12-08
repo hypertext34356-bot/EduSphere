@@ -1,0 +1,201 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P01",
+  "title": "Physical quantities, measurement and dimensions",
+  "specSection": "§2",
+  "summary": "Every physical quantity is a number times a unit. Dimensions and significant figures let you check an answer before you trust it.",
+  "objectives": [
+    "Define a physical quantity and write it as number × unit.",
+    "Separate fundamental from derived quantities and name the SI units used in mechanics.",
+    "Tell precision from accuracy.",
+    "Count significant figures and round a calculated result correctly.",
+    "Write dimensional formulae for velocity, acceleration, force, energy and momentum.",
+    "Use dimensional homogeneity to catch an impossible equation, and say what it cannot prove."
+  ],
+  "estimatedMinutes": 30,
+  "activity": "dimension-checker",
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Physics describes the world with **measurements**. Before any projectile can be launched on the screen, every number going in needs a unit, and every equation coming out needs to make sense in those units."
+    },
+    {
+      "type": "definition",
+      "term": "Physical quantity",
+      "md": "A measurable property, written as a numerical value multiplied by a unit: $Q = n \\times u$. For example $5\\text{ m}$, $10\\text{ s}$, $20\\text{ m/s}$."
+    },
+    {
+      "type": "equation",
+      "tex": "Q = n \\times u",
+      "caption": "A quantity = number × unit"
+    },
+    {
+      "type": "heading",
+      "text": "Fundamental quantities and SI units"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Quantity",
+        "SI unit",
+        "Dimension"
+      ],
+      "rows": [
+        [
+          "Length",
+          "metre (m)",
+          "$[L]$"
+        ],
+        [
+          "Mass",
+          "kilogram (kg)",
+          "$[M]$"
+        ],
+        [
+          "Time",
+          "second (s)",
+          "$[T]$"
+        ],
+        [
+          "Electric current",
+          "ampere (A)",
+          "$[I]$"
+        ],
+        [
+          "Temperature",
+          "kelvin (K)",
+          "$[\\Theta]$"
+        ]
+      ],
+      "caption": "Fundamental quantities relevant to mechanics and their SI units."
+    },
+    {
+      "type": "text",
+      "md": "Every other quantity is **derived** from these. Speed is length divided by time, so its unit m/s is built from the units of two fundamental quantities."
+    },
+    {
+      "type": "heading",
+      "text": "Derived dimensional formulae"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Quantity",
+        "Dimensional formula",
+        "SI unit"
+      ],
+      "rows": [
+        [
+          "Velocity",
+          "$[LT^{-1}]$",
+          "m/s"
+        ],
+        [
+          "Acceleration",
+          "$[LT^{-2}]$",
+          "m/s$^2$"
+        ],
+        [
+          "Force",
+          "$[MLT^{-2}]$",
+          "N = kg m/s$^2$"
+        ],
+        [
+          "Energy",
+          "$[ML^2T^{-2}]$",
+          "J"
+        ],
+        [
+          "Momentum",
+          "$[MLT^{-1}]$",
+          "kg m/s"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Precision and accuracy"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Accuracy** says how close a measurement is to the true value.",
+        "**Precision** says how close repeated measurements are to each other, i.e. how finely the instrument reads.",
+        "A stopwatch that always reads $0.30$ s too long is precise but not accurate."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Significant figures"
+    },
+    {
+      "type": "list",
+      "items": [
+        "All non-zero digits are significant.",
+        "Zeros between non-zero digits are significant.",
+        "Leading zeros are not significant ($0.0045$ has 2).",
+        "Trailing zeros after a decimal point are significant ($4.50$ has 3).",
+        "Exact counted quantities (e.g. 3 balls) have no measurement uncertainty."
+      ],
+      "ordered": true
+    },
+    {
+      "type": "text",
+      "md": "**Multiplication and division:** the result keeps as many significant figures as the *least precise* measured input. **Addition and subtraction:** the result is limited by the fewest *decimal places*."
+    },
+    {
+      "type": "example",
+      "title": "Rounding a product",
+      "given": [
+        "Length $= 2.5$ m (2 s.f.)",
+        "Width $= 1.20$ m (3 s.f.)"
+      ],
+      "steps": [
+        {
+          "md": "Multiply the numbers: $2.5\\times1.20=3.000$."
+        },
+        {
+          "md": "The least precise input has 2 significant figures, so keep 2."
+        }
+      ],
+      "answer": "Area $= 3.0\\ \\text{m}^2$"
+    },
+    {
+      "type": "heading",
+      "text": "Dimensional analysis"
+    },
+    {
+      "type": "text",
+      "md": "An equation is **dimensionally homogeneous** if every term added or equated has the same dimensions. Check $s = ut + \\tfrac12 at^2$:"
+    },
+    {
+      "type": "equation",
+      "tex": "[s]=[L],\\qquad [ut]=[LT^{-1}][T]=[L],\\qquad [at^2]=[LT^{-2}][T^2]=[L]"
+    },
+    {
+      "type": "text",
+      "md": "All three agree, so the equation is dimensionally consistent."
+    },
+    {
+      "type": "callout",
+      "tone": "limit",
+      "md": "Dimensional consistency does **not** prove an equation is physically correct. It cannot find dimensionless constants (like the $\\tfrac12$ above) and cannot tell $s=ut+\\tfrac12at^2$ from $s=ut+at^2$ — both are consistent."
+    },
+    {
+      "type": "activity",
+      "id": "dimension-checker",
+      "caption": "Check equations for dimensional consistency before using them."
+    },
+    {
+      "type": "misconception",
+      "wrong": "If both sides have the same unit, the equation must be correct.",
+      "right": "Same dimensions is necessary, not sufficient: numerical factors and the physical law itself still have to be right."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ01",
+    "DQ02",
+    "DQ03"
+  ]
+}

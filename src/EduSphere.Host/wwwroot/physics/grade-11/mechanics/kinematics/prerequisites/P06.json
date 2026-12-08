@@ -1,0 +1,140 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P06",
+  "title": "Uniform and non-uniform acceleration",
+  "specSection": "§7",
+  "requires": [
+    "P05"
+  ],
+  "summary": "With constant acceleration three equations link u, v, a, s and t. They are derived once and then used everywhere in this chapter.",
+  "objectives": [
+    "Distinguish uniform from non-uniform acceleration.",
+    "State and derive the three equations of uniformly accelerated motion.",
+    "Choose the right equation from the data given.",
+    "State when the equations may not be used."
+  ],
+  "estimatedMinutes": 45,
+  "derivations": [
+    "DP06"
+  ],
+  "activity": "uniform-accel",
+  "blocks": [
+    {
+      "type": "definition",
+      "term": "Uniform acceleration",
+      "md": "Acceleration that stays constant with time: $a = \\text{constant}$."
+    },
+    {
+      "type": "definition",
+      "term": "Non-uniform acceleration",
+      "md": "Acceleration that changes with time."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Free fall near Earth's surface: approximately uniform.",
+        "A vehicle accelerating and braking in traffic: generally non-uniform.",
+        "A projectile with quadratic drag: non-uniform."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "The equations"
+    },
+    {
+      "type": "equation",
+      "tex": "v=u+at",
+      "caption": "First equation",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "s=ut+\\tfrac12 at^2",
+      "caption": "Second equation",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "v^2=u^2+2as",
+      "caption": "Third equation",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "v_{\\text{avg}}=\\frac{u+v}{2},\\qquad s=\\frac{u+v}{2}\\,t",
+      "caption": "Constant acceleration only"
+    },
+    {
+      "type": "derivation",
+      "id": "DP06"
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "md": "All three equations require **constant acceleration in one chosen direction**. Do not use them when $a$ changes."
+    },
+    {
+      "type": "heading",
+      "text": "Choosing the equation"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Unknown not in the data",
+        "Use"
+      ],
+      "rows": [
+        [
+          "s",
+          "$v=u+at$"
+        ],
+        [
+          "v",
+          "$s=ut+\\tfrac12at^2$"
+        ],
+        [
+          "t",
+          "$v^2=u^2+2as$"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "A car from rest",
+      "given": [
+        "$u=0$, $a=2\\ \\text{m/s}^2$, $s=25$ m. Find $v$."
+      ],
+      "steps": [
+        {
+          "tex": "v^2=u^2+2as=0+2(2)(25)=100"
+        },
+        {
+          "tex": "v=\\sqrt{100}=10\\ \\text{m/s}"
+        }
+      ],
+      "answer": "v = 10 m/s"
+    },
+    {
+      "type": "activity",
+      "id": "uniform-accel",
+      "caption": "Change u, a and t and compare the equations with the motion."
+    },
+    {
+      "type": "misconception",
+      "wrong": "$s = ut + \\tfrac12 at^2$ works for any motion.",
+      "right": "It needs constant $a$. With variable acceleration you must integrate."
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "For $v^2=u^2+2as$, taking the square root gives $\\pm$; the physical situation (direction of travel) selects the sign."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ19",
+    "DQ20",
+    "DQ21",
+    "DQ22"
+  ]
+}

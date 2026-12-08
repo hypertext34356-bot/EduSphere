@@ -1,0 +1,98 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P10",
+  "title": "Relative velocity",
+  "specSection": "§11",
+  "requires": [
+    "P02",
+    "P04"
+  ],
+  "summary": "Velocity depends on the observer. The velocity of A relative to B is v_A − v_B; velocities combine as vectors for boats, aircraft and launches from moving vehicles.",
+  "objectives": [
+    "Calculate relative velocity in one dimension, with signs.",
+    "Combine boat and river velocities.",
+    "Recognise the link to launching from a moving vehicle."
+  ],
+  "estimatedMinutes": 30,
+  "activity": "relative-velocity-lab",
+  "blocks": [
+    {
+      "type": "equation",
+      "tex": "\\vec v_{A/B}=\\vec v_A-\\vec v_B",
+      "caption": "Velocity of A as seen from B",
+      "boxed": true
+    },
+    {
+      "type": "text",
+      "md": "Same direction: $v_{A/B}=v_A-v_B$. Opposite directions: choose one positive axis first, then enter the signs."
+    },
+    {
+      "type": "example",
+      "title": "Two cars",
+      "given": [
+        "A: 25 m/s east, B: 15 m/s east"
+      ],
+      "steps": [
+        {
+          "tex": "v_{A/B}=25-15=10\\ \\text{m/s east}"
+        }
+      ],
+      "answer": "A moves 10 m/s east relative to B"
+    },
+    {
+      "type": "example",
+      "title": "Opposite directions",
+      "given": [
+        "A: 25 m/s east (+), B: 15 m/s west (−)"
+      ],
+      "steps": [
+        {
+          "tex": "v_{A/B}=25-(-15)=40\\ \\text{m/s}"
+        }
+      ],
+      "answer": "40 m/s"
+    },
+    {
+      "type": "heading",
+      "text": "Boats, aircraft and wind"
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec v_{\\text{boat/ground}}=\\vec v_{\\text{boat/water}}+\\vec v_{\\text{water/ground}}",
+      "boxed": true
+    },
+    {
+      "type": "example",
+      "title": "Crossing a river",
+      "given": [
+        "Boat 4 m/s relative to water, aimed straight across; river 3 m/s downstream."
+      ],
+      "steps": [
+        {
+          "tex": "v=\\sqrt{4^2+3^2}=5\\ \\text{m/s}"
+        }
+      ],
+      "answer": "5 m/s, directed 53.1° from the bank (tan⁻¹(4/3)) towards downstream"
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "Applications: moving trains, boats crossing rivers, aircraft in wind and — in this chapter — projectiles launched from moving vehicles (extension lesson L33)."
+    },
+    {
+      "type": "activity",
+      "id": "relative-velocity-lab",
+      "caption": "Display two moving objects and their relative velocity vector."
+    },
+    {
+      "type": "misconception",
+      "wrong": "Relative velocity is always the sum of the speeds.",
+      "right": "Add speeds only when the objects approach head-on. In the same direction you subtract."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ29",
+    "DQ30"
+  ]
+}

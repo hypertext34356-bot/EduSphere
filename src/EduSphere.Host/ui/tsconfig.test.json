@@ -5,5 +5,5 @@
     "outDir": ".test-out",
     "types": ["node"]
   },
-  "include": ["src/physics/core", "src/physics/shared", "src/physics/content/schema.ts", "src/physics/content/validate.ts", "src/physics/assess/engine", "tests"]
+  "include": ["src/physics/core", "src/physics/shared", "src/physics/content/schema.ts", "src/physics/content/validate.ts", "src/physics/assess/engine", "src/physics/learn/activities/logic.ts", "tests"]
 }

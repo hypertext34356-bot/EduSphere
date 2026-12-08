@@ -1,0 +1,172 @@
+{
+ "version": "1",
+ "retrieved": "2026-12-06",
+ "sources": [
+  {
+   "title": "CDC Secondary Level Curriculum - Grade 11/12 Physics",
+   "url": "https://moecdc.gov.np/storage/gallery/1674712833.pdf#page=123"
+  },
+  {
+   "title": "CDC Grade 11 Physics Specification Grid",
+   "url": "https://moecdc.gov.np/storage/gallery/1674713655.pdf#page=137"
+  }
+ ],
+ "topics": [
+  {
+   "lessonId": "P01",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P02",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P03",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P04",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P05",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P06",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P07",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P08",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P09",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P10",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P11",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "P12",
+   "status": "prerequisite",
+   "note": "Prior knowledge needed for projectile motion."
+  },
+  {
+   "lessonId": "L14",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L15",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L16",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L17",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L18",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L19",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L20",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L21",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L22",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L23",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L24",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L25",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L26",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L27",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L28",
+   "status": "core",
+   "note": "Projectile motion within Grade 11 Kinematics."
+  },
+  {
+   "lessonId": "L30",
+   "status": "extension",
+   "note": "Supplementary material beyond the verified outcomes."
+  },
+  {
+   "lessonId": "L31",
+   "status": "extension",
+   "note": "Supplementary material beyond the verified outcomes."
+  },
+  {
+   "lessonId": "L32",
+   "status": "extension",
+   "note": "Supplementary material beyond the verified outcomes."
+  },
+  {
+   "lessonId": "L33",
+   "status": "extension",
+   "note": "Supplementary material beyond the verified outcomes."
+  }
+ ],
+ "disclaimer": "Classification follows the cited CDC documents as quoted in the project specification. Items marked 'extension' or 'not-verified' are teaching material; they are not claimed to be compulsory NEB topics. Verify against the current official curriculum."
+}

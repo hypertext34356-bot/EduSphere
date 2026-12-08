@@ -1,0 +1,126 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P09",
+  "title": "Vector resolution",
+  "specSection": "§10",
+  "requires": [
+    "P02"
+  ],
+  "summary": "A vector of magnitude A at angle θ from +x has components A cos θ and A sin θ. This is the first step of every projectile problem.",
+  "objectives": [
+    "Resolve a vector into perpendicular components.",
+    "Give the correct signs in every quadrant.",
+    "Rebuild magnitude from components."
+  ],
+  "estimatedMinutes": 30,
+  "activity": "vector-lab",
+  "blocks": [
+    {
+      "type": "equation",
+      "tex": "A_x=A\\cos\\theta,\\qquad A_y=A\\sin\\theta",
+      "caption": "θ measured from +x",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "A=\\sqrt{A_x^2+A_y^2}"
+    },
+    {
+      "type": "text",
+      "md": "The two components and the vector form a **right-angled triangle**: $A$ is the hypotenuse, $A_x$ is adjacent to $\\theta$ and $A_y$ is opposite."
+    },
+    {
+      "type": "example",
+      "title": "A launch velocity",
+      "given": [
+        "$u=10$ m/s at $\\theta=60^\\circ$"
+      ],
+      "steps": [
+        {
+          "tex": "u_x=10\\cos60^\\circ=5.00\\ \\text{m/s}"
+        },
+        {
+          "tex": "u_y=10\\sin60^\\circ=8.66\\ \\text{m/s}"
+        },
+        {
+          "tex": "\\sqrt{5.00^2+8.66^2}=10.0\\ \\text{m/s}\\ \\checkmark"
+        }
+      ],
+      "answer": "u_x = 5.00 m/s, u_y = 8.66 m/s"
+    },
+    {
+      "type": "heading",
+      "text": "Signs in other quadrants"
+    },
+    {
+      "type": "table",
+      "header": [
+        "θ from +x",
+        "x-component",
+        "y-component"
+      ],
+      "rows": [
+        [
+          "$0^\\circ$–$90^\\circ$",
+          "+",
+          "+"
+        ],
+        [
+          "$90^\\circ$–$180^\\circ$",
+          "−",
+          "+"
+        ],
+        [
+          "$180^\\circ$–$270^\\circ$",
+          "−",
+          "−"
+        ],
+        [
+          "$270^\\circ$–$360^\\circ$",
+          "+",
+          "−"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Second quadrant",
+      "given": [
+        "$10$ m/s at $150^\\circ$ from +x"
+      ],
+      "steps": [
+        {
+          "tex": "A_x=10\\cos150^\\circ=-8.66,\\qquad A_y=10\\sin150^\\circ=+5.00"
+        }
+      ],
+      "answer": "Points left and up"
+    },
+    {
+      "type": "simulation",
+      "caption": "Resolve a launch velocity into its horizontal and vertical components.",
+      "preset": {
+        "speed": 20,
+        "angleDegrees": 35,
+        "highlight": [
+          "components"
+        ]
+      }
+    },
+    {
+      "type": "activity",
+      "id": "vector-lab",
+      "caption": "Show the right-angled component triangle."
+    },
+    {
+      "type": "misconception",
+      "wrong": "The horizontal component is always $A\\sin\\theta$.",
+      "right": "That is only true when $\\theta$ is measured from the **vertical**. Say which axis the angle is measured from."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ26",
+    "DQ27",
+    "DQ28"
+  ]
+}

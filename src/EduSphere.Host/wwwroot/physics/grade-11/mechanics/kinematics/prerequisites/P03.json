@@ -1,0 +1,70 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P03",
+  "title": "Distance and displacement",
+  "specSection": "§4",
+  "requires": [
+    "P02"
+  ],
+  "summary": "Distance is the length of the path travelled (scalar). Displacement is the straight change in position (vector).",
+  "objectives": [
+    "Define distance and displacement.",
+    "Compute both for a back-and-forth walk.",
+    "Explain why zero displacement does not mean zero distance."
+  ],
+  "estimatedMinutes": 20,
+  "activity": "path-explorer",
+  "blocks": [
+    {
+      "type": "definition",
+      "term": "Distance",
+      "md": "The total length of the actual path travelled. It is a scalar and never decreases."
+    },
+    {
+      "type": "definition",
+      "term": "Displacement",
+      "md": "The change in position from initial to final position, $\\Delta x = x_f - x_i$. It is a vector and depends only on the endpoints."
+    },
+    {
+      "type": "equation",
+      "tex": "\\Delta x = x_f - x_i",
+      "boxed": true
+    },
+    {
+      "type": "example",
+      "title": "A walk east then west",
+      "given": [
+        "5 m east, then 3 m west (east is +x)"
+      ],
+      "steps": [
+        {
+          "md": "Distance adds every step: $s = 5 + 3 = 8$ m."
+        },
+        {
+          "tex": "\\Delta x = (+5) + (-3) = +2\\ \\text{m}"
+        }
+      ],
+      "answer": "Distance 8 m; displacement 2 m east"
+    },
+    {
+      "type": "activity",
+      "id": "path-explorer",
+      "caption": "Draw different paths between two points and compare distance with displacement."
+    },
+    {
+      "type": "misconception",
+      "wrong": "If I return to where I started, I travelled nothing.",
+      "right": "Displacement is zero, but the distance is the whole length of the loop and is not zero."
+    },
+    {
+      "type": "callout",
+      "tone": "note",
+      "md": "The magnitude of displacement is never greater than the distance: $|\\Delta x| \\le s$, with equality only for motion along a straight line without reversing."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ07",
+    "DQ08"
+  ]
+}

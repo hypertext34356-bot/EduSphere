@@ -1,0 +1,153 @@
+{
+  "kind": "prerequisite",
+  "syllabus": "prerequisite",
+  "id": "P02",
+  "title": "Scalars and vectors",
+  "specSection": "§3",
+  "requires": [
+    "P01"
+  ],
+  "summary": "A scalar has size only; a vector has size and direction. Components let you add vectors with plain arithmetic.",
+  "objectives": [
+    "Classify common quantities as scalar or vector.",
+    "Write a vector in component form and find its magnitude.",
+    "Find the direction with a quadrant-aware angle (atan2).",
+    "Add vectors by components."
+  ],
+  "estimatedMinutes": 30,
+  "activity": "vector-lab",
+  "blocks": [
+    {
+      "type": "definition",
+      "term": "Scalar",
+      "md": "A quantity with magnitude only."
+    },
+    {
+      "type": "definition",
+      "term": "Vector",
+      "md": "A quantity with both magnitude and direction."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Scalars",
+        "Vectors"
+      ],
+      "rows": [
+        [
+          "Distance",
+          "Displacement"
+        ],
+        [
+          "Speed",
+          "Velocity"
+        ],
+        [
+          "Mass",
+          "Force"
+        ],
+        [
+          "Time",
+          "Acceleration"
+        ],
+        [
+          "Energy",
+          "Momentum"
+        ],
+        [
+          "Temperature",
+          "Weight"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Component form"
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec A = A_x\\hat i + A_y\\hat j"
+    },
+    {
+      "type": "list",
+      "items": [
+        "$A_x$ is the horizontal component and $A_y$ the vertical component.",
+        "$\\hat i$ is the unit vector along $+x$; $\\hat j$ is the unit vector along $+y$."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Magnitude and direction"
+    },
+    {
+      "type": "equation",
+      "tex": "|\\vec A|=\\sqrt{A_x^2+A_y^2}",
+      "boxed": true
+    },
+    {
+      "type": "equation",
+      "tex": "\\theta=\\tan^{-1}\\!\\left(\\frac{A_y}{A_x}\\right)\\ \\text{— use }\\operatorname{atan2}(A_y,A_x)"
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "md": "A calculator's $\\tan^{-1}$ returns only $-90^\\circ$ to $90^\\circ$. For $\\vec A = -3\\hat i + 3\\hat j$ it gives $-45^\\circ$, but the vector points up and to the left, at $135^\\circ$. Always check the quadrant, or use atan2."
+    },
+    {
+      "type": "example",
+      "title": "Magnitude and direction",
+      "given": [
+        "$\\vec A = -3\\hat i + 3\\hat j$ (m/s)"
+      ],
+      "steps": [
+        {
+          "tex": "|\\vec A|=\\sqrt{(-3)^2+3^2}=\\sqrt{18}=4.24\\ \\text{m/s}"
+        },
+        {
+          "tex": "\\theta=\\operatorname{atan2}(3,-3)=135^\\circ"
+        }
+      ],
+      "answer": "4.24 m/s at 135° from +x"
+    },
+    {
+      "type": "heading",
+      "text": "Vector addition"
+    },
+    {
+      "type": "equation",
+      "tex": "\\vec R=\\vec A+\\vec B:\\qquad R_x=A_x+B_x,\\quad R_y=A_y+B_y,\\quad R=\\sqrt{R_x^2+R_y^2}"
+    },
+    {
+      "type": "example",
+      "title": "Adding two vectors",
+      "given": [
+        "$\\vec A=3\\hat i+4\\hat j$",
+        "$\\vec B=2\\hat i-1\\hat j$"
+      ],
+      "steps": [
+        {
+          "tex": "R_x=3+2=5,\\qquad R_y=4-1=3"
+        },
+        {
+          "tex": "R=\\sqrt{25+9}=5.83"
+        }
+      ],
+      "answer": "R = 5.83 at 31.0° above +x"
+    },
+    {
+      "type": "activity",
+      "id": "vector-lab",
+      "caption": "Drag arrow tips and watch the resultant update."
+    },
+    {
+      "type": "misconception",
+      "wrong": "The magnitude of $\\vec A+\\vec B$ is $|\\vec A|+|\\vec B|$.",
+      "right": "That is true only if both point the same way. In general add components first, then take the magnitude."
+    }
+  ],
+  "checkQuestionIds": [
+    "DQ04",
+    "DQ05",
+    "DQ06"
+  ]
+}

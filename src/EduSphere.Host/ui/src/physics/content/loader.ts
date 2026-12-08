@@ -103,7 +103,10 @@ export class ContentStore implements ContentApi {
     return Promise.all(meta.files.modelAnswers.map(f => this.json<ModelAnswer>(f)));
   }
 
-  async rubrics(): Promise<Rubric[]> { return this.json((await this.metadata()).files.rubrics); }
+  async rubrics(): Promise<Rubric[]> {
+    const raw = await this.json<Rubric[] | { rubrics: Rubric[] }>((await this.metadata()).files.rubrics);
+    return Array.isArray(raw) ? raw : raw.rubrics;
+  }
   async examGrid(): Promise<ExamGrid> { return this.json((await this.metadata()).files.examGrid); }
   async papers(): Promise<ExamPaper[]> { return this.json((await this.metadata()).files.papers); }
   async classification(): Promise<CurriculumClassification> {
